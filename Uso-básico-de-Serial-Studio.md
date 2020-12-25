@@ -39,4 +39,4 @@ Finalmente, la consola muestra los datos recibidos tal y como son leídos por el
 
 <img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/console.png?raw=true" width="90%"/>
 
-La consola puede ser útil para depurar errores o fallas de comunicación entre Serial Studio y el dispositivo serial.
+La consola puede ser útil para depurar problemas de comunicación entre Serial Studio y el dispositivo serial.
