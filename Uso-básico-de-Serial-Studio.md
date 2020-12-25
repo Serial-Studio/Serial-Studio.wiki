@@ -4,7 +4,7 @@ Serial Studio tiene tres secciones principales:
 - Panel de dispositivos
 - Consola serial
 
-Estos paneles se pueden *habilitar/deshabilitar* utilizando los botones mostrados en la barra de herramientas:
+Estos paneles se pueden *habilitar* o *deshabilitar* utilizando los botones mostrados en la barra de herramientas:
 
 <img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/toolbar.png?raw=true" width="80%"/>
 
