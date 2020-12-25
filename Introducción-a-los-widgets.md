@@ -16,3 +16,32 @@ Significado de cada manecilla:
 - **Azul** valor mínimo registrado
 - **Amarillo** último valor registrado
 
+Para crear este widget, es necesario tener el siguiente sintaxis en el **grupo** con los datos del acelerómetro:
+
+```json
+{
+   "t":"Acelerómetro",
+   "w":"accelerometer",
+   "d":[
+      {
+         "t":"Eje X",
+         "v":"%1",
+         "u":"m/s^2",
+         "w":"x"
+      },
+      {
+         "t":"Eje Y",
+         "v":"%2",
+         "u":"m/s^2",
+         "w":"y"
+      },
+      {
+         "t":"Eje Z",
+         "v":"%3",
+         "u":"m/s^2",
+         "w":"z"
+      }
+   ]
+}
+``
+
