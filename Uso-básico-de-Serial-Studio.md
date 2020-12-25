@@ -35,7 +35,7 @@ El modo manual es útil si no desea utilizar una biblioteca JSON en su programa 
 
 ## Consola
 
-Finalmente, la consola muestra los datos recibidos tal y como son leídos por el puerto serial. En caso de que lo requiere, usted puede escribir y mandar commandos al dispositivo serial si es necesario.
+Finalmente, la consola muestra los datos recibidos tal y como son leídos por el puerto serial. Si es necesario, usted puede escribir y mandar commandos al dispositivo serial.
 
 <img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/console.png?raw=true" width="90%"/>
 
