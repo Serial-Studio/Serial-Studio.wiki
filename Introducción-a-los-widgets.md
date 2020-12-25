@@ -20,26 +20,23 @@ Para crear este widget, es necesario tener el siguiente sintaxis en el **grupo**
 
 ```json
 {
-   "t":"Acelerómetro",
-   "w":"accelerometer",
-   "d":[
+   "t":"Acelerómetro",                    # Título del grupo
+   "w":"accelerometer",                   # Especificación del tipo del widget a utilizar para este grupo
+   "d":[                                  # Arreglo de datos del grupo
       {
-         "t":"Eje X",
-         "v":"%1",
-         "u":"m/s^2",
-         "w":"x"
+         "t":"Eje X",                     # Título del primer dato
+         "v":"%valor_actual_eje_x%",      # Valor del primer dato
+         "w":"x"                          # Especificar que este dato corresponde al eje x
       },
       {
-         "t":"Eje Y",
-         "v":"%2",
-         "u":"m/s^2",
-         "w":"y"
+         "t":"Eje Y",                     # Título del segundo dato
+         "v":"%valor_actual_eje_y%",      # Valor del segundo dato
+         "w":"y"                          # Especificar que este dato corresponde al eje y
       },
       {
-         "t":"Eje Z",
-         "v":"%3",
-         "u":"m/s^2",
-         "w":"z"
+         "t":"Eje Z",                     # Título del tercer dato
+         "v":"%valor_actual_eje_z%",      # Valor del tercer dato
+         "w":"z"                          # Especificar que este dato corresponde al eje z
       }
    ]
 }
