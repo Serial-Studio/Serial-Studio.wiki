@@ -6,7 +6,7 @@ Serial Studio is a multi-platform, multi-purpose serial data visualization progr
 
 Please have a look at the page index to the right to find what you are looking for.
 
-## 🇲🇽 Español
+## 🇲🇽 Español
 
 Bienvenido/a al wiki de Serial Studio!
 
