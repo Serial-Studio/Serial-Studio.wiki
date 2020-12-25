@@ -6,7 +6,7 @@ Serial Studio has three main sections:
 
 These panels can be *enabled* or *disabled* using the buttons displayed on the toolbar:
 
-<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/toolbar.png?raw=true" width="50%"/>
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/toolbar.png?raw=true" width="80%"/>
 
 ## Data visualization panel
 
