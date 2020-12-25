@@ -21,7 +21,7 @@ Para crear este widget, es necesario tener el siguiente sintaxis en el **grupo**
 ```
 {
    "t":"Acelerómetro",                    # Título del grupo
-   "w":"accelerometer",                   # Especificación del tipo del widget a utilizar para este grupo
+   "w":"accelerometer",                   # Tipo del widget para este grupo
    "d":[                                  # Arreglo de datos del grupo
       {
          "t":"Eje X",                     # Título del primer dato
