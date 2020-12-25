@@ -1,5 +1,6 @@
 ## 🇺🇸 English
 * [Communication protocol](https://github.com/Serial-Studio/Serial-Studio/wiki/Communication-Protocol)
+* [Basic usage of Serial Studio](https://github.com/Serial-Studio/Serial-Studio/wiki/Basic-usage-of-Serial-Studio)
 * [Qt Installation](https://www.youtube.com/watch?v=I5jasWrsxT0)
 
 ## 🇲🇽 Español
