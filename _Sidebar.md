@@ -6,4 +6,5 @@
 ## 🇲🇽 Español
 * [Protocolo de comunicación](https://github.com/Serial-Studio/Serial-Studio/wiki/Protocolo-de-Comunicación)
 * [Uso básico de Serial Studio](https://github.com/Serial-Studio/Serial-Studio/wiki/Uso-básico-de-Serial-Studio)
+* [Introducción a los widgets](https://github.com/Serial-Studio/Serial-Studio/wiki/Introducción-a-los-widgets)
 * [Instalación de Qt](https://www.youtube.com/watch?v=gLm6BtGqdog)
