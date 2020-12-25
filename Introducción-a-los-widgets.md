@@ -40,5 +40,5 @@ Para crear este widget, es necesario tener el siguiente sintaxis en el **grupo**
       }
    ]
 }
-``
+```
 
