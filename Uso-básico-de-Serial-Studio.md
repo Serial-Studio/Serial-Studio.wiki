@@ -24,7 +24,7 @@ Los grupos de datos y las gráficas pueden ser habilitadas/deshabilitadas utiliz
 
 El panel de dispositivos permite configurar las opciones de conexión y comunicación con el dispositivo serial:
 
-<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/device-manager.png?raw=true" width="20%"/>
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/device-manager.png?raw=true" width="320px"/>
 
 Cómo se puede observar, en la parte superior de la ventana podemos seleccionar el modo de comunicación que deseamos utilizar. Serial Studio puede procesar la información serial entrante de dos formas:
 
