@@ -8,7 +8,7 @@ El widget del *acelerómetro* calcula el promedio de las fuerzas G en cada eje y
 
 El widget se muestra al usuario cómo:
 
-<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/g-meter.png?raw=true" width="240px"/>
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/g-meter.png?raw=true" width="260px"/>
 
 Significado de cada manecilla:
 
