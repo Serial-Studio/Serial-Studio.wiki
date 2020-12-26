@@ -24,7 +24,7 @@ Data groups and graphs can be enabled/disabled using the controls on the left si
 
 The devices panel allows us to configure the connection and communication options with the serial device:
 
-<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/device-manager.png?raw=true" width="20%"/>
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/device-manager.png?raw=true" width="320px"/>
 
 As you can see, in the upper part of the window we can select the communication mode we want to use. Serial Studio can process incoming serial information in two ways:
 
