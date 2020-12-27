@@ -12,7 +12,7 @@ Significado de cada manecilla:
 
 Para crear este widget, es necesario tener el siguiente sintaxis en el **grupo** con los datos del acelerómetro:
 
-<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/g-meter.png?raw=true" width="260px" align="left">
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/g-meter.png?raw=true" width="355px" align="left">
 
 ```
 {
@@ -46,7 +46,7 @@ Este widget sirve para poder indicar el valor de alguna medición respecto a un 
 - Progreso de alguna tarea
 - Etc.
 
-<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/bar.png?raw=true" width="260px" align="left">
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/bar.png?raw=true" width="355px" align="left">
 
 A diferencia de los demás widgets, este widget se construye a nivel de `dataset`, no de `grupo`. Para crear este widget, es necesario tener el siguiente sintaxis en un **dataset**:
 
