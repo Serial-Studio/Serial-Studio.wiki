@@ -2,13 +2,7 @@ Los widgets permiten visualizar la información proveniente del dispositivo seri
 
 ## Acelerómetro
 
-El widget del *acelerómetro* calcula el promedio de las fuerzas G en cada eje y los muestra en un indicador similar al que se encuentra en la mayoría de las aeronaves. Las ecuaciones utilizadas para calcular las fuerzas G son:
-
-![Ecuaciones para calcular fuerzas G](https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/equations/g-meter.png?raw=true)
-
-El widget se muestra al usuario cómo:
-
-<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/g-meter.png?raw=true" width="260px"/>
+El widget del *acelerómetro* calcula el promedio de las fuerzas G en cada eje y los muestra en un indicador similar al que se encuentra en la mayoría de las aeronaves.
 
 Significado de cada manecilla:
 
@@ -17,6 +11,8 @@ Significado de cada manecilla:
 - **Amarillo** último valor registrado
 
 Para crear este widget, es necesario tener el siguiente sintaxis en el **grupo** con los datos del acelerómetro:
+
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/g-meter.png?raw=true" width="260px" align="left">
 
 ```
 {
@@ -42,3 +38,26 @@ Para crear este widget, es necesario tener el siguiente sintaxis en el **grupo**
 }
 ```
 
+### Tanque/Barra
+
+Este widget sirve para poder indicar el valor de alguna medición respecto a un rango de valores máximos y mínimos. Ejemplos de aplicación:
+- Voltaje de la batería
+- Nivel de oxígeno/agua/etc
+- Progreso de alguna tarea
+- Etc.
+
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/bar.png?raw=true" width="260px" align="left">
+
+A diferencia de los demás widgets, este widget se construye a nivel de `dataset`, no de `grupo`. Para crear este widget, es necesario tener el siguiente sintaxis en un **dataset**:
+
+```
+{
+   "t":"Voltaje de Batería",    # Título del dataset
+   "v":"%valor_actual%",        # Valor actual del dataset
+   "w":"bar",                   # Especificación del tipo de widget (bar)
+   "min":0,                     # Valor mínimo posible
+   "max":5                      # Valor máximo posible
+}
+```
+
+**Nota:** en caso de que él dataset especifique unidades (con la llave JSON `u`), estos se van a mostrar junto a los números que indican el nivel del tanque.
