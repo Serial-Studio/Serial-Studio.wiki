@@ -6,10 +6,8 @@ Serial Studio visualizes realtime information provided by the microcontroller / 
   - **`w`**: Widget type (*string*; optional - can be:)
     - `map`: create a widget showing a location on a map
     - `bar`: vertical progress bar (with `max` & `min` values)
-    - `gauge`: semi-circular gauge (with `max` & `min` values)
     - `gyro`: gyroscope indicator (with `x`, `y` & `z` values)
     - `accelerometer`: accelerometer indicator (with `x`, `y`, & `z` values)
-    - `tank`: vertical tank indicator (with `max` & `min` values)
   - **`d`**: group datasets (*array*)
     - **`t`**:  dataset title (*string*, optional)
     - **`v`**:  dataset value (*variant*, obligatory)
@@ -23,10 +21,9 @@ Serial Studio visualizes realtime information provided by the microcontroller / 
         - For `map` widget: 
             - `lat`: latitude
             - `lon`: longitude
-        - For `bar`, `tank` & `gauge` widgets:
+        - For `bar` widgets:
             - `max`: maximum value
             - `min`: minimum value
-            - `value`: current value
     
 This information is also used to generate a CSV file with all the readings received from the serial device, the CSV file can be used for analysis and data-processing within MATLAB.
 
