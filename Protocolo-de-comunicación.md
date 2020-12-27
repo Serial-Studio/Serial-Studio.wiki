@@ -24,7 +24,6 @@ Serial Studio visualiza información en tiempo real (provista por un microcontro
         - Para los widgets `bar`:
             - `max`: valor máximo
             - `min`: valor mínimo
-            - `value`: valor actual
     
 Esta información es procesada por Serial Studio, que construye la interfaz de usuario de acuerdo con la información contenida en cada marco. Esta información también se utiliza para generar un archivo CSV con todas las lecturas recibidas del dispositivo en serie, el archivo CSV se puede utilizar para análisis y procesamiento de datos dentro de MATLAB.
 
