@@ -6,10 +6,8 @@ Serial Studio visualiza información en tiempo real (provista por un microcontro
   - **`w`**: tipo de widget (*string*; opcional, puede tener los siguientes valores:)
     - `map`: crear un widget que muestre una ubicación en un mapa
     - `bar`: barra de progreso vertical (con valores `max` y` min`)
-    - `gauge`: manómentro (con valores `max` y` min`)
     - `gyro`: indicador de giro
     - `accelerometer`: indicador de aceleración
-    - `tank`: indicador de tanque vertical (con valores `max` y` min`)
   - **`d`**: conjuntos de datos de grupo (*arreglo*)
     - **`t`**:  título del conjunto de datos (*string*, optional)
     - **`v`**:  valor del conjunto de datos (*variante*, obligatorio)
@@ -23,7 +21,7 @@ Serial Studio visualiza información en tiempo real (provista por un microcontro
         - Para el widget `map`: 
             - `lat`: latitud
             - `lon`: longitud
-        - Para los widgets `bar`,` tank` y `gauge`:
+        - Para los widgets `bar`:
             - `max`: valor máximo
             - `min`: valor mínimo
             - `value`: valor actual
