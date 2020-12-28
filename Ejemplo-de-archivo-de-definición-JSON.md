@@ -17,7 +17,7 @@ Puede utilizar este archivo para tener una idea general de cómo se crea un arch
                "v":"%3"
             },
             {
-               "t":"Voltaje de batería"
+               "t":"Voltaje de batería",
                "v":"%4",
                "g":true,
                "u":"V",
