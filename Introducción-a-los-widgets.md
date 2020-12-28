@@ -12,7 +12,7 @@ Significado de cada manecilla:
 
 Para crear este widget, es necesario tener el siguiente sintaxis en el **grupo** con los datos del acelerómetro:
 
-<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/g-meter.png?raw=true" width="355px" align="left">
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/g-meter.png?raw=true" width="200px" align="left">
 
 ```
 {
@@ -38,7 +38,7 @@ Para crear este widget, es necesario tener el siguiente sintaxis en el **grupo**
 }
 ```
 
-### Tanque/Barra
+## Tanque/Barra
 
 Este widget sirve para poder indicar el valor de alguna medición respecto a un rango de valores máximos y mínimos. Ejemplos de aplicación:
 - Voltaje de la batería
@@ -46,7 +46,7 @@ Este widget sirve para poder indicar el valor de alguna medición respecto a un 
 - Progreso de alguna tarea
 - Etc.
 
-<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/bar.png?raw=true" width="355px" align="left">
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/bar.png?raw=true" width="200px" align="left">
 
 A diferencia de los demás widgets, este widget se construye a nivel de `dataset`, no de `grupo`. Para crear este widget, es necesario tener el siguiente sintaxis en un **dataset**:
 
@@ -61,3 +61,64 @@ A diferencia de los demás widgets, este widget se construye a nivel de `dataset
 ```
 
 **Nota:** en caso de que él dataset especifique unidades (con la llave JSON `u`), estos se van a mostrar junto a los números que indican el nivel del tanque.
+
+## Horizonte artificial
+
+El horizonte artificial es una representación de dos ejes de un giroscopio. Este instrumento es ampliamente utilizado en aeronaves y drones para darnos una idea general de la orientación de la aeronave.
+
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/gyro.png?raw=true" width="200px" align="left">
+
+Hacer uso de este instrumento requiere generar un widget a nivel de `grupo`:
+
+```
+{
+   "t":"Gyroscope",          # Título del grupo
+   "w":"gyro",               # Especificación de widget
+   "d":[
+      {
+         "t":"X",            # Título de conjunto de datos
+         "v":"%valor_x%",    # Valor de conjunto de datos
+         "w":"yaw"           # Correspondencia de valor (yaw)
+      },
+      {
+         "t":"Y",            # Título de conjunto de datos
+         "v":"%valor_y%",    # Valor de conjunto de datos
+         "w":"roll"          # Correspondencia de valor (roll)
+      },
+      {
+         "t":"Z",            # Título de conjunto de datos     
+         "v":"%valor_z%",    # Valor de conjunto de datos
+         "w":"pitch"         # Correspondencia de valor (pitch)
+      }
+   ]
+}
+```
+
+**Nota:** el widget espera que los valores recibidos sean medidos en **grados** con valores de `-180°` a `180°`.
+
+## Mapa
+
+Finalmente, el mapa puede ser utilizado para mostrar la ubicación del GPS. 
+
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/map.png?raw=true" width="200px" align="left">
+
+Hacer uso de este instrumento requiere generar un widget a nivel de `grupo`:
+
+```
+{
+   "t":"GPS",                 # Título del grupo
+   "w":"map",                 # Tipo de widget del grupo
+   "d":[
+      {
+         "t":"Longitude",     # Título del conjunto de datos
+         "v":"%longitud%",    # Valor del conjunto de datos
+         "w":"lon"            # Correspondencia del dato al widget (longitud)
+      },
+      {
+         "t":"Latitude",      # Título del conjunto de datos
+         "v":"%latitud%",     # Valor del conjunto de datos
+         "w":"lat"            # Correspondencia del dato al widget (latitud)
+      }
+   ]
+}
+```
