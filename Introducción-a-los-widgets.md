@@ -12,7 +12,7 @@ Significado de cada manecilla:
 
 Para crear este widget, es necesario tener el siguiente sintaxis en el **grupo** con los datos del acelerómetro:
 
-<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/g-meter.png?raw=true" width="200px" align="left">
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/g-meter.png?raw=true" width="300px" align="left">
 
 ```
 {
@@ -46,7 +46,7 @@ Este widget sirve para poder indicar el valor de alguna medición respecto a un 
 - Progreso de alguna tarea
 - Etc.
 
-<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/bar.png?raw=true" width="200px" align="left">
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/bar.png?raw=true" width="300px" align="left">
 
 A diferencia de los demás widgets, este widget se construye a nivel de `dataset`, no de `grupo`. Para crear este widget, es necesario tener el siguiente sintaxis en un **dataset**:
 
@@ -66,7 +66,7 @@ A diferencia de los demás widgets, este widget se construye a nivel de `dataset
 
 El horizonte artificial es una representación de dos ejes de un giroscopio. Este instrumento es ampliamente utilizado en aeronaves y drones para darnos una idea general de la orientación de la aeronave.
 
-<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/gyro.png?raw=true" width="200px" align="left">
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/gyro.png?raw=true" width="300px" align="left">
 
 Hacer uso de este instrumento requiere generar un widget a nivel de `grupo`:
 
@@ -100,7 +100,7 @@ Hacer uso de este instrumento requiere generar un widget a nivel de `grupo`:
 
 Finalmente, el mapa puede ser utilizado para mostrar la ubicación del GPS. 
 
-<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/map.png?raw=true" width="200px" align="left">
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/map.png?raw=true" width="300px" align="left">
 
 Hacer uso de este instrumento requiere generar un widget a nivel de `grupo`:
 
