@@ -1,4 +1,4 @@
-Widgets allow you to view information from the serial device quickly and conveniently. The [communication protocol] (https://github.com/Serial-Studio/Serial-Studio/wiki/Communication-Protocol) explains how to instruct Serial Studio to generate widgets.
+Widgets allow you to view information from the serial device quickly and conveniently. The [communication protocol](https://github.com/Serial-Studio/Serial-Studio/wiki/Communication-Protocol) explains how to instruct Serial Studio to generate widgets.
 
 ## Accelerometer
 
