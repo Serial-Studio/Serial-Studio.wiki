@@ -21,18 +21,18 @@ Para crear este widget, es necesario tener el siguiente sintaxis en el **grupo**
    "d":[                                  # Arreglo de datos del grupo
       {
          "t":"Eje X",                     # Título del primer dato
-         "v":"%valor_actual_eje_x%",      # Valor del primer dato
-         "w":"x"                          # Especificar que este dato corresponde al eje x
+         "v":"%valor_actual_eje_x%",      # Valor actual del primer dato
+         "w":"x"                          # Opción de widget correspondiente (eje X)
       },
       {
          "t":"Eje Y",                     # Título del segundo dato
-         "v":"%valor_actual_eje_y%",      # Valor del segundo dato
-         "w":"y"                          # Especificar que este dato corresponde al eje y
+         "v":"%valor_actual_eje_y%",      # Valor actual del segundo dato
+         "w":"y"                          # Opción de widget correspondiente (eje Y)
       },
       {
          "t":"Eje Z",                     # Título del tercer dato
-         "v":"%valor_actual_eje_z%",      # Valor del tercer dato
-         "w":"z"                          # Especificar que este dato corresponde al eje z
+         "v":"%valor_actual_eje_z%",      # Valor actual del tercer dato
+         "w":"z"                          # Opción de widget correspondiente (eje Z)
       }
    ]
 }
@@ -53,7 +53,7 @@ A diferencia de los demás widgets, este widget se construye a nivel de `dataset
 ```
 {
    "t":"Voltaje de Batería",    # Título del dataset
-   "v":"%valor_actual%",        # Valor actual del dataset
+   "v":"%valor_actual%",        # Valor actual
    "w":"bar",                   # Especificación del tipo de widget (bar)
    "min":0,                     # Valor mínimo posible
    "max":5                      # Valor máximo posible
@@ -77,18 +77,18 @@ Hacer uso de este instrumento requiere generar un widget a nivel de `grupo`:
    "d":[
       {
          "t":"X",            # Título de conjunto de datos
-         "v":"%valor_x%",    # Valor de conjunto de datos
-         "w":"yaw"           # Correspondencia de valor (yaw)
+         "v":"%valor_x%",    # Valor actual
+         "w":"yaw"           # Opción de widget correspondiente (guiñada)
       },
       {
          "t":"Y",            # Título de conjunto de datos
-         "v":"%valor_y%",    # Valor de conjunto de datos
-         "w":"roll"          # Correspondencia de valor (roll)
+         "v":"%valor_y%",    # Valor actual
+         "w":"roll"          # Opción de widget correspondiente (roll)
       },
       {
          "t":"Z",            # Título de conjunto de datos     
-         "v":"%valor_z%",    # Valor de conjunto de datos
-         "w":"pitch"         # Correspondencia de valor (pitch)
+         "v":"%valor_z%",    # Valor actual
+         "w":"pitch"         # Opción de widget correspondiente (pitch)
       }
    ]
 }
@@ -107,17 +107,17 @@ Hacer uso de este instrumento requiere generar un widget a nivel de `grupo`:
 ```
 {
    "t":"GPS",                 # Título del grupo
-   "w":"map",                 # Tipo de widget del grupo
+   "w":"map",                 # Tipo de widget
    "d":[
       {
          "t":"Longitude",     # Título del conjunto de datos
-         "v":"%longitud%",    # Valor del conjunto de datos
-         "w":"lon"            # Correspondencia del dato al widget (longitud)
+         "v":"%longitud%",    # Valor actual
+         "w":"lon"            # Opción de widget correspondiente (longitud)
       },
       {
          "t":"Latitude",      # Título del conjunto de datos
-         "v":"%latitud%",     # Valor del conjunto de datos
-         "w":"lat"            # Correspondencia del dato al widget (latitud)
+         "v":"%latitud%",     # Valor actual
+         "w":"lat"            # Opción de widget correspondiente (latitud)
       }
    ]
 }
