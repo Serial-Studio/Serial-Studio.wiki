@@ -5,19 +5,19 @@ Puede utilizar este archivo para tener una idea general de cómo se crea un arch
    "t":"%1",
    "g":[
       {
-         "t":"Mission Status",
+         "t":"Estado de Misión",
          "d":[
             {
-               "t":"Runtime",
+               "t":"Tiempo de ejecución",
                "v":"%2",
                "u":"ms"
             },
             {
-               "t":"Packet count",
+               "t":"Número de trama",
                "v":"%3"
             },
             {
-               "t":"Battery voltage",
+               "t":"Voltaje de batería"
                "v":"%4",
                "g":true,
                "u":"V",
@@ -28,10 +28,10 @@ Puede utilizar este archivo para tener una idea general de cómo se crea un arch
          ]
       },
       {
-         "t":"Sensor Readings",
+         "t":"Lecturas de sensores",
          "d":[
             {
-               "t":"Temperature",
+               "t":"Temperatura",
                "v":"%5",
                "g":true,
                "u":"°C",
@@ -40,7 +40,7 @@ Puede utilizar este archivo para tener una idea general de cómo se crea un arch
                "max":80
             },
             {
-               "t":"Altitude",
+               "t":"Altitud",
                "v":"%6",
                "u":"m",
                "w":"bar",
@@ -48,7 +48,7 @@ Puede utilizar este archivo para tener una idea general de cómo se crea un arch
                "max":3000
             },
             {
-               "t":"Pressure",
+               "t":"Presión",
                "v":"%7",
                "u":"KPa",
                "g":true,
@@ -57,7 +57,7 @@ Puede utilizar este archivo para tener una idea general de cómo se crea un arch
                "max":102
             },
             {
-               "t":"External Temperature",
+               "t":"Temperatura externa",
                "v":"%8",
                "g":true,
                "u":"°C",
@@ -66,7 +66,7 @@ Puede utilizar este archivo para tener una idea general de cómo se crea un arch
                "max":80
             },
             {
-               "t":"Humidity",
+               "t":"Humedad",
                "v":"%9",
                "g":true,
                "u":"%",
@@ -81,52 +81,52 @@ Puede utilizar este archivo para tener una idea general de cómo se crea un arch
          "w":"map",
          "d":[
             {
-               "t":"GPS Time",
+               "t":"Hora GPS",
                "v":"%10"
             },
             {
-               "t":"Longitude",
+               "t":"Longitud",
                "v":"%11",
                "u":"°E",
                "w":"lon"
             },
             {
-               "t":"Latitude",
+               "t":"Latitud",
                "v":"%12",
                "u":"°N",
                "w":"lat"
             },
             {
-               "t":"Altitude",
+               "t":"Altitud",
                "v":"%13",
                "u":"m"
             },
             {
-               "t":"No. Sats",
+               "t":"Satélites",
                "v":"%14"
             }
          ]
       },
       {
-         "t":"Accelerometer",
+         "t":"Acelerómetro",
          "w":"accelerometer",
          "d":[
             {
-               "t":"X",
+               "t":"Aceleración en X",
                "v":"%15",
                "u":"m/s^2",
                "g":true,
                "w":"x"
             },
             {
-               "t":"Y",
+               "t":"Aceleración en Y",
                "v":"%16",
                "u":"m/s^2",
                "g":true,
                "w":"y"
             },
             {
-               "t":"Z",
+               "t":"Aceleración en Z",
                "v":"%17",
                "u":"m/s^2",
                "g":true,
@@ -135,25 +135,25 @@ Puede utilizar este archivo para tener una idea general de cómo se crea un arch
          ]
       },
       {
-         "t":"Gyroscope",
+         "t":"Giroscopio",
          "w":"gyro",
          "d":[
             {
-               "t":"X",
+               "t":"Rotación en X",
                "v":"%18",
                "u":"°",
                "g":true,
                "w":"yaw"
             },
             {
-               "t":"Y",
+               "t":"Rotación en Y",
                "v":"%19",
                "u":"°",
                "g":true,
                "w":"roll"
             },
             {
-               "t":"Z",
+               "t":"Rotación en Z",
                "v":"%20",
                "u":"°",
                "g":true,
