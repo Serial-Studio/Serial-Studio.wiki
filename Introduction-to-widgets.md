@@ -72,8 +72,8 @@ Making use of this instrument requires generating a widget at the `group` level:
 
 ```
 {
-   "t":"Gyroscope",          # Group title
-   "w":"gyro",               # Widget type
+   "t":"Gyroscope",             # Group title
+   "w":"gyro",                  # Widget type
    "d":[
       {
          "t":"X",               # Dataset title
