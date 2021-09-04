@@ -96,6 +96,42 @@ Making use of this instrument requires generating a widget at the `group` level:
 
 **Note:** the widget expects the received values to be measured in *degrees* with values from `-180°` to `180°`.
 
+## Compass
+
+The compass widget is useful for displaying heading data from magnetometers and similar sensors.
+
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/compass.png?raw=true" width="300px" align="left">
+
+To use it, add `compass` in the `w` field of any dataset. 
+
+```
+{
+   "t":"Compass",  # Dataset title
+   "v":"%1",       # Heading (0-360)
+   "w":"compass"   # Widget type
+ }
+```
+
+**Note:** the value field should be an integer in the range of `0` to `360`.<br/><br/>
+
+## Gauge
+
+The gauge widget can be used as an alternative to the bar/level widget. 
+
+<img src="https://github.com/Serial-Studio/Serial-Studio/blob/master/doc/screenshots/gauge.png?raw=true" width="300px" align="left">
+
+As with the bar & compass widgets, this widget is built at the `dataset` level, not the `group` level. To create this widget, you need to have the following syntax in a **dataset**:
+
+```
+{
+   "t":"Battery voltage",  # Dataset title
+   "v":"%current_value%,   # Dataset value
+   "w":"gauge",            # Widget type
+   "min":0,                # Minimum value in range
+   "max":100               # Maximum value in range
+}
+```
+
 ## Map
 
 Finally, the map can be used to show the GPS location.
