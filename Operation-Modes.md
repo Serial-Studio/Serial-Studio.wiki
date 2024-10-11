@@ -8,6 +8,10 @@ Serial Studio offers three flexible modes to visualize and organize data from yo
 - **JSON Project File Mode**: Opt for this when you need full control over the dashboard layout and customization, with the device sending only sensor data.
 - **No Parsing (Device Sends JSON Data)**: Use this mode when you want your device to define both the data and the dashboard layout dynamically.
 
+You can switch between these modes by clicking on the radio buttons in the setup panel:
+
+<img width="1185" alt="Operation Mode Selection" src="https://github.com/user-attachments/assets/15dbee57-9384-47ce-b133-fd05ca8bbb78">
+
 # Quick Plot Mode
 
 **Quick Plot Mode** is the simplest and fastest way to get started with Serial Studio. It automatically generates a dashboard with real-time plots based on comma-separated values (CSV) received from your device. This mode is perfect for users who want an Arduino-style plotting tool without needing to define any specific project files or configurations.
