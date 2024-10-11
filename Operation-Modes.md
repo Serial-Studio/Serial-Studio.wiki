@@ -107,17 +107,17 @@ Here’s an example of a JSON object that your device might send to Serial Studi
       "title": "Environment",
       "widget": "datagrid",
       "datasets": [
-        {"index": 0, "title": "Temperature", "units": "°C", "value": 22.5},
-        {"index": 1, "title": "Humidity", "units": "%", "value": 55}
+        {"index": 1, "title": "Temperature", "units": "°C", "value": "22.5"},
+        {"index": 2, "title": "Humidity", "units": "%", "value": "55"}
       ]
     },
     {
       "title": "Motion",
       "widget": "accelerometer",
       "datasets": [
-        {"index": 2, "title": "X-axis", "value": 0.12},
-        {"index": 3, "title": "Y-axis", "value": -0.05},
-        {"index": 4, "title": "Z-axis", "value": 9.81}
+        {"index": 3, "title": "X-axis", "value": "0.12"},
+        {"index": 4, "title": "Y-axis", "value": "-0.05"},
+        {"index": 5, "title": "Z-axis", "value": "9.81"}
       ]
     }
   ]
@@ -136,16 +136,16 @@ void setup() {
 
 void loop() {
   // Begin the JSON object with the start delimiter "/*"
-  Serial.println("/*");
+  Serial.print("/*");
   
-  // Send the JSON data
-  Serial.println("{\"title\":\"My Device Dashboard\", \"groups\":[{\"title\":\"Environment\", \"widget\":\"datagrid\", \"datasets\":[{\"index\":0,\"title\":\"Temperature\",\"units\":\"°C\",\"value\":22.5}, {\"index\":1,\"title\":\"Humidity\",\"units\":\"%\",\"value\":55}]},{\"title\":\"Motion\",\"widget\":\"accelerometer\", \"datasets\":[{\"index\":2,\"title\":\"X-axis\",\"value\":0.12}, {\"index\":3,\"title\":\"Y-axis\",\"value\":-0.05},{\"index\":4,\"title\":\"Z-axis\",\"value\":9.81}]}]}");
+  // Send the JSON data with data values as strings and index starting from 1
+  Serial.print("{\"title\":\"My Device Dashboard\", \"groups\":[{\"title\":\"Environment\", \"widget\":\"datagrid\", \"datasets\":[{\"index\":1,\"title\":\"Temperature\",\"units\":\"°C\",\"value\":\"22.5\"}, {\"index\":2,\"title\":\"Humidity\",\"units\":\"%\",\"value\":\"55\"}]},{\"title\":\"Motion\",\"widget\":\"accelerometer\", \"datasets\":[{\"index\":3,\"title\":\"X-axis\",\"value\":\"0.12\"}, {\"index\":4,\"title\":\"Y-axis\",\"value\":\"-0.05\"},{\"index\":5,\"title\":\"Z-axis\",\"value\":\"9.81\"}]}]}");
 
   // End the JSON object with the end delimiter "*/"
   Serial.println("*/");
 
-  // Wait for a second before sending the next frame
-  delay(1000);  
+  // Wait a little before sending the next frame
+  delay(50);  
 }
 ```
 
