@@ -46,15 +46,15 @@ For a step-by-step guide, refer to the [Quick Plot Mode tutorial](https://github
 
 **JSON Project File Mode** provides the highest level of customization. In this mode, you manually create a **JSON Project File** using Serial Studio's **Project Editor**. The project file defines the layout of the dashboard, the widgets, and how data from your device should be processed and displayed.
 
-Unlike **JSON-based Dashboard** mode, your device only needs to send the sensor values, while the dashboard structure is predefined in the project file.
+Unlike **Device-defined Dashboard** mode, your device only needs to send the sensor values, while the dashboard structure is predefined in the project file.
 
 ### How It Works
 - You create or load a **JSON Project File** that defines the dashboard structure, groups, datasets, and widgets.
 - Your device sends only the sensor values as a CSV string (e.g., `value1,value2,value3,...`) over any supported input method (Serial, BLE, or Network).
 - Serial Studio maps the values to the datasets defined in the project file and updates the dashboard in real-time based on the incoming frame data.
 - The device must send a **start delimiter**, **end delimiter**, and a **separator sequence** to indicate where a frame begins and ends:
-  - **Start Delimiter**: Customizable (configured by the user in the project editor, e.g., `"/*"`).
-  - **End Delimiter**: Customizable (configured by the user, e.g., `"*/"`).
+  - **Start Delimiter**: Customizable (configured by the user in the project file, e.g., `"/*"`).
+  - **End Delimiter**: Customizable (configured by the user in the project file, e.g., `"*/"`).
   - **Separator Sequence**: Defines how the values are separated inside the frame (e.g., a comma `,`).
 
 ### Example Frame
@@ -74,17 +74,16 @@ The frame data (`1023, 512, 850, 300, 45`) will be mapped to the appropriate dat
 
 ### Use Case
 
-This mode is ideal when you need full control over the dashboard's design and data mapping but want to keep the data being transmitted by your device simple (e.g., just sensor values). It is also useful for projects where the data format is consistent, but the dashboard layout needs to be pre-configured and tailored to specific requirements.
+This mode is ideal when you need full control over the dashboard’s design and data mapping, but want to keep the data being transmitted by your device simple (e.g., just sensor values). It is also useful for projects where the data format is consistent, but the dashboard layout needs to be pre-configured and tailored to specific requirements.
 
 ### How to Use JSON Project File Mode
 1. Open the **Project Editor** from the Serial Studio toolbar.
-2. Create or load a **JSON Project File** that defines your dashboard layout and data mapping. You can find more information about using the Project Editor [here](#project-editor).
+2. Create or load a **JSON Project File** that defines your dashboard layout, data mapping, **start delimiter**, **end delimiter**, and **separator sequence**. You can find more information about using the Project Editor [here](#project-editor).
    
-<img width="1082" alt="Project Editor" src="https://github.com/user-attachments/assets/6e5b6e05-8447-468e-b333-d0e85b983b82">
+   <img width="1082" alt="Project Editor" src="https://github.com/user-attachments/assets/6e5b6e05-8447-468e-b333-d0e85b983b82">
 
 3. Select your data source (Serial, Network, or BLE) in the **Setup Panel**.
-4. Set the **start delimiter**, **end delimiter**, and **separator sequence** in the **Setup Panel** to match your device’s frame format.
-5. Click **Connect** to start visualizing your custom dashboard.
+4. Click **Connect** to start visualizing your custom dashboard.
 
 # Device-defined Dashboard Mode
 
