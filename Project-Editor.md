@@ -130,6 +130,7 @@ This default parser simply splits the incoming data frame into individual elemen
 <img width="1082" alt="Frame Parser" src="https://github.com/user-attachments/assets/64d33f85-8b67-46b9-b7b7-bde8469c42c2">
 
 ⚠️ Remember to click on the **Apply** button to save your changes in the frame parser code!
+
 ⚠️ The function template must always be `parse(frame, separator)`, changing the function name or adding/removing arguments will result in a runtime error.
 
 ### Debugging the Frame Parser
