@@ -15,6 +15,6 @@ Serial Studio was born out of a need to create a flexible and reusable Ground St
 - **Customizable Frame Parsing:** Use JavaScript to preprocess incoming data frames for added flexibility.
 - **MQTT Support:** Publish and subscribe to data over the internet for real-time, distributed setups.
 
-# Getting Started
+## Getting Started
 
 Ready to start visualizing your data? [Click here](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started) for step-by-step instructions on installing Serial Studio and connecting your device.
