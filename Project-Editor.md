@@ -50,7 +50,7 @@ The **Project View** allows you to set general properties of the project, such a
 - **Conversion Method**: Choose how the data inside the frame delimiters should be processed. The available methods are:
   - **Normal (UTF8)**: Default text-based data processing.
   - **Hexadecimal**: This option is useful if your device sends binary data in hex format. Combined with a custom frame parser function, this can allow you to interpret and display binary data on the dashboard.
-  - **Base64**: Use this method to encode incoming in Base64 before passing it to the frame parser function.
+  - **Base64**: Use this method to encode incoming data in Base64 before passing it to the frame parser function.
 - **Thunderforest API Key**: Optional key for using Thunderforest map services in your project.
 - **MapTiler API Key**: Optional key for using MapTiler map services in your project.
 
