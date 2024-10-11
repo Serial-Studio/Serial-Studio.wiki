@@ -1,0 +1,158 @@
+# Introduction
+
+Serial Studio offers three flexible modes to visualize and organize data from your devices: **Quick Plot Mode**, **JSON Project File Mode**, and **JSON-based Dashboard**. Each mode provides different levels of customization, allowing you to choose the method that best fits your project. These modes are supported regardless of the data source (Serial, BLE, or Network Sockets).
+
+### Choosing the Right Mode
+
+- **Quick Plot Mode**: Best for fast and simple real-time plotting, perfect for quick sensor data visualization.
+- **JSON Project File Mode**: Opt for this when you need full control over the dashboard layout and customization, with the device sending only sensor data.
+- **JSON-based Dashboard**: Use this mode when you want your device to define both the data and the dashboard layout dynamically.
+
+# Quick Plot Mode
+
+**Quick Plot Mode** is the simplest and fastest way to get started with Serial Studio. It automatically generates a dashboard with real-time plots based on comma-separated values (CSV) received from your device. This mode is perfect for users who want an Arduino-style plotting tool without needing to define any specific project files or configurations.
+
+### How It Works
+- Your device sends data as a CSV string (e.g., `value1,value2,value3,...`) over any data source, such as serial, BLE, or network sockets (TCP/UDP).
+- Serial Studio automatically parses this data and plots each value on a separate graph.
+- As soon as the data is received and parsed, the software automatically switches to the **Dashboard View**.
+
+### Use Case
+
+This mode is ideal for quick visualization of sensor data from microcontrollers (such as Arduino or ESP32), where the data format is consistent and simple.
+
+### Example
+If your device sends this CSV string over any supported input method:
+
+```
+1023, 512, 850, 300, 45
+```
+
+Quick Plot Mode will generate a dashboard with 5 separate plots, each displaying the corresponding values in real-time.
+
+### How to Use Quick Plot Mode
+1. Select your data source (Serial, Network, or BLE) in the **Setup Panel**.
+2. Ensure your device is sending CSV-formatted data.
+3. Click **Connect** to begin visualizing the data.
+4. The dashboard will be automatically populated with plots based on the number of comma-separated values.
+
+# JSON Project File Mode
+
+**JSON Project File Mode** provides the highest level of customization. In this mode, you manually create a **JSON Project File** using Serial Studio's **Project Editor**. The project file defines the layout of the dashboard, the widgets, and how data from your device should be processed and displayed.
+
+Unlike **JSON-based Dashboard** mode, your device only needs to send the sensor values, while the dashboard structure is predefined in the project file.
+
+### How It Works
+- You create or load a **JSON Project File** that defines the dashboard structure, groups, datasets, and widgets.
+- Your device sends only the sensor values as a CSV string (e.g., `value1,value2,value3,...`) over any supported input method (Serial, BLE, or Network).
+- Serial Studio maps the values to the datasets defined in the project file and updates the dashboard in real-time based on the incoming frame data.
+- The device must send a **start delimiter**, **end delimiter**, and a **separator sequence** to indicate where a frame begins and ends:
+  - **Start Delimiter**: Customizable (configured by the user in the project editor, e.g., `"/*"`).
+  - **End Delimiter**: Customizable (configured by the user, e.g., `"*/"`).
+  - **Separator Sequence**: Defines how the values are separated inside the frame (e.g., a comma `,`).
+
+### Example Frame
+
+Your device might send the following data frame:
+
+```plaintext
+/*1023,512,850,300,45*/
+```
+
+In this example:
+- **Start Delimiter**: `/*`
+- **End Delimiter**: `*/`
+- **Separator**: `,`
+
+The frame data (`1023, 512, 850, 300, 45`) will be mapped to the appropriate datasets in the project file by using the index of each value in the array.
+
+### Use Case
+
+This mode is ideal when you need full control over the dashboard's design and data mapping but want to keep the data being transmitted by your device simple (e.g., just sensor values). It is also useful for projects where the data format is consistent, but the dashboard layout needs to be pre-configured and tailored to specific requirements.
+
+### How to Use JSON Project File Mode
+1. Open the **Project Editor** from the Serial Studio toolbar.
+2. Create or load a **JSON Project File** that defines your dashboard layout and data mapping. You can find more information about using the Project Editor [here](#project-editor).
+   
+<img width="1082" alt="Project Editor" src="https://github.com/user-attachments/assets/6e5b6e05-8447-468e-b333-d0e85b983b82">
+
+3. Select your data source (Serial, Network, or BLE) in the **Setup Panel**.
+4. Set the **start delimiter**, **end delimiter**, and **separator sequence** in the **Setup Panel** to match your device’s frame format.
+5. Click **Connect** to start visualizing your custom dashboard.
+
+# Device-defined Dashboard
+
+In **Device Sends JSON Data* mode, your device sends not only the sensor values but also a complete JSON structure that defines how the dashboard should look. This mode provides more control over the visualization by allowing your device to dynamically configure the dashboard with each data frame.
+
+### How It Works
+- Your device sends a JSON object that includes both the sensor values and the dashboard layout over any data source (Serial, BLE, or Network).
+- The dashboard is updated in real-time based on the incoming JSON structure.
+- The device must send the JSON object between hardcoded **start and end delimiters**:
+  - **Start Delimiter**: `/*` (hardcoded, like a C-style comment)
+  - **End Delimiter**: `*/` (hardcoded)
+
+### Use Case
+
+This mode is great for embedded systems where the device has enough processing power to manage and send its own JSON-encoded dashboard configuration, especially in scenarios where you want to programmatically control how data is visualized on the dashboard.
+
+### Example
+
+Here’s an example of a JSON object that your device might send to Serial Studio:
+
+```json
+{
+  "title": "My Device Dashboard",
+  "groups": [
+    {
+      "title": "Environment",
+      "widget": "multiple_plots",
+      "datasets": [
+        {"index": 0, "title": "Temperature", "units": "°C", "value": 22.5},
+        {"index": 1, "title": "Humidity", "units": "%", "value": 55}
+      ]
+    },
+    {
+      "title": "Motion",
+      "widget": "accelerometer",
+      "datasets": [
+        {"index": 2, "title": "X-axis", "value": 0.12},
+        {"index": 3, "title": "Y-axis", "value": -0.05},
+        {"index": 4, "title": "Z-axis", "value": 9.81}
+      ]
+    }
+  ]
+}
+```
+
+### Arduino Example
+
+Here’s a simple Arduino sketch that sends a JSON-encoded dashboard to Serial Studio:
+
+```cpp
+void setup() {
+  // Initialize serial communication at 115200 baud
+  Serial.begin(115200);  
+}
+
+void loop() {
+  // Begin the JSON object with the start delimiter "/*"
+  Serial.println("/*");
+  
+  // Send the JSON data
+  Serial.println("{\"title\":\"My Device Dashboard\", \"groups\":[{\"title\":\"Environment\", \"widget\":\"multiple_plots\", \"datasets\":[{\"index\":0,\"title\":\"Temperature\",\"units\":\"°C\",\"value\":22.5}, {\"index\":1,\"title\":\"Humidity\",\"units\":\"%\",\"value\":55}]},{\"title\":\"Motion\",\"widget\":\"accelerometer\", \"datasets\":[{\"index\":2,\"title\":\"X-axis\",\"value\":0.12}, {\"index\":3,\"title\":\"Y-axis\",\"value\":-0.05},{\"index\":4,\"title\":\"Z-axis\",\"value\":9.81}]}]}");
+
+  // End the JSON object with the end delimiter "*/"
+  Serial.println("*/");
+
+  // Wait for a second before sending the next frame
+  delay(1000);  
+}
+```
+
+This Arduino code sends the complete JSON-encoded dashboard to Serial Studio, with sensor values embedded within the JSON structure.
+
+### How to Use JSON-based Dashboard Mode
+1. Ensure your device is configured to send the JSON-encoded data between the hardcoded delimiters (`/*` and `*/`) over your selected data source (Serial, Network, or BLE).
+2. Select your data source in the **Setup Panel**.
+3. Click **Connect** to start visualizing the JSON-based dashboard.
+4. The dashboard will be dynamically updated based on the incoming JSON data.
