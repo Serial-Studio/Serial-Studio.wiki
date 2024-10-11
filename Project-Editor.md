@@ -147,7 +147,7 @@ function parse(frame, separator) {
 
     // Split the frame based on the separator and log the result
     let parsedValues = frame.split(separator);
-    console.log("Parsed values: " + parsedValues);
+    console.log("Parsed values: " + JSON.stringify(parsedValues));
 
     // Return the parsed values
     return parsedValues;
