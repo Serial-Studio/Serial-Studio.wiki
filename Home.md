@@ -1,12 +1,12 @@
-### Introduction to Serial Studio
+# Introduction to Serial Studio
 
 **Serial Studio** is an open-source, multi-platform data visualization tool designed for embedded engineers, students, hackers, and educators. It allows you to visualize, analyze, and represent data from your projects and devices without the need for custom-built, project-specific software. Whether you are working on a CanSat competition, a data acquisition project, or simply experimenting with sensors, Serial Studio adapts to a wide range of use cases.
 
-### Why Serial Studio?
+## Why Serial Studio?
 
 Serial Studio was born out of a need to create a flexible and reusable Ground Station Software for multiple embedded projects. Instead of building new software for each project, the goal was to provide an adaptable tool that lets users define how incoming data is processed and displayed. Today, Serial Studio supports data retrieval from hardware serial ports, MQTT, Bluetooth Low Energy (BLE), and network sockets (TCP/UDP), making it suitable for a variety of embedded systems projects.
 
-### Key Features
+## Key Features
 - **Cross-platform:** Runs on Windows, macOS, and Linux.
 - **Real-time Data Visualization:** Build customizable dashboards to visualize your sensor data.
 - **Multiple Data Sources:** Collect data from serial ports, MQTT, BLE, and network sockets (TCP/UDP).
@@ -15,6 +15,6 @@ Serial Studio was born out of a need to create a flexible and reusable Ground St
 - **Customizable Frame Parsing:** Use JavaScript to preprocess incoming data frames for added flexibility.
 - **MQTT Support:** Publish and subscribe to data over the internet for real-time, distributed setups.
 
-### Getting Started
+# Getting Started
 
 Ready to start visualizing your data? [Click here](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started) for step-by-step instructions on installing Serial Studio and connecting your device.
