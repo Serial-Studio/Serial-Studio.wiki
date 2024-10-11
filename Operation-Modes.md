@@ -105,7 +105,7 @@ Here’s an example of a JSON object that your device might send to Serial Studi
   "groups": [
     {
       "title": "Environment",
-      "widget": "multiple_plots",
+      "widget": "datagrid",
       "datasets": [
         {"index": 0, "title": "Temperature", "units": "°C", "value": 22.5},
         {"index": 1, "title": "Humidity", "units": "%", "value": 55}
@@ -139,7 +139,7 @@ void loop() {
   Serial.println("/*");
   
   // Send the JSON data
-  Serial.println("{\"title\":\"My Device Dashboard\", \"groups\":[{\"title\":\"Environment\", \"widget\":\"multiple_plots\", \"datasets\":[{\"index\":0,\"title\":\"Temperature\",\"units\":\"°C\",\"value\":22.5}, {\"index\":1,\"title\":\"Humidity\",\"units\":\"%\",\"value\":55}]},{\"title\":\"Motion\",\"widget\":\"accelerometer\", \"datasets\":[{\"index\":2,\"title\":\"X-axis\",\"value\":0.12}, {\"index\":3,\"title\":\"Y-axis\",\"value\":-0.05},{\"index\":4,\"title\":\"Z-axis\",\"value\":9.81}]}]}");
+  Serial.println("{\"title\":\"My Device Dashboard\", \"groups\":[{\"title\":\"Environment\", \"widget\":\"datagrid\", \"datasets\":[{\"index\":0,\"title\":\"Temperature\",\"units\":\"°C\",\"value\":22.5}, {\"index\":1,\"title\":\"Humidity\",\"units\":\"%\",\"value\":55}]},{\"title\":\"Motion\",\"widget\":\"accelerometer\", \"datasets\":[{\"index\":2,\"title\":\"X-axis\",\"value\":0.12}, {\"index\":3,\"title\":\"Y-axis\",\"value\":-0.05},{\"index\":4,\"title\":\"Z-axis\",\"value\":9.81}]}]}");
 
   // End the JSON object with the end delimiter "*/"
   Serial.println("*/");
