@@ -1,16 +1,16 @@
 # Introduction
 
-Serial Studio offers three flexible modes to visualize and organize data from your devices: **Quick Plot Mode**, **JSON Project File Mode**, and **Device-defined Dashboard**. Each mode provides different levels of customization, allowing you to choose the method that best fits your project. These modes are supported regardless of the data source (Serial, BLE, or Network Sockets).
+Serial Studio offers three flexible operation modes to visualize and organize data from your devices: **Quick Plot Mode**, **JSON Project File Mode**, and **Device-defined Dashboard**. Each mode provides different levels of customization, allowing you to choose the method that best fits your project. These modes are supported regardless of the data source (Serial, BLE, or Network Sockets).
+
+You can switch between these modes by clicking on the radio buttons in the setup panel:
+
+<img width="1185" alt="Operation Mode Selection" src="https://github.com/user-attachments/assets/15dbee57-9384-47ce-b133-fd05ca8bbb78">
 
 ### Choosing the Right Mode
 
 - **Quick Plot Mode**: Best for fast and simple real-time plotting, perfect for quick sensor data visualization.
 - **JSON Project File Mode**: Opt for this when you need full control over the dashboard layout and customization, with the device sending only sensor data.
 - **No Parsing (Device Sends JSON Data)**: Use this mode when you want your device to define both the data and the dashboard layout dynamically.
-
-You can switch between these modes by clicking on the radio buttons in the setup panel:
-
-<img width="1185" alt="Operation Mode Selection" src="https://github.com/user-attachments/assets/15dbee57-9384-47ce-b133-fd05ca8bbb78">
 
 # Quick Plot Mode
 
