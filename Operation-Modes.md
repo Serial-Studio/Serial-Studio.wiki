@@ -112,17 +112,70 @@ Here’s an example of a JSON object that your device might send to Serial Studi
       "title": "Environment",
       "widget": "datagrid",
       "datasets": [
-        {"index": 1, "title": "Temperature", "units": "°C", "value": "22.5"},
-        {"index": 2, "title": "Humidity", "units": "%", "value": "55"}
+        {
+          "index": 1,
+          "title": "Temperature",
+          "units": "°C",
+          "value": "22.5",
+          "widget": "gauge"
+        },
+        {
+          "index": 2,
+          "title": "Humidity",
+          "units": "%",
+          "value": "55",
+          "widget": "bar",
+          "min": 0,
+          "max": 100
+        }
       ]
     },
     {
       "title": "Motion",
       "widget": "accelerometer",
       "datasets": [
-        {"index": 3, "title": "X-axis", "value": "0.12"},
-        {"index": 4, "title": "Y-axis", "value": "-0.05"},
-        {"index": 5, "title": "Z-axis", "value": "9.81"}
+        {
+          "index": 3,
+          "title": "X-axis",
+          "value": "0.12",
+          "widget": "x"
+        },
+        {
+          "index": 4,
+          "title": "Y-axis",
+          "value": "-0.05",
+          "widget": "y"
+        },
+        {
+          "index": 5,
+          "title": "Z-axis",
+          "value": "9.81",
+          "widget": "z"
+        }
+      ]
+    },
+    {
+      "title": "Location",
+      "widget": "map",
+      "datasets": [
+        {
+          "index": 6,
+          "title": "Latitude",
+          "value": "37.7749",
+          "widget": "lat"
+        },
+        {
+          "index": 7,
+          "title": "Longitude",
+          "value": "-122.4194",
+          "widget": "lon"
+        },
+        {
+          "index": 8,
+          "title": "Altitude",
+          "value": "30",
+          "widget": "alt"
+        }
       ]
     }
   ]
@@ -136,21 +189,28 @@ Here’s a simple Arduino sketch that sends a JSON-encoded dashboard to Serial S
 ```cpp
 void setup() {
   // Initialize serial communication at 115200 baud
-  Serial.begin(115200);  
+  Serial.begin(115200); 
 }
 
 void loop() {
-  // Begin the JSON object with the start delimiter "/*"
+  // Send the start delimiter
   Serial.print("/*");
+
+  // Send JSON data
+  Serial.print("{\"title\":\"My Device Dashboard\", \"groups\":[{\"title\":\"Environment\",\"widget\":\"datagrid\",\"datasets\":[{\"index\":1,\"title\":\"Temperature\",\"units\":\"°C\",\"value\":\"22.5\",\"widget\":\"gauge\"},");
+  Serial.print("{\"index\":2,\"title\":\"Humidity\",\"units\":\"%\",\"value\":\"55\",\"widget\":\"bar\",\"min\":0,\"max\":100}]},");
+  Serial.print("{\"title\":\"Motion\",\"widget\":\"accelerometer\",\"datasets\":[{\"index\":3,\"title\":\"X-axis\",\"value\":\"0.12\",\"widget\":\"x\"},");
+  Serial.print("{\"index\":4,\"title\":\"Y-axis\",\"value\":\"-0.05\",\"widget\":\"y\"},");
+  Serial.print("{\"index\":5,\"title\":\"Z-axis\",\"value\":\"9.81\",\"widget\":\"z\"}]},");
+  Serial.print("{\"title\":\"Location\",\"widget\":\"map\",\"datasets\":[{\"index\":6,\"title\":\"Latitude\",\"value\":\"37.7749\",\"widget\":\"lat\"},");
+  Serial.print("{\"index\":7,\"title\":\"Longitude\",\"value\":\"-122.4194\",\"widget\":\"lon\"},");
+  Serial.print("{\"index\":8,\"title\":\"Altitude\",\"value\":\"30\",\"widget\":\"alt\"}]}]}");
+
+  // Send the end delimiter
+  Serial.print("*/");
   
-  // Send the JSON data with data values as strings and index starting from 1
-  Serial.print("{\"title\":\"My Device Dashboard\", \"groups\":[{\"title\":\"Environment\", \"widget\":\"datagrid\", \"datasets\":[{\"index\":1,\"title\":\"Temperature\",\"units\":\"°C\",\"value\":\"22.5\"}, {\"index\":2,\"title\":\"Humidity\",\"units\":\"%\",\"value\":\"55\"}]},{\"title\":\"Motion\",\"widget\":\"accelerometer\", \"datasets\":[{\"index\":3,\"title\":\"X-axis\",\"value\":\"0.12\"}, {\"index\":4,\"title\":\"Y-axis\",\"value\":\"-0.05\"},{\"index\":5,\"title\":\"Z-axis\",\"value\":\"9.81\"}]}]}");
-
-  // End the JSON object with the end delimiter "*/"
-  Serial.println("*/");
-
-  // Wait a little before sending the next frame
-  delay(50);  
+  // Short delay before sending the next frame
+  delay(50);
 }
 ```
 
