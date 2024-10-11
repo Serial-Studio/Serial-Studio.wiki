@@ -209,8 +209,8 @@ void loop() {
   // Send the end delimiter
   Serial.print("*/");
   
-  // Short delay before sending the next frame
-  delay(50);
+  // Delay before sending the next frame
+  delay(1000);
 }
 ```
 
