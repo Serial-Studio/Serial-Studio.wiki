@@ -158,8 +158,6 @@ In this example:
 - The `console.log()` function prints the raw frame data, the separator being used, and the parsed values as an array.
 - This helps you debug the function by observing the data flow and ensuring that the function behaves as expected.
 
-By using `console.log()`, you can trace how each frame is processed and troubleshoot issues with your parsing logic.
-
 ## **Action View** (when an action is selected)
 
 The **Action View** is where you configure **actions**, which are buttons displayed on the dashboard. These buttons can be used to send specific commands or data to your device when clicked by the user. Each action is fully customizable, from its label and icon to the data it sends.
