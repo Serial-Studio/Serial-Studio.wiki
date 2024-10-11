@@ -188,6 +188,127 @@ Once you have finished setting up your project:
 - Click **Save** on the toolbar to save the project to a JSON file.
 - This file can then be loaded by Serial Studio to visualize data according to your project’s configuration.
 
-# Summary
+# Step-by-Step Tutorial: Visualizing Arduino Sensor Data
 
-The **Project Editor** in Serial Studio gives you full control over your dashboard's layout and data mapping. By using the toolbar, tree view, and various item-specific views, you can easily create complex dashboards with multiple datasets, widgets, and actions. Whether you're visualizing sensor data or controlling a device through action buttons, the **Project Editor** provides the flexibility needed for a wide range of embedded projects.
+In this tutorial, we will walk you through how to use **Serial Studio** to visualize analog sensor data from an Arduino using the **Project Editor** and a **custom frame parser**.
+
+### Requirements
+- **Arduino** (with at least 6 analog input ports, e.g., Arduino Uno)
+- **Serial Studio**
+- USB cable to connect the Arduino to your computer
+
+### Step 1: Upload the Arduino Code
+
+First, upload the following code to your Arduino. This sketch reads values from the six analog pins (A0 to A5) and sends the values as a comma-separated string over serial, wrapped with start and end delimiters.
+
+#### Arduino Code:
+
+```cpp
+void setup() {
+  // Initialize serial communication at 115200 baud
+  Serial.begin(115200);
+}
+
+void loop() {
+  // Read analog values from all ADC ports (A0 to A5 on most Arduinos)
+  int sensorValue1 = analogRead(A0);
+  int sensorValue2 = analogRead(A1);
+  int sensorValue3 = analogRead(A2);
+  int sensorValue4 = analogRead(A3);
+  int sensorValue5 = analogRead(A4);
+  int sensorValue6 = analogRead(A5);
+
+  // Send start delimiter
+  Serial.print("/*");
+
+  // Send the values as a comma-separated string
+  Serial.print(sensorValue1);
+  Serial.print(",");
+  Serial.print(sensorValue2);
+  Serial.print(",");
+  Serial.print(sensorValue3);
+  Serial.print(",");
+  Serial.print(sensorValue4);
+  Serial.print(",");
+  Serial.print(sensorValue5);
+  Serial.print(",");
+  Serial.print(sensorValue6);
+
+  // Send end delimiter
+  Serial.print("*/");
+  Serial.print("\n");
+
+  // Small delay between readings
+  delay(20);
+}
+```
+
+### Step 2: Open Serial Studio
+
+1. Download and install **Serial Studio** (if you haven’t already) from the [releases page](https://github.com/Serial-Studio/Serial-Studio/releases/latest).
+2. Connect your Arduino to your computer via USB.
+3. Open **Serial Studio**.
+
+### Step 3: Create a New Project
+
+1. In **Serial Studio**, open the **Project Editor** by clicking on the **Project Editor** button in the toolbar.
+2. Click **New** to create a new project.
+3. Set a **Project Title** (e.g., "Arduino Sensor Data").
+4. Configure the **Frame Delimiters**:
+   - **Start Delimiter**: `/*`
+   - **End Delimiter**: `*/`
+   - **Separator**: `,`
+
+### Step 4: Add Datasets
+
+1. Add a new **Group** by clicking the **Add Multiple Plots** button in the toolbar.
+2. For each analog input (A0 to A5), add a dataset:
+   - Click the **Add Dataset** button in the **Group View**.
+   - Set the **Title** to something descriptive (e.g., "Sensor 1", "Sensor 2", etc.).
+   - Set the **Index** value:
+     - A0 -> Index 1
+     - A1 -> Index 2
+     - A2 -> Index 3
+     - A3 -> Index 4
+     - A4 -> Index 5
+     - A5 -> Index 6
+   - Choose the plot type (e.g., **FFT Plot**).
+
+<img width="1082" alt="Example" src="https://github.com/user-attachments/assets/1d103228-79ad-45dd-93b1-afd64fb5aed3">
+
+### Step 5: Frame Parser Function (Optional)
+
+If you want to customize the frame parser function, go to the **Frame Parser Function View**. By default, the function will split the data using the configured separator (`,`), but you can add custom logic if needed.
+
+Here’s the default function:
+
+```javascript
+function parse(frame, separator) {
+    return frame.split(separator);
+}
+```
+
+### Step 6: Connect to the Arduino
+
+1. Go back to the **Setup Panel** in **Serial Studio**.
+2. Select the **Serial** input method.
+3. Choose the correct serial port (the one your Arduino is connected to).
+4. Set the baud rate to **115200** (to match the baud rate in the Arduino code).
+5. Click **Connect**.
+
+### Step 7: Visualize the Data
+
+Once connected, the data will start streaming in real time, and the dashboard will display the sensor readings for each analog input. You should see the values changing as you adjust the inputs (e.g., by connecting different sensors or adjusting the input voltage).
+
+<img width="1185" alt="Project File Dashboard" src="https://github.com/user-attachments/assets/f919eacd-de79-4015-ad0d-b14b10a284c2">
+
+### Summary of Steps:
+
+1. Upload the provided Arduino code to your board.
+2. Open Serial Studio and create a new project.
+3. Set the frame delimiters and separator.
+4. Add datasets for each analog input (A0 to A5).
+5. Optionally, customize the frame parser function.
+6. Connect to your Arduino and start visualizing the sensor data.
+
+This tutorial gives you a simple way to visualize real-time data from your Arduino using Serial Studio. You can expand on this by adding more sensors or customizing the dashboard further.
