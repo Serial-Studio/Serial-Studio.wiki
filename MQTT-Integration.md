@@ -71,7 +71,7 @@ For a simple configuration where you publish frame data:
 4. **Client ID**: `SerialStudioClient`
 5. **Click "Connect"** to start sending frame data to the MQTT broker.
 
-<img width="682" alt="MQTT Setup" src="https://github.com/user-attachments/assets/bf09e63f-6aef-462f-95a2-37da83c8a4ec">
+<img width="682" alt="MQTT Setup" src="https://github.com/user-attachments/assets/7578fd9e-8aab-4753-bd23-9429c22dac24">
 
 ## MQTT Data Visualization
 
