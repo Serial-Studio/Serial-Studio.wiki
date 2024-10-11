@@ -25,3 +25,7 @@
 - [Enabling CSV Export](https://github.com/Serial-Studio/Serial-Studio/wiki/CSV-Import-&-Export#enabling-csv-export)
 - [CSV Storage Location](https://github.com/Serial-Studio/Serial-Studio/wiki/CSV-Import-&-Export#where-csv-files-are-stored)
 - [CSV Player](https://github.com/Serial-Studio/Serial-Studio/wiki/CSV-Import-&-Export#csv-player)
+
+### [MQTT Integration](https://github.com/Serial-Studio/Serial-Studio/wiki/MQTT-Integration)
+- [What is MQTT?](https://github.com/Serial-Studio/Serial-Studio/wiki/MQTT-Integration#what-is-mqtt)
+- [MQTT in Serial Studio](https://github.com/Serial-Studio/Serial-Studio/wiki/MQTT-Integration#mqtt-integration-in-serial-studio)
