@@ -40,6 +40,8 @@ Quick Plot Mode will generate a dashboard with 5 separate plots, each displaying
 3. Click **Connect** to begin visualizing the data.
 4. The dashboard will be automatically populated with plots based on the number of comma-separated values.
 
+For a step-by-step guide, refer to the [Quick Plot Mode tutorial](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started#connecting-a-device-quick-plot-mode) in the **Getting Started** section.
+
 # JSON Project File Mode
 
 **JSON Project File Mode** provides the highest level of customization. In this mode, you manually create a **JSON Project File** using Serial Studio's **Project Editor**. The project file defines the layout of the dashboard, the widgets, and how data from your device should be processed and displayed.
