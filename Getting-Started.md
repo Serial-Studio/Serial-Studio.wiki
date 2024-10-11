@@ -114,8 +114,6 @@ void loop() {
 
 <img width="1185" alt="Screenshot 2024-10-10 at 11 32 50 p m" src="https://github.com/user-attachments/assets/e65014e8-f466-432a-8695-10c05b21ea6b">
 
-Sure! Here's the revised **Summary** section with the added links to further explain the operation modes and guide users to the project editor for more advanced configurations:
-
 ## Summary
 
 In this simple tutorial, we connected an Arduino to Serial Studio using **Quick Plot Mode**, which automatically generated a real-time dashboard of the analog sensor readings. With this mode, you can quickly visualize sensor data from any device that outputs comma-separated values over serial communication.
