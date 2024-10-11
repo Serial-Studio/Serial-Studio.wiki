@@ -79,12 +79,15 @@ A **secondary toolbar** is available in the **Dataset View** to toggle dataset p
 
 <img width="1082" alt="Dataset View" src="https://github.com/user-attachments/assets/bfe0e8b7-f4e7-4492-b5d1-191c648c8818">
 
+Sure! I’ll add a code block example to show a full frame, highlight how the frame is parsed using the delimiters and separator, and indicate the data that is passed to the frame parser function.
+
+Here’s the updated text with the code block:
+
 ## **Frame Parser Function View**
 
 The **Frame Parser Function View** allows you to customize how incoming data frames are parsed. This view contains a JavaScript editor where you can write or modify the function that processes the incoming data based on your project’s needs.
 
 ### Reminder: How Frames Are Parsed
-
 Frames are parsed according to the **start delimiter**, **end delimiter**, and **separator sequence** that are configured in the project settings (in the **Project View**). The input passed to the frame parser function is only the data between the start and end delimiters, and the function uses the separator sequence to split or process the data elements within the frame.
 
 - **Start Delimiter**: Indicates where a frame begins.
@@ -92,6 +95,27 @@ Frames are parsed according to the **start delimiter**, **end delimiter**, and *
 - **Separator Sequence**: Defines how the data values within the frame are separated (e.g., comma `,`, semicolon `;`, etc.).
 
 The frame parser function is responsible for processing the content of the frame, which means the function only works with the data between the delimiters, and it should return the parsed values as an array.
+
+### Example Frame
+
+```plaintext
+/*1023,512,850,300,45*/
+```
+
+In this example:
+- **Start Delimiter**: `/*`
+- **End Delimiter**: `*/`
+- **Separator Sequence**: `,` (comma)
+
+The data inside the delimiters is: `1023,512,850,300,45`.
+
+This string will be passed to the frame parser function and split based on the separator, resulting in the following array:
+
+```json
+["1023", "512", "850", "300", "45"]
+```
+
+The frame parser function will return this array to be used by the dashboard widgets.
 
 ### Using Global Variables
 
