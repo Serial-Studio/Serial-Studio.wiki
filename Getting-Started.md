@@ -6,7 +6,7 @@ You can download and install the latest version of Serial Studio for your platfo
 1. Download the installer file.
 2. Double-click the installer to begin the installation.
 
-#### ⚠️ Unknown Developer Warning
+**⚠️ Unknown Developer Warning**
 
 Windows may show a warning about an "unknown developer" since the installer is not digitally signed. You can safely ignore this warning:
 - Click **More Info** on the warning dialog.
