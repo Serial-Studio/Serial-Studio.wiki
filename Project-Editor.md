@@ -120,25 +120,6 @@ You can declare global variables outside the frame parser function, allowing the
 ### Default Frame Parser Function:
 
 ```javascript
-/**
- * This function splits a data frame using the project-specified separator,
- * allowing you to customize frame parsing for different project requirements.
- *
- * Global variables can maintain a constant output array, enabling a single
- * Serial Studio project to display information consistently, even with varying
- * frame types.
- *
- * @param[in]  frame      The latest received frame as a string.
- * @param[in]  separator  The data separator defined in the JSON project.
- * @return     Array of strings containing the parsed frame elements.
- *
- * @note Only data within the delimiters is processed.
- * @note Declare global variables outside @c parse() for state/configuration.
- *
- * @example
- * Given frame: "value1,value2,value3", separator: ","
- * Returns: ["value1", "value2", "value3"]
- */
 function parse(frame, separator) {
     return frame.split(separator);
 }
@@ -149,6 +130,7 @@ This default parser simply splits the incoming data frame into individual elemen
 <img width="1082" alt="Frame Parser" src="https://github.com/user-attachments/assets/64d33f85-8b67-46b9-b7b7-bde8469c42c2">
 
 ⚠️ Remember to click on the **Apply** button to save your changes in the frame parser code!
+⚠️ The function template must always be `parse(frame, separator)`, changing the function name or adding/removing arguments will result in a runtime error.
 
 ### Debugging the Frame Parser
 
