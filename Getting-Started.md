@@ -53,23 +53,25 @@ void setup() {
 
 void loop() {
   // Read analog values from all ADC ports (A0 to A5 on most Arduinos)
-  int sensorValue1 = analogRead(A0);
-  int sensorValue2 = analogRead(A1);
-  int sensorValue3 = analogRead(A2);
-  int sensorValue4 = analogRead(A3);
-  int sensorValue5 = analogRead(A4);
-  int sensorValue6 = analogRead(A5);
+  int adc0 = analogRead(A0);
+  int adc1 = analogRead(A1);
+  int adc2 = analogRead(A2);
+  int adc3 = analogRead(A3);
+  int adc4 = analogRead(A4);
+  int adc5 = analogRead(A5);
 
   // Send the values as a comma-separated string
-  Serial.print(sensorValue1);
+  Serial.print(adc0);
   Serial.print(",");
-  Serial.print(sensorValue2);
+  Serial.print(adc1);
   Serial.print(",");
-  Serial.print(sensorValue3);
+  Serial.print(adc2);
   Serial.print(",");
-  Serial.print(sensorValue4);
+  Serial.print(adc3);
   Serial.print(",");
-  Serial.print(sensorValue5);
+  Serial.print(adc4);
+  Serial.print(",");
+  Serial.print(adc5);
   Serial.print("\n");
 
   // Small delay between readings
@@ -78,8 +80,8 @@ void loop() {
 ```
 
 1. **Upload the code** to your Arduino board using the Arduino IDE.
-   
-<img width="944" alt="Uploading code in Arduino IDE" src="https://github.com/user-attachments/assets/1f4a211c-5c62-4075-92a1-a94f9926b504">
+
+<img width="944" alt="Uploading code in Arduino IDE" src="https://github.com/user-attachments/assets/40d15c59-8510-452a-b057-a4b2c841657c">
 
 2. Once the code is uploaded, your Arduino will start sending readings over the serial port.
 
@@ -104,19 +106,19 @@ void loop() {
 
 1. After connecting Serial Studio to the serial port, the data stream from your Arduino will appear in the **Console Panel**. The values will be automatically parsed by Serial Studio in **Quick Plot Mode**, which switches to the **Dashboard View** automatically once the data is parsed.
 
-<img width="1185" alt="Console showing data stream from Arduino" src="https://github.com/user-attachments/assets/109e7631-b960-4474-b951-58bda0d3b357">
+<img width="1185" alt="Console showing data stream from Arduino" src="https://github.com/user-attachments/assets/09fa5c02-e26a-423c-b563-fa7f246920f0">
 
 2. In the **Dashboard View**, you will see real-time plots of your data. By default, each analog input (A0–A5) will be represented as a separate plot on the dashboard.
 
-<img width="1185" alt="Dashboard displaying data stream from Arduino" src="https://github.com/user-attachments/assets/80db40fb-f80b-49fc-8bf9-acfd79a3a3f3">
+<img width="1185" alt="Dashboard displaying data stream from Arduino" src="https://github.com/user-attachments/assets/861d78e9-fd70-4206-9aff-87495e44c483">
 
 3. On the **Widgets Setup** sidebar (left side of the screen), you can toggle the visibility of individual plots & widgets.
 
-<img width="1185" alt="Screenshot 2024-10-10 at 11 32 50 p m" src="https://github.com/user-attachments/assets/e65014e8-f466-432a-8695-10c05b21ea6b">
+<img width="1185" alt="Screenshot 2024-10-10 at 11 42 27 p m" src="https://github.com/user-attachments/assets/af62ec93-1e8c-402a-9e4e-f2c790ae68e2">
 
 ## Summary
 
-In this simple tutorial, we connected an Arduino to Serial Studio using **Quick Plot Mode**, which automatically generated a real-time dashboard of the analog sensor readings. With this mode, you can quickly visualize sensor data from any device that outputs comma-separated values over serial communication.
+In this simple tutorial, we connected an Arduino to Serial Studio using **Quick Plot Mode**, which automatically generated a real-time dashboard of the ADC port readings of the microcontroller. With this mode, you can quickly visualize sensor data from any device that outputs comma-separated values over serial communication.
 
 - Want to learn more about the different **Operation Modes**? [Click here](#operation-modes) to explore how to use JSON-based dashboards or project files for more flexibility.
 - Ready to create more complex dashboards or use widgets like bars, levels, and gauges? [Click here](#project-editor) to get started with the **Project Editor**.
