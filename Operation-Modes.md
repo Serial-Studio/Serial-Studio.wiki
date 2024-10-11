@@ -78,7 +78,7 @@ This mode is ideal when you need full control over the dashboard’s design and 
 
 ### How to Use JSON Project File Mode
 1. Open the **Project Editor** from the Serial Studio toolbar.
-2. Create or load a **JSON Project File** that defines your dashboard layout, data mapping, **start delimiter**, **end delimiter**, and **separator sequence**. You can find more information about using the Project Editor [here](#project-editor).
+2. Create or load a **JSON Project File** that defines your dashboard layout, data mapping, **start delimiter**, **end delimiter**, and **separator sequence**. You can find more information about using the Project Editor [here](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor).
    
    <img width="1082" alt="Project Editor" src="https://github.com/user-attachments/assets/6e5b6e05-8447-468e-b333-d0e85b983b82">
 
