@@ -1,5 +1,20 @@
-### [🔰 Home](https://github.com/Serial-Studio/Serial-Studio/wiki)
-### [⚙️ Getting Started](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started)
-### [🔌 Data Sources](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources)
-### [ℹ️ Operation Modes](https://github.com/Serial-Studio/Serial-Studio/wiki/Operation-Modes)
-### [✏️ Project Editor](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor)
+### [Home](https://github.com/Serial-Studio/Serial-Studio/wiki)
+
+### [Getting Started](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started)
+- [Installation](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started#installation)
+- [Quick Plots Tutorial](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started#connecting-a-device-quick-plot-mode)
+
+### [Data Sources](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources)
+- [Serial Port](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#serial-port-configuration)
+- [Network Socket](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#network-socket-configuration)
+- [Bluetooth Low Energy (BLE)](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#bluetooth-low-energy-ble-configuration)
+
+### [Operation Modes](https://github.com/Serial-Studio/Serial-Studio/wiki/Operation-Modes)
+- [Quick Plot](https://github.com/Serial-Studio/Serial-Studio/wiki/Operation-Modes#quick-plot-mode)
+- [JSON Project File](https://github.com/Serial-Studio/Serial-Studio/wiki/Operation-Modes#json-project-file-mode)
+- [Device-Defined Dashboard](https://github.com/Serial-Studio/Serial-Studio/wiki/Operation-Modes#device-defined-dashboard-mode)
+
+### [Project Editor](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor)
+- [Overview](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#overview-of-the-project-editor-interface)
+- [Frame Parser](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#frame-parser-function-view)
+- [Project File Tutorial](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#step-by-step-tutorial-visualizing-arduino-sensor-data)
