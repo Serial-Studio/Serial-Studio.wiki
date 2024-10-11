@@ -117,7 +117,9 @@ Here’s an example of a JSON object that your device might send to Serial Studi
           "title": "Temperature",
           "units": "°C",
           "value": "22.5",
-          "widget": "gauge"
+          "widget": "gauge",
+          "min": 0,
+          "max": 100
         },
         {
           "index": 2,
@@ -197,7 +199,7 @@ void loop() {
   Serial.print("/*");
 
   // Send JSON data
-  Serial.print("{\"title\":\"My Device Dashboard\", \"groups\":[{\"title\":\"Environment\",\"widget\":\"datagrid\",\"datasets\":[{\"index\":1,\"title\":\"Temperature\",\"units\":\"°C\",\"value\":\"22.5\",\"widget\":\"gauge\"},");
+  Serial.print("{\"title\":\"My Device Dashboard\", \"groups\":[{\"title\":\"Environment\",\"widget\":\"datagrid\",\"datasets\":[{\"index\":1,\"title\":\"Temperature\",\"units\":\"°C\",\"value\":\"22.5\",\"widget\":\"gauge\",\"min\":0,\"max\":100},");
   Serial.print("{\"index\":2,\"title\":\"Humidity\",\"units\":\"%\",\"value\":\"55\",\"widget\":\"bar\",\"min\":0,\"max\":100}]},");
   Serial.print("{\"title\":\"Motion\",\"widget\":\"accelerometer\",\"datasets\":[{\"index\":3,\"title\":\"X-axis\",\"value\":\"0.12\",\"widget\":\"x\"},");
   Serial.print("{\"index\":4,\"title\":\"Y-axis\",\"value\":\"-0.05\",\"widget\":\"y\"},");
