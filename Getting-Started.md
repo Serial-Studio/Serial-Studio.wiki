@@ -121,4 +121,4 @@ void loop() {
 In this simple tutorial, we connected an Arduino to Serial Studio using **Quick Plot Mode**, which automatically generated a real-time dashboard of the ADC port readings of the microcontroller. With this mode, you can quickly visualize sensor data from any device that outputs comma-separated values over serial communication.
 
 - Want to learn more about the different **Operation Modes**? [Click here](https://github.com/Serial-Studio/Serial-Studio/wiki/Operation-Modes) to explore how to use JSON-based dashboards or project files for more flexibility.
-- Ready to create more complex dashboards or use widgets like bars, levels, and gauges? [Click here](#project-editor) to get started with the **Project Editor**.
+- Ready to create more complex dashboards or use widgets like bars, levels, and gauges? [Click here](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor) to get started with the **Project Editor**.
