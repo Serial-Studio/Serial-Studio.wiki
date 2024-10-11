@@ -79,10 +79,6 @@ A **secondary toolbar** is available in the **Dataset View** to toggle dataset p
 
 <img width="1082" alt="Dataset View" src="https://github.com/user-attachments/assets/bfe0e8b7-f4e7-4492-b5d1-191c648c8818">
 
-Sure! I’ll add a code block example to show a full frame, highlight how the frame is parsed using the delimiters and separator, and indicate the data that is passed to the frame parser function.
-
-Here’s the updated text with the code block:
-
 ## **Frame Parser Function View**
 
 The **Frame Parser Function View** allows you to customize how incoming data frames are parsed. This view contains a JavaScript editor where you can write or modify the function that processes the incoming data based on your project’s needs.
