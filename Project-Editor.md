@@ -39,11 +39,11 @@ The **Tree View** on the left side of the **Project Editor** shows the hierarchi
 
 Clicking on any of these items will load the corresponding view in the main panel, where you can configure its parameters.
 
-## Views in the Project Editor
+# Views in the Project Editor
 
 Clicking on an item in the **Tree View** opens a specific view in the detail panel. These views allow you to configure different aspects of your project.
 
-### **Project View** (when the root item is selected)
+## **Project View** (when the root item is selected)
 The **Project View** allows you to set general properties of the project, such as:
 - **Project Title**: A name for the project.
 - **Frame Delimiters**: Define the **start delimiter**, **end delimiter**, and **separator sequence** for frames of data received from the device.
@@ -58,7 +58,7 @@ These options give you control over how the incoming data is handled, allowing y
 
 <img width="1082" alt="Project View" src="https://github.com/user-attachments/assets/3558b564-9c86-4293-a750-9429f140f36c">
 
-### **Group View** (when a group is selected)
+## **Group View** (when a group is selected)
 When you select a group in the **Tree View**, the **Group View** is displayed, allowing you to:
 - **Title**: Set the title for the group.
 - **Widget**: Choose the widget that will represent this group (e.g., multiple plots, accelerometer, data grid, etc.).
@@ -67,7 +67,7 @@ A **secondary toolbar** is available when viewing a group. This toolbar allows y
   
 <img width="1082" alt="Group View" src="https://github.com/user-attachments/assets/da160d7b-c392-47e0-9724-dea03fb16f5a">
 
-### **Dataset View** (when a dataset is selected)
+## **Dataset View** (when a dataset is selected)
 When you select a dataset in the **Tree View**, the **Dataset View** is displayed, allowing you to configure individual datasets:
 - **Title**: The label that will be displayed for this dataset.
 - **Units**: The measurement units for the dataset (e.g., °C, %, etc.).
@@ -79,11 +79,11 @@ A **secondary toolbar** is available in the **Dataset View** to toggle dataset p
 
 <img width="1082" alt="Dataset View" src="https://github.com/user-attachments/assets/bfe0e8b7-f4e7-4492-b5d1-191c648c8818">
 
-### **Frame Parser Function View**
+## **Frame Parser Function View**
 
 The **Frame Parser Function View** allows you to customize how incoming data frames are parsed. This view contains a JavaScript editor where you can write or modify the function that processes the incoming data based on your project’s needs.
 
-#### Reminder: How Frames Are Parsed
+### Reminder: How Frames Are Parsed
 
 Frames are parsed according to the **start delimiter**, **end delimiter**, and **separator sequence** that are configured in the project settings (in the **Project View**). The input passed to the frame parser function is only the data between the start and end delimiters, and the function uses the separator sequence to split or process the data elements within the frame.
 
@@ -93,11 +93,11 @@ Frames are parsed according to the **start delimiter**, **end delimiter**, and *
 
 The frame parser function is responsible for processing the content of the frame, which means the function only works with the data between the delimiters, and it should return the parsed values as an array.
 
-#### Using Global Variables
+### Using Global Variables
 
 You can declare global variables outside the frame parser function, allowing them to persist between function calls. This is useful for maintaining state or configuration across multiple frames. By using global variables, you can customize the behavior of the frame parser for more complex projects, such as when you need to handle multiple frame types or formats within a single project.
 
-#### Default Frame Parser Function:
+### Default Frame Parser Function:
 
 ```javascript
 /**
@@ -157,18 +157,18 @@ In this example:
 
 By using `console.log()`, you can trace how each frame is processed and troubleshoot issues with your parsing logic.
 
-### **Action View** (when an action is selected)
+## **Action View** (when an action is selected)
 
 The **Action View** is where you configure **actions**, which are buttons displayed on the dashboard. These buttons can be used to send specific commands or data to your device when clicked by the user. Each action is fully customizable, from its label and icon to the data it sends.
 
-#### Action View Configuration
+### Action View Configuration
 
 - **Title**: The label displayed on the button.
 - **Icon**: The icon that will be displayed on the button.
 - **Data to Send**: The specific data or command that will be sent to the device when the button is clicked.
 - **EOL Character**: The **End-of-Line (EOL)** character appended to the data. This can be useful for commands that require a specific ending (e.g., newline `\n`, carriage return `\r`, etc.).
 
-#### Example Action Configuration
+### Example Action Configuration
 
 Imagine you have an embedded system where sending the string `"RESET\n"` to the device will trigger a reset operation. You could create an action button for this:
 
@@ -181,12 +181,12 @@ When this action button is clicked on the dashboard, it sends the command `"RESE
 
 <img width="1082" alt="Action View" src="https://github.com/user-attachments/assets/1f81d091-380e-4f9b-a6b7-a261216b755d">
 
-## Saving and Exporting Your Project
+# Saving and Exporting Your Project
 
 Once you have finished setting up your project:
 - Click **Save** on the toolbar to save the project to a JSON file.
 - This file can then be loaded by Serial Studio to visualize data according to your project’s configuration.
 
-### Summary
+# Summary
 
 The **Project Editor** in Serial Studio gives you full control over your dashboard's layout and data mapping. By using the toolbar, tree view, and various item-specific views, you can easily create complex dashboards with multiple datasets, widgets, and actions. Whether you're visualizing sensor data or controlling a device through action buttons, the **Project Editor** provides the flexibility needed for a wide range of embedded projects.
