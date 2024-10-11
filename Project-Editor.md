@@ -239,7 +239,7 @@ void loop() {
   Serial.print("\n");
 
   // Small delay between readings
-  delay(20);
+  delay(1);
 }
 ```
 
@@ -300,7 +300,7 @@ function parse(frame, separator) {
 
 Once connected, the data will start streaming in real time, and the dashboard will display the sensor readings for each analog input. You should see the values changing as you adjust the inputs (e.g., by connecting different sensors or adjusting the input voltage).
 
-<img width="1185" alt="Project File Dashboard" src="https://github.com/user-attachments/assets/f919eacd-de79-4015-ad0d-b14b10a284c2">
+<img width="1185" alt="Example Dashboard" src="https://github.com/user-attachments/assets/93edd308-de5c-4fd3-a9cb-a269aaa10b28">
 
 ### Summary of Steps:
 
