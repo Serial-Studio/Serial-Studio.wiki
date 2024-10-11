@@ -207,7 +207,7 @@ void loop() {
   Serial.print("{\"index\":8,\"title\":\"Altitude\",\"value\":\"30\",\"widget\":\"alt\"}]}]}");
 
   // Send the end delimiter
-  Serial.print("*/");
+  Serial.println("*/");
   
   // Delay before sending the next frame
   delay(1000);
