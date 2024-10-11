@@ -1,8 +1,8 @@
-## Installation
+# Installation
 
 You can download and install the latest version of Serial Studio for your platform from the [releases page](https://github.com/Serial-Studio/Serial-Studio/releases/latest). Below are specific instructions for each platform:
 
-### Windows
+## Windows
 1. Download the installer file.
 2. Double-click the installer to begin the installation.
 
@@ -10,12 +10,12 @@ You can download and install the latest version of Serial Studio for your platfo
    - Click **More Info** on the warning dialog.
    - Then click **Run Anyway** to proceed with the installation.
 
-### macOS
+## macOS
 
 1. Download the DMG file.
 2. Open the DMG and drag Serial Studio into the "Applications" folder.
 
-### GNU/Linux
+## GNU/Linux
 
 1. Download the AppImage file.
 2. Make the AppImage executable by running the following command in a terminal:
