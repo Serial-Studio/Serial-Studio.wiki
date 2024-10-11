@@ -1,12 +1,12 @@
 # Introduction
 
-Serial Studio offers three flexible modes to visualize and organize data from your devices: **Quick Plot Mode**, **JSON Project File Mode**, and **JSON-based Dashboard**. Each mode provides different levels of customization, allowing you to choose the method that best fits your project. These modes are supported regardless of the data source (Serial, BLE, or Network Sockets).
+Serial Studio offers three flexible modes to visualize and organize data from your devices: **Quick Plot Mode**, **JSON Project File Mode**, and **Device-defined Dashboard**. Each mode provides different levels of customization, allowing you to choose the method that best fits your project. These modes are supported regardless of the data source (Serial, BLE, or Network Sockets).
 
 ### Choosing the Right Mode
 
 - **Quick Plot Mode**: Best for fast and simple real-time plotting, perfect for quick sensor data visualization.
 - **JSON Project File Mode**: Opt for this when you need full control over the dashboard layout and customization, with the device sending only sensor data.
-- **JSON-based Dashboard**: Use this mode when you want your device to define both the data and the dashboard layout dynamically.
+- **No Parsing (Device Sends JSON Data)**: Use this mode when you want your device to define both the data and the dashboard layout dynamically.
 
 # Quick Plot Mode
 
@@ -80,9 +80,9 @@ This mode is ideal when you need full control over the dashboard's design and da
 4. Set the **start delimiter**, **end delimiter**, and **separator sequence** in the **Setup Panel** to match your device’s frame format.
 5. Click **Connect** to start visualizing your custom dashboard.
 
-# Device-defined Dashboard
+# Device-defined Dashboard Mode
 
-In **Device Sends JSON Data* mode, your device sends not only the sensor values but also a complete JSON structure that defines how the dashboard should look. This mode provides more control over the visualization by allowing your device to dynamically configure the dashboard with each data frame.
+In **No Parsing (Device Sends JSON Data)** mode, your device sends not only the sensor values but also a complete JSON structure that defines how the dashboard should look. This mode provides more control over the visualization by allowing your device to dynamically configure the dashboard with each data frame.
 
 ### How It Works
 - Your device sends a JSON object that includes both the sensor values and the dashboard layout over any data source (Serial, BLE, or Network).
