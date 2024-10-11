@@ -171,10 +171,10 @@ The **Action View** is where you configure **actions**, which are buttons displa
 
 ### Example Action Configuration
 
-Imagine you have an embedded system where sending the string `"RESET\n"` to the device will trigger a reset operation. You could create an action button for this:
+Imagine you have an embedded system where sending the string `"RESET\n"` to the device will trigger a device reboot. You could create an action button for this:
 
 - **Title**: Reset Device
-- **Icon**: Reset Icon (choose any icon representing a reset action)
+- **Icon**: (choose any icon representing a reset action)
 - **Data to Send**: `"RESET"`
 - **EOL Character**: `\n` (newline)
 
