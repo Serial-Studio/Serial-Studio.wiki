@@ -18,7 +18,7 @@
 - [Overview](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#overview-of-the-project-editor-interface)
 - [Detail Views](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#views-in-the-project-editor)
 - [Frame Parser](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#frame-parser-function-view)
-- [Actions](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#action-view-when-an-action-is-selected)
+- [Action Buttons](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#action-view-when-an-action-is-selected)
 - [Project File Tutorial](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#step-by-step-tutorial-visualizing-arduino-sensor-data)
 
 ### [CSV Import & Export](https://github.com/Serial-Studio/Serial-Studio/wiki/CSV-Import-&-Export)
