@@ -218,6 +218,8 @@ void loop() {
 
 This Arduino code sends the complete JSON-encoded dashboard to Serial Studio, with sensor values embedded within the JSON structure.
 
+<img width="1185" alt="JSON-based Dashboard example" src="https://github.com/user-attachments/assets/c147dd85-a58b-4820-aea3-2028859d58a8">
+
 ### How to Use JSON-based Dashboard Mode
 1. Ensure your device is configured to send the JSON-encoded data between the hardcoded delimiters (`/*` and `*/`) over your selected data source (Serial, Network, or BLE).
 2. Select your data source in the **Setup Panel**.
