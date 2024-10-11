@@ -16,6 +16,6 @@
 
 ### [Project Editor](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor)
 - [Overview](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#overview-of-the-project-editor-interface)
-- [Detail Panels](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#views-in-the-project-editor)
+- [Detail Views](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#views-in-the-project-editor)
 - [Frame Parser](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#frame-parser-function-view)
 - [Project File Tutorial](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#step-by-step-tutorial-visualizing-arduino-sensor-data)
