@@ -19,18 +19,44 @@ Windows may show a warning about an "unknown developer" since the installer is n
 
 ## GNU/Linux
 
-1. Download the AppImage file.
-2. Make the AppImage executable by running the following command in a terminal:
-   ```bash
-   chmod +x SerialStudio-2.1.0-Linux.AppImage
-   ```
-3. Run the AppImage:
-   ```bash
-   ./SerialStudio-2.1.0-Linux.AppImage
-   ```
-   Optionally, you can integrate Serial Studio into your system using [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher/).
+For GNU/Linux users, there are multiple ways to install and run the application:
 
-For Linux users, if you need access to serial ports, you might need to run:
+### 1. AppImage
+
+Download the AppImage file and ensure it has the correct executable permissions before running:
+
+```bash
+chmod +x SerialStudio-3.0.5-Linux-x86_64.AppImage
+./SerialStudio-3.0.5-Linux-x86_64.AppImage
+```
+
+*Note:* You may need to install libfuse2 for the AppImage to work. On Debian/Ubuntu-based systems, you can install it using:
+
+```bash
+sudo apt update
+sudo apt install libfuse2
+```
+
+You can integrate the Serial Studio *AppImage* into your system more easily using [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher/)..
+
+### 2. DEB/RPM Packages (Experimental)
+
+You can also install Serial Studio using DEB or RPM packages, which are currently in an experimental stage. Please report any issues you encounter.
+
+For Debian-based distributions (e.g., Debian, Ubuntu, Linux Mint, etc):
+
+```bash
+sudo dpkg -i SerialStudio-3.0.5-Linux-x86_64.deb
+```
+
+For RPM-based distributions (e.g., Fedora, RHEL, OpenSUSE, etc):
+
+```bash
+sudo rpm -i SerialStudio-3.0.5-Linux-x86_64.rpm
+```
+
+⚠️ If you are not able to connect to serial port devices, you might need to run:
+
 ```bash
 sudo usermod -a -G <your-username> dialout
 ```
