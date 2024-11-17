@@ -52,12 +52,11 @@ Unlike **Device-defined Dashboard** mode, your device only needs to send the sen
 - You create or load a **JSON Project File** that defines the dashboard structure, groups, datasets, and widgets.
 - Your device sends only the sensor values as a CSV string (e.g., `value1,value2,value3,...`) over any supported input method (Serial, BLE, or Network).
 - Serial Studio maps the values to the datasets defined in the project file and updates the dashboard in real-time based on the incoming frame data.
-- The device should send a **start delimiter**, **end delimiter**, and a **separator sequence** to indicate where a frame begins and ends:
+- The device can send a **start delimiter** and **end delimiter** to indicate where a frame begins and ends:
   - **Start Delimiter**: Customizable (configured by the user in the project file, e.g., `"/*"`).
   - **End Delimiter**: Customizable (configured by the user in the project file, e.g., `"*/"`).
-  - **Separator Sequence**: Defines how the values are separated inside the frame (e.g., a comma `,`).
 
-**📝 Note:** If needed, you can disable the use of start and end delimiters by selecting the “No Delimiters” option in the setup panel. Keep in mind that this may impact frame parsing reliability, especially at higher data frequencies or with larger frames. Alternatively, you can choose to use only an end delimiter (defaulted to `\n` in the [Project Editor](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor)), which is often sufficient for most applications and simplifies frame processing compared to using both start and end delimiters.
+**📝 Note:** If needed, you can disable the use of start and end delimiters by selecting the “No Delimiters” option in the Project Editor. Keep in mind that this may impact frame parsing reliability, especially at higher data frequencies or with larger frames. Alternatively, you can choose to use only an end delimiter (defaulted to `\n` in the [Project Editor](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor)), which is often sufficient for most applications and simplifies frame processing compared to using both start and end delimiters.
 
 ### Example Frame
 
