@@ -95,17 +95,17 @@ The frame parser function is responsible for processing the content of the frame
 ### Example Frame
 
 ```plaintext
-/*1023,512,850,300,45*/
+$1023,512,850,300,45;
 ```
 
 In this example:
-- **Start Delimiter**: `/*`
-- **End Delimiter**: `*/`
+- **Start Delimiter**: `$`
+- **End Delimiter**: `;`
 - **Separator Sequence**: `,` (comma)
 
 The data inside the delimiters is: `1023,512,850,300,45`.
 
-This string will be passed to the frame parser function and split based on the separator, resulting in the following array:
+This string (`1023,512,850,300,45`) will be passed to the frame parser function and split based on the separator, resulting in the following array:
 
 ```json
 ["1023", "512", "850", "300", "45"]
