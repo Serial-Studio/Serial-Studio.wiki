@@ -46,7 +46,11 @@ Clicking on an item in the **Tree View** opens a specific view in the detail pan
 ## **Project View** (when the root item is selected)
 The **Project View** allows you to set general properties of the project, such as:
 - **Project Title**: A name for the project.
-- **Frame Delimiters**: Define the **start delimiter**, **end delimiter**, and **separator sequence** for frames of data received from the device.
+- **Frame Detection:** Define the frame detection method to use, includes **Start + End Delimiter**, **End Delimiter Only** and **No Delimiters**.
+  - **End Delimiter Only:** Ideal for scenarios where only an end delimiter (e.g., `\n`) is needed to process frames.
+  - **Start & End Delimiter:** Useful for projects that require both delimiters for more precise frame handling.
+  - **No Delimiters:** Handle data as-it-comes and feed it directly to the [frame parser function](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#frame-parser-function-view). Ideal for custom communication protocols.
+- **Frame Delimiters**: If applicable, define the **start delimiter** and **end delimiter** to identify and separate frames of data received from the device.
 - **Conversion Method**: Choose how the data inside the frame delimiters should be processed. The available methods are:
   - **Normal (UTF8)**: Default text-based data processing.
   - **Hexadecimal**: This option is useful if your device sends binary data in hex format. Combined with a custom frame parser function, this can allow you to interpret and display binary data on the dashboard.
@@ -54,7 +58,7 @@ The **Project View** allows you to set general properties of the project, such a
 - **Thunderforest API Key**: Optional key for using Thunderforest map services in your project.
 - **MapTiler API Key**: Optional key for using MapTiler map services in your project.
 
-These options give you control over how the incoming data is handled, allowing you to customize your setup for more complex requirements such as binary data processing and external map services.
+These options give you control over how the incoming data is handled, allowing you to customize your setup for more complex requirements such as binary data processing ([example](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/HexadecimalADC)), key/value frames ([example](https://github.com/Serial-Studio/Serial-Studio/issues/224#issuecomment-2481519940)) and interacting with external map services.
 
 <img width="1082" alt="Project View" src="https://github.com/user-attachments/assets/3558b564-9c86-4293-a750-9429f140f36c">
 
