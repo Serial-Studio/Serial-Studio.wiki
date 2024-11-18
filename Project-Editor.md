@@ -129,7 +129,7 @@ function parse(frame) {
 
 This default parser simply splits the incoming data frame into individual elements using a comma (`,`) as a separator. However, you can modify this function to handle more advanced parsing needs, such as binary data processing, custom frame formats, or pre-processing the incoming data.
 
-<img width="1082" alt="Frame Parser" src="https://github.com/user-attachments/assets/64d33f85-8b67-46b9-b7b7-bde8469c42c2">
+<img width="1146" alt="Frame Parser" src="https://github.com/user-attachments/assets/0b148c02-80e7-4148-b165-4c18658272d3">
 
 ⚠️ Remember to click on the **Apply** button to save your changes in the frame parser code!
 
