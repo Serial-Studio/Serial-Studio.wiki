@@ -75,6 +75,14 @@ Here's a basic sketch:
 void setup() {
   // Initialize serial communication at 115200 baud
   Serial.begin(115200); 
+
+  // Initialize analog pins
+  pinMode(A0, INPUT);
+  pinMode(A1, INPUT);
+  pinMode(A2, INPUT);
+  pinMode(A3, INPUT);
+  pinMode(A4, INPUT);
+  pinMode(A5, INPUT);
 }
 
 void loop() {
