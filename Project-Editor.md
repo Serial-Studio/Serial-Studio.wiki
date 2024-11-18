@@ -60,7 +60,7 @@ The **Project View** allows you to set general properties of the project, such a
 
 These options give you control over how the incoming data is handled, allowing you to customize your setup for more complex requirements such as binary data processing ([example](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/HexadecimalADC)), key/value frames ([example](https://github.com/Serial-Studio/Serial-Studio/issues/224#issuecomment-2481519940)) and interacting with external map services.
 
-<img width="1082" alt="Project View" src="https://github.com/user-attachments/assets/3558b564-9c86-4293-a750-9429f140f36c">
+<img width="1146" alt="Project View" src="https://github.com/user-attachments/assets/445b1700-a947-45f8-bfa4-8eb3beabbf63">
 
 ## **Group View** (when a group is selected)
 When you select a group in the **Tree View**, the **Group View** is displayed, allowing you to:
@@ -88,11 +88,10 @@ A **secondary toolbar** is available in the **Dataset View** to toggle dataset p
 The **Frame Parser Function View** allows you to customize how incoming data frames are parsed. This view contains a JavaScript editor where you can write or modify the function that processes the incoming data based on your project’s needs.
 
 ### Reminder: How Frames Are Parsed
-Frames are parsed according to the **start delimiter**, **end delimiter**, and **separator sequence** that are configured in the project settings (in the **Project View**). The input passed to the frame parser function is only the data between the start and end delimiters, and the function uses the separator sequence to split or process the data elements within the frame.
+Frames are parsed according to the **frame detection method**, **start delimiter** and **end delimiter** that are configured in the project settings (in the **Project View**). The input passed to the frame parser function is only the data between the start and end delimiters (if applicable), and the function uses the separator sequence to split or process the data elements within the frame.
 
 - **Start Delimiter**: Indicates where a frame begins.
 - **End Delimiter**: Indicates where a frame ends.
-- **Separator Sequence**: Defines how the data values within the frame are separated (e.g., comma `,`, semicolon `;`, etc.).
 
 The frame parser function is responsible for processing the content of the frame, which means the function only works with the data between the delimiters, and it should return the parsed values as an array.
 
@@ -105,7 +104,6 @@ $1023,512,850,300,45;
 In this example:
 - **Start Delimiter**: `$`
 - **End Delimiter**: `;`
-- **Separator Sequence**: `,` (comma)
 
 The data inside the delimiters is: `1023,512,850,300,45`.
 
@@ -124,12 +122,12 @@ You can declare global variables outside the frame parser function, allowing the
 ### Default Frame Parser Function:
 
 ```javascript
-function parse(frame, separator) {
-    return frame.split(separator);
+function parse(frame) {
+    return frame.split(',');
 }
 ```
 
-This default parser simply splits the incoming data frame into individual elements using the separator. However, you can modify this function to handle more advanced parsing needs, such as binary data processing, custom frame formats, or pre-processing the incoming data.
+This default parser simply splits the incoming data frame into individual elements using a comma (`,`) as a separator. However, you can modify this function to handle more advanced parsing needs, such as binary data processing, custom frame formats, or pre-processing the incoming data.
 
 <img width="1082" alt="Frame Parser" src="https://github.com/user-attachments/assets/64d33f85-8b67-46b9-b7b7-bde8469c42c2">
 
@@ -144,13 +142,13 @@ To help debug your **Frame Parser Function**, you can use the `console.log()` fu
 #### Example: Using `console.log()` for Debugging
 
 ```javascript
-function parse(frame, separator) {
+function parse(frame) {
     // Log the received frame and separator to the terminal
     console.log("Received frame: " + frame);
-    console.log("Using separator: " + separator);
+    console.log("Using separator: " + ',');
 
     // Split the frame based on the separator and log the result
-    let parsedValues = frame.split(separator);
+    let parsedValues = frame.split(',');
     console.log("Parsed values: " + JSON.stringify(parsedValues));
 
     // Return the parsed values
@@ -258,10 +256,10 @@ void loop() {
 1. In **Serial Studio**, open the **Project Editor** by clicking on the **Project Editor** button in the toolbar.
 2. Click **New** to create a new project.
 3. Set a **Project Title** (e.g., "Arduino Sensor Data").
+4. Set the **Frame Detection** to *Start + End Delimiters*.
 4. Configure the **Frame Delimiters**:
    - **Start Delimiter**: `/*`
    - **End Delimiter**: `*/`
-   - **Separator**: `,`
 
 ### Step 4: Add Datasets
 
@@ -282,13 +280,27 @@ void loop() {
 
 ### Step 5: Frame Parser Function (Optional)
 
-If you want to customize the frame parser function, go to the **Frame Parser Function View**. By default, the function will split the data using the configured separator (`,`), but you can add custom logic if needed.
+If you want to customize the frame parser function, go to the **Frame Parser Function View**. By default, the function will split the data using the comma character (`,`) as a separator, but you can add custom logic if needed.
 
 Here’s the default function:
 
 ```javascript
-function parse(frame, separator) {
-    return frame.split(separator);
+/**
+ * Splits a data frame into an array of elements using a comma separator.
+ *
+ * Use this function to break a string (like "value1,value2,value3") into
+ * individual pieces, which can then be displayed or processed in your project.
+ *
+ * @param[in]  frame   A string containing the data frame.
+ *                     Example: "value1,value2,value3"
+ * @return     An array of strings with the split elements.
+ *             Example: ["value1", "value2", "value3"]
+ *
+ * @note You can declare global variables outside this function if needed
+ *       for storing settings or keeping state between calls.
+ */
+function parse(frame) {
+    return frame.split(',');
 }
 ```
 
