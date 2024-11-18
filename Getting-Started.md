@@ -144,11 +144,12 @@ void loop() {
 
 2. In the **Dashboard View**, you will see real-time plots of your data. By default, each analog input (A0–A5) will be represented as a separate plot on the dashboard.
 
-<img width="1185" alt="Dashboard displaying data stream from Arduino" src="https://github.com/user-attachments/assets/861d78e9-fd70-4206-9aff-87495e44c483">
+<img width="1163" alt="Dashboard displaying data stream from Arduino src="https://github.com/user-attachments/assets/82192ccd-6b70-4593-a951-66de4ac36236">
 
 3. On the **Widgets Setup** sidebar (left side of the screen), you can toggle the visibility of individual plots & widgets.
 
-<img width="1185" alt="Screenshot 2024-10-10 at 11 42 27 p m" src="https://github.com/user-attachments/assets/af62ec93-1e8c-402a-9e4e-f2c790ae68e2">
+<img width="1163" alt="Widgets Setup" src="https://github.com/user-attachments/assets/f581b45c-3832-4007-bb9d-8b3b89aac9f1">
+
 
 ## Summary
 
