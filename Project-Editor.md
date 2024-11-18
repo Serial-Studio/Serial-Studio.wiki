@@ -60,7 +60,7 @@ The **Project View** allows you to set general properties of the project, such a
 
 These options give you control over how the incoming data is handled, allowing you to customize your setup for more complex requirements such as binary data processing ([example](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/HexadecimalADC)), key/value frames ([example](https://github.com/Serial-Studio/Serial-Studio/issues/224#issuecomment-2481519940)) and interacting with external map services.
 
-<img width="1146" alt="Project View" src="https://github.com/user-attachments/assets/445b1700-a947-45f8-bfa4-8eb3beabbf63">
+<img width="1146" alt="Project View" src="https://github.com/user-attachments/assets/f8fd1fa8-4212-4d64-bb93-253165bc066c">
 
 ## **Group View** (when a group is selected)
 When you select a group in the **Tree View**, the **Group View** is displayed, allowing you to:
