@@ -94,7 +94,7 @@ The mapping of data to datasets creates the foundation of your dashboard. Over t
 
 ### Frame Parser Function
 
-Serial Studio offers a flexible way to parse frames using the Frame Parser Function. This is a JavaScript function that processes the contents of each frame. By default, the parser splits frames into arrays using a comma:
+Serial Studio offers a flexible way to parse frames using the Frame Parser Function, which is a piece of [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) code embedded in the project file. By default, the parser splits incoming frames into arrays using a comma:
 
 ```javascript
 function parse(frame) {
@@ -117,7 +117,7 @@ function parse(frame) {
 }
 ```
 
-The only requirement is that your function returns an array. Serial Studio handles the rest, letting you assign properties to each dataset via the [Project Editor](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor).
+The only requirement is that your function returns an array. Serial Studio handles the rest, letting you assign properties to each dataset via the [Project Editor](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor), which later allows it to dynamically build a real-time dashboard.
 
 ---
 
