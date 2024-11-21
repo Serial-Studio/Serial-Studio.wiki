@@ -10,8 +10,6 @@ Here’s a visual representation of this idea:
 
 The left side represents your embedded device, which generates the data. Serial Studio processes that data and creates real-time visualizations. While the specifics of your device are beyond this document, Serial Studio provides a flexible framework to manage data effectively.
 
-The left side of this figure shows data from your embedded device. While the specifics of the device are outside the scope of this document, Serial Studio provides a framework to process and visualize the data effectively.
-
 The process that Serial Studio uses to generate dashboards can be divided into three steps:
 
 1. **Data Buffering**: Incoming data is stored in a circular buffer.
