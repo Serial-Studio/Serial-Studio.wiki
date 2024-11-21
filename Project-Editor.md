@@ -88,12 +88,10 @@ A **secondary toolbar** is available in the **Dataset View** to toggle dataset p
 The **Frame Parser Function View** allows you to customize how incoming data frames are parsed. This view contains a JavaScript editor where you can write or modify the function that processes the incoming data based on your project’s needs.
 
 ### Reminder: How Frames Are Parsed
-Frames are parsed according to the **frame detection method**, **start delimiter** and **end delimiter** that are configured in the project settings (in the **Project View**). The input passed to the frame parser function is only the data between the start and end delimiters (if applicable), and the function uses the separator sequence to split or process the data elements within the frame.
 
-- **Start Delimiter**: Indicates where a frame begins.
-- **End Delimiter**: Indicates where a frame ends.
+Frames are parsed according to the **frame detection method**, **start delimiter** and **end delimiter** that are configured in the project settings (in the **Project View**). The input passed to the frame parser function is only the data contained *inside* the frame, and the function is charge of transforming the frame data into an array that can later populate the values for each dataset in your project.
 
-The frame parser function is responsible for processing the content of the frame, which means the function only works with the data between the delimiters, and it should return the parsed values as an array.
+You can read more about this in the [Data Flow in Serial Studio](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio) page.
 
 ### Example Frame
 
@@ -107,13 +105,13 @@ In this example:
 
 The data inside the delimiters is: `1023,512,850,300,45`.
 
-This string (`1023,512,850,300,45`) will be passed to the frame parser function and split based on the separator, resulting in the following array:
+This string (`1023,512,850,300,45`) will be passed to the frame parser function and split using the comma as a separator, resulting in the following array:
 
 ```json
 ["1023", "512", "850", "300", "45"]
 ```
 
-The frame parser function will return this array to be used by the dashboard widgets.
+The frame parser function will return this array to Serial Studio, which later uses it to update the dashboard model.
 
 ### Using Global Variables
 
