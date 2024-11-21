@@ -59,7 +59,7 @@ By using **frame delimiters**, we can split this into individual frames for furt
 
 ### Frame Parsing
 
-Once frames are identified, the next step is to extract meaningful data from within each frame. To do this, we interpret the content of each frame by splitting it into smaller parts, called items. These items can then be assigned specific properties and displayed in your dashboard.
+Once frames are identified, the next step is to extract meaningful data from within each frame. To do this, we interpret the content of each frame by splitting it into smaller items. These items can then be assigned specific properties and displayed in your dashboard.
 
 #### Frame Parsing Example: Potato Launcher
 
@@ -72,7 +72,7 @@ Imagine you're tracking a potato launcher to analyze its performance. Your devic
 | 12:10 PM | 40                 | 60               | 400                 |
 
 
-Each row is a frame, and each column corresponds to a dataset. A dataset doesn’t just contain the value and title of an item—it also specifies properties that define how it’s displayed. For example:
+Each row is a frame, each cell is an item/value and each column corresponds to a dataset. A dataset doesn’t just contain the value and title of an item—it also specifies properties that define how it’s displayed. For example:
 
 - **Launch Speed:** A gauge displays the current launch speed of the potatoes.
 - **Launch Angle:** Another gauge shows the angle of the launcher.
