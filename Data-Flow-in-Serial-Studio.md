@@ -76,12 +76,6 @@ Imagine you're tracking a potato launcher to analyze its performance. Your devic
 
 Each row is a frame, each cell is an item/value and each column corresponds to a dataset. A dataset doesn’t just contain the value and title of an item—it also specifies properties that define how it’s displayed. For example:
 
-- **Launch Speed:** A gauge displays the current launch speed of the potatoes.
-- **Launch Angle:** Another gauge shows the angle of the launcher.
-- **Flight Distance:** A live plot shows the achieved distances.
-
-Datasets have many additional properties that determine how it is displayed, such as:
-
 - **Widget Type**: Line plots, bar indicators, LEDs, gauges, etc.
 - **Analysis Tools**: Options like FFT (Fast Fourier Transform) for frequency analysis.
 - **Metadata**: Descriptions or units of measurement (e.g., "m/s" for speed).
