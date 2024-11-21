@@ -78,7 +78,7 @@ Each row is a frame, each cell is an item/value and each column corresponds to a
 - **Launch Angle:** Another gauge shows the angle of the launcher.
 - **Flight Distance:** A live plot shows the achieved distances.
 
-Each column in the table corresponds to a specific dataset, with additional properties that determine how it is displayed, such as:
+Datasets have many additional properties that determine how it is displayed, such as:
 
 - **Widget Type**: Line plots, bar indicators, LEDs, gauges, etc.
 - **Analysis Tools**: Options like FFT (Fast Fourier Transform) for frequency analysis.
