@@ -10,7 +10,7 @@ Here’s a visual representation of this idea:
 
 ![Intro](https://github.com/user-attachments/assets/4ca07fd3-4b51-472c-99e8-bd40ec05bb13)
 
-The left side represents your embedded device, which generates the data. Serial Studio processes that data and creates real-time visualizations. While the specifics of your device are beyond this document, Serial Studio provides a flexible framework to manage and consume data effectively.
+The left side represents your embedded device, which generates the data. Serial Studio processes that data and creates real-time visualizations. While the specifics of your device are beyond the scope of this document, Serial Studio provides a flexible framework to manage and consume data effectively.
 
 The process that Serial Studio uses to generate dashboards can be divided into three steps:
 
