@@ -131,7 +131,7 @@ This default parser simply splits the incoming data frame into individual elemen
 
 ⚠️ Remember to click on the **Apply** button to save your changes in the frame parser code!
 
-⚠️ The function template must always be `parse(frame, separator)`, changing the function name or adding/removing arguments will result in a runtime error.
+⚠️ The function template must always be `parse(frame)`, changing the function name or adding/removing arguments will result in a runtime error.
 
 ### Debugging the Frame Parser
 
