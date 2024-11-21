@@ -20,3 +20,7 @@ Serial Studio was born out of a need to create a flexible and reusable Ground St
 ## Getting Started
 
 Ready to start visualizing your data? [Click here](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started) for step-by-step instructions on installing Serial Studio and connecting your device.
+
+### Want to understand how Serial Studio works behind the scenes?
+
+Check out the [Data Flow Documentation](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio) to learn how Serial Studio processes and visualizes data. Understanding this process will help you build better dashboards and integrate Serial Studio with a variety of devices and services!
