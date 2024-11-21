@@ -35,3 +35,18 @@
 ### [MQTT Integration](https://github.com/Serial-Studio/Serial-Studio/wiki/MQTT-Integration)
 - [What is MQTT?](https://github.com/Serial-Studio/Serial-Studio/wiki/MQTT-Integration#what-is-mqtt)
 - [MQTT in Serial Studio](https://github.com/Serial-Studio/Serial-Studio/wiki/MQTT-Integration#mqtt-integration-in-serial-studio)
+
+### [Examples](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples)
+- [Hexadecimal ADC](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/HexadecimalADC)
+- [LTE Modem](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/LTE%20modem)
+- [MPU6050 Accelerometer & Gyroscope](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/MPU6050)
+- [Heart Pulse Sensor](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/PulseSensor)
+- [TinyGPS Map](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/TinyGPS)
+- [UDP Function Generator](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/UDP%20Function%20Generator)
+
+### [Support This Project](https://github.com/Serial-Studio/Serial-Studio/wiki/Support-Serial-Studio)
+- [Why support Serial Studio?](https://github.com/Serial-Studio/Serial-Studio/wiki/Support-Serial-Studio#why-support-this-project)
+- [What will donations be used for?](https://github.com/Serial-Studio/Serial-Studio/wiki/Support-Serial-Studio#what-will-your-donations-be-used-for)
+- [PayPal Link](https://www.paypal.com/donate?hosted_button_id=XN68J47QJKYDE)
+- [GitHub Sponsors](https://github.com/sponsors/alex-spataru)
+
