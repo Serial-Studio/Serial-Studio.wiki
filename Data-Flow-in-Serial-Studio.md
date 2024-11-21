@@ -88,11 +88,6 @@ The following diagram illustrates how Serial Studio processes frames and maps da
 
 ![Frame Parsing](https://github.com/user-attachments/assets/d4ff7bbf-be9c-4bac-8c2d-27f891c4b1f7)
 
-In this example:
-
-- Each frame (row) represents a snapshot of data at a specific moment.
-- Each column corresponds to a dataset with its own properties.
-
 The mapping of data to datasets creates the foundation of your dashboard. Over time, Serial Studio dynamically updates the dashboard as new frames are received.
 
 📝 **Groups** are simply a conglomeration of datasets that are related in some way between them, and can be used to build more complex widgets, such as attitude indicators and GPS maps.
