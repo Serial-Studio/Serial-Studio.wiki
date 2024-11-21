@@ -14,6 +14,12 @@
 - [JSON Project File](https://github.com/Serial-Studio/Serial-Studio/wiki/Operation-Modes#json-project-file-mode)
 - [Device-Defined Dashboard](https://github.com/Serial-Studio/Serial-Studio/wiki/Operation-Modes#device-defined-dashboard-mode)
 
+### [Data Flow in Serial Studio](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio)
+- [Input Data Buffer](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#circular-buffer-and-frame-identification)
+- [Frame Identification & Delimiters](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#circular-buffer-and-frame-identification)
+- [Introduction to Datasets](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#frame-parsing)
+- [Frame Parser Function](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#frame-parser-function)
+
 ### [Project Editor](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor)
 - [Overview](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#overview-of-the-project-editor-interface)
 - [Detail Views](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#views-in-the-project-editor)
