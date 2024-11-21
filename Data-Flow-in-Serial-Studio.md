@@ -38,7 +38,7 @@ Since we don't know the format of your data, we need a way to identify where eac
 Serial Studio provides three approaches to handle incoming data:
 
 1. **No delimiters:** Treat all incoming bursts of data as frames.
-2. **End delimiter:** Use a character (e.g., a newline `\n`) to separate frames.
+2. **End delimiter:** Use a specific character or string (e.g., a newline `\n`) to separate frames.
 3. **Start and end delimiters:** Use specific characters or strings to mark both the start and end of a frame.
 
 If you've followed the [Quick Plot Tutorial](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started#connecting-a-device-quick-plot-mode), you’ve seen the second approach in action, where a newline character serves as the frame end delimiter.
