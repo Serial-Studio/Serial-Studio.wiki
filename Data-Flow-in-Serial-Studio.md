@@ -84,9 +84,9 @@ The following diagram illustrates how Serial Studio processes frames and maps da
 
 ![Frame Parsing](https://github.com/user-attachments/assets/d4ff7bbf-be9c-4bac-8c2d-27f891c4b1f7)
 
-The mapping of data to datasets creates the foundation of your dashboard. Over time, Serial Studio dynamically updates the dashboard as new frames are received.
+The continuous mapping of frame data to datasets creates the foundation of your dashboard. Over time, Serial Studio dynamically updates the dashboard as new frames are received.
 
-📝 **Groups** are simply a conglomeration of datasets that are related in some way between them, and can be used to build more complex widgets, such as attitude indicators and GPS maps.
+📝 **Groups** are simply a collection of datasets that are related in some way and can be used to build more complex widgets, such as attitude indicators, plots with multiple curves and GPS maps.
 
 ### Frame Parser Function
 
@@ -104,7 +104,7 @@ For example, the frame data `12:05 PM,48,4.0,87,16.1` becomes:
 ["12:05 PM", "48", "4.0", "87", "16.1"]
 ```
 
-You can modify this code to handle more complex formats, such as JSON, binary data, key-value pairs and others. For example, here’s how you could parse a JSON-based frame:
+This array is later used by Serial Studio to populate the dashboard model. You can modify this code to handle more complex formats, such as JSON, binary data, key-value pairs and others. For example, here’s how you could parse a JSON-based frame:
 
 ```javascript
 function parse(frame) {
