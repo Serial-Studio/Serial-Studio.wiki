@@ -1,4 +1,4 @@
-Open source software thrives on collaboration, creativity, and the generosity of its users. By supporting our project, you are directly contributing to its growth, sustainability, and ability to impact countless developers, makers, educators and innovators around the world.
+Open source software thrives on collaboration, creativity, and the generosity of its users. By supporting Serial Studio, you are directly contributing to its growth, sustainability, and ability to impact countless developers, makers, educators and innovators around the world.
 
 ### Why Support This Project?
 
