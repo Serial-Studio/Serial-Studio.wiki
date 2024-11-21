@@ -48,14 +48,14 @@ If you've followed the [Quick Plot Tutorial](https://github.com/Serial-Studio/Se
 Consider the following data received from your embedded device:
 
 ```
-$12:00 PM,45,3.5,90,15.2;$12:05PM,48,4.0,87,16.1;$12:10 PM,50,3.8,88,15.9;
+$12:00 PM,45,3.5,90,15.2;$12:05 PM,48,4.0,87,16.1;$12:10 PM,50,3.8,88,15.9;
 ```
 
 By using **frame delimiters**, we can split this into individual frames for further processing. In this case, the **start delimiter** can be set to `$` and the **end delimiter** can be set to `;`, producing the following frames:
 
 ```
 12:00 PM,45,3.5,90,15.2
-12:05PM,48,4.0,87,16.1
+12:05 PM,48,4.0,87,16.1
 12:10 PM,50,3.8,88,15.9
 ```
 
