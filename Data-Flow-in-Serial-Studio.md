@@ -322,6 +322,10 @@ pressure=1012
 
 3. **Extensibility:** You can easily extend the keymap to include new keys or datasets as needed.
 
+###### Testing Regular Expressions
+
+To test and refine your regular expressions, you can use online tools like [Regex101](https://regex101.com/). These tools allow you to experiment with your frame format, verify matches, and debug your regex patterns in an interactive environment. Simply copy your frame data and regex into the tool, and you’ll see instant feedback on how the pattern works.
+
 ###### Benefits of Using a Keymap:
 
 1. **Index Consistency:** Regardless of the order or presence of keys in the frame, the data is always mapped to the correct indexes. For example, temperature is always index 0, even if it’s missing from a frame.
