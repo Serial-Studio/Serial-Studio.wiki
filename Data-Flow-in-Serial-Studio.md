@@ -88,9 +88,12 @@ The continuous mapping of frame data to datasets creates the foundation of your 
 
 📝 **Groups** are simply a collection of datasets that are related in some way and can be used to build more complex widgets, such as attitude indicators, plots with multiple curves and GPS maps.
 
+
 ### Frame Parser Function
 
-Serial Studio offers a flexible way to parse frames using the Frame Parser Function, which is a piece of [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) code embedded in the project file. By default, the parser splits incoming frames into arrays using a comma:
+Serial Studio provides a flexible way to parse frames using the Frame Parser Function—a piece of [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) code embedded in your project file. This function processes incoming frames and splits them into arrays of data, which are then used to populate your dashboard.
+
+By default, the parser splits frames using commas as delimiters:
 
 ```javascript
 function parse(frame) {
@@ -98,13 +101,23 @@ function parse(frame) {
 }
 ```
 
-For example, the frame data `12:05 PM,48,4.0,87,16.1` becomes:
+For example, if the incoming frame is:
 
 ```
+12:05 PM,48,4.0,87,16.1
+```
+
+The parser transforms it into an array:
+
+```javascript
 ["12:05 PM", "48", "4.0", "87", "16.1"]
 ```
 
-This array is later used by Serial Studio to populate the dashboard model. You can modify this code to handle more complex formats, such as JSON, binary data, key-value pairs and others. For example, here’s how you could parse a JSON-based frame:
+This array is then used by Serial Studio to populate the dashboard. Each element in the array corresponds to a dataset, and you can assign properties to each dataset via the [Project Editor](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor), enabling real-time visualization.
+
+#### Custom Frame Parsing with JSON
+
+Serial Studio supports more complex formats, such as JSON, binary data, and key-value pairs. You can customize the Frame Parser Function to handle these formats. For instance, here’s how you could parse a JSON-based frame:
 
 ```javascript
 function parse(frame) {
@@ -113,7 +126,209 @@ function parse(frame) {
 }
 ```
 
-The only requirement is that your function returns an array. Serial Studio handles the rest, letting you assign properties to each dataset via the [Project Editor](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor), which later allows it to dynamically build a real-time dashboard.
+Given the following JSON frame:
+
+```json
+{
+    "time": "12:05 PM",
+    "speed": 48,
+    "angle": 4.0,
+    "distance": 87
+}
+```
+
+This parser would return:
+
+```javascript
+["12:05 PM", 48, 4.0, 87]
+```
+
+This output array is then used by Serial Studio to dynamically update the dashboard.
+
+#### Data Conversion
+
+Before the frame reaches the parsing stage, Serial Studio offers an optional data conversion step. This feature allows you to convert raw binary data into a format suitable for parsing, such as a hex string or Base64-encoded string. This is especially useful when working with devices that send binary data, as the frame argument passed to the JavaScript parser is always a string.
+
+#####  Why Data Conversion Matters
+
+Binary data can become corrupted if directly passed to the JavaScript parser, as JavaScript operates on strings. The data conversion step ensures that the binary payload is safely encoded into a string, allowing you to decode it within your Frame Parser Function. Supported conversions include:
+
+- **Hexadecimal Strings:** Converts binary data to a hex-encoded string.
+- **Base64 Strings:** Encodes binary data in Base64 format.
+
+#### Example: Handling Hex-Encoded Data
+
+Suppose your device sends the following binary frame:
+
+```
+[0x12, 0x34, 0x56, 0x78]
+```
+
+Using the hexadecimal data conversion option, the frame is converted to:
+
+```
+"12345678"
+```
+
+You can then decode this in your Frame Parser Function:
+
+```javascript
+function parse(frame) {
+    // Split the hex string into an array of byte values
+    let bytes = [];
+    for (let i = 0; i < frame.length; i += 2) {
+        // Take two characters (one byte) at a time and convert to a number
+        let byte = parseInt(frame.substring(i, i + 2), 16);
+        bytes.push(byte);
+    }
+
+    return bytes;
+}
+```
+
+This function would return:
+
+```javascript
+[18, 52, 86, 120]
+```
+
+#### Example: Handling Base64-Encoded Data
+
+If your device sends the same binary frame and you choose Base64 encoding, the converted frame would look like this:
+
+```
+"EjRWeA=="
+```
+
+You can decode this in your Frame Parser Function:
+
+```javascript
+function parse(frame) {
+    // Decode Base64 and convert to a byte array
+    let binaryString = atob(frame);
+    let bytes = Array.from(binaryString).map(char => char.charCodeAt(0));
+    return bytes;
+}
+```
+
+This function would also return:
+
+```javascript
+[18, 52, 86, 120]
+```
+
+By converting binary data to a string first, the integrity of the frame is preserved, allowing for seamless decoding and parsing in JavaScript.
+
+#### Example: Parsing Key-Value Pairs with a User-Defined Keymap
+
+Suppose your device sends data in a format like this:
+
+```
+temperature=22.5,humidity=60.3,pressure=1013
+```
+
+However, not all frames contain every key, or the order of keys might change. For example:
+
+```
+humidity=58.2,pressure=1010
+```
+
+To ensure the data is consistently mapped to the correct dataset indexes (e.g., temperature is always index 0, humidity is index 1, pressure is index 2), you can use a **keymap** and a [regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions). Here’s how you can implement this:
+
+```javascript
+// Define a keymap to associate keys with specific indexes
+const keyToIndexMap = {
+    temperature: 0,
+    humidity: 1,
+    pressure: 2
+};
+
+// Initialize an array to hold parsed values with default values (e.g., 0)
+const parsedValues = new Array(Object.keys(keyToIndexMap).length).fill(0);
+
+function parse(frame) {
+    // Regular expression to match "key=value" pairs
+    const regex = /([\w]+)=([\d.]+)/g;
+    let match;
+
+    // Iterate over all matches in the frame
+    while ((match = regex.exec(frame)) !== null) {
+        const key = match[1]; // Extract the key (e.g., "temperature")
+        const value = parseFloat(match[2]); // Extract the numeric value (e.g., 22.5)
+
+        // Check if the key exists in the map
+        if (keyToIndexMap.hasOwnProperty(key)) {
+            const index = keyToIndexMap[key]; // Get the mapped index
+            parsedValues[index] = value; // Update the corresponding value in the array
+        }
+    }
+
+    return parsedValues;
+}
+```
+
+###### Example Frames and Output
+
+**Input 1:**
+
+```
+temperature=22.5,humidity=60.3,pressure=1013
+```
+
+Output 1:
+
+```
+[22.5, 60.3, 1013] // All keys are present and correctly mapped
+```
+
+---
+
+**Input 2:**
+
+```
+humidity=58.2,pressure=1010
+```
+
+**Output 2:**
+
+```javascript
+[22.5, 58.2, 1010] // `temperature` retains its previous value
+```
+
+---
+
+**Input 3:**
+
+```
+pressure=1012
+```
+
+**Output 3:**
+
+```javascript
+[22.5, 58.2, 1012] // Only "pressure" is updated; others remain unchanged
+```
+
+---
+
+###### How It Works
+
+1. **Index Consistency:** The keymap ensures each dataset is always mapped to a specific index, regardless of the key order or presence in the frame. For instance:
+    - `temperature` → `index 0` in the array, `index 1` in the Project Editor.
+    - `humidity` → `index 1` in the array, `index 2` in the Project Editor.
+    - `pressure` → `index 2` in the array, `index 3` in the Project Editor.
+
+2. **Default Initialization:** The parsedValues array starts with default values (e.g., `0`) for all keys. Missing keys retain their previous values after the first frame update.
+
+3. **Extensibility:** You can easily extend the keymap to include new keys or datasets as needed.
+
+###### Benefits of Using a Keymap:
+
+1. **Index Consistency:** Regardless of the order or presence of keys in the frame, the data is always mapped to the correct indexes. For example, temperature is always index 0, even if it’s missing from a frame.
+3. **Default Values:** Missing keys automatically use default value at start, and retain the last read value once updated. 
+4. **Flexibility:** You can easily extend or modify the keymap to support new keys or datasets.
+
+This approach is powerful and flexible, ensuring your data parsing logic remains robust even as your frame format evolves.
 
 ---
 
