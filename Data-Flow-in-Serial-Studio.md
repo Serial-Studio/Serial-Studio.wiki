@@ -147,7 +147,7 @@ This output array is then used by Serial Studio to dynamically update the dashbo
 
 #### Data Conversion
 
-Before the frame reaches the parsing stage, Serial Studio offers an optional data conversion step. This feature allows you to convert raw binary data into a format suitable for parsing, such as a hex string or Base64-encoded string. This is especially useful when working with devices that send binary data, as the frame argument passed to the JavaScript parser is always a string.
+Before the frame reaches the parsing stage, Serial Studio offers an optional data conversion step, which can be configured in the [Project Editor](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#overview-of-the-project-editor-interface). This feature allows you to convert raw binary data into a format suitable for parsing, such as a hex string or [Base64-encoded](https://en.wikipedia.org/wiki/Base64) string. This is especially useful when working with devices that send binary data, as the frame argument passed to the JavaScript parser is always a string.
 
 #####  Why Data Conversion Matters
 
