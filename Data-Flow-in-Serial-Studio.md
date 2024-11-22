@@ -275,7 +275,7 @@ function parse(frame) {
 temperature=22.5,humidity=60.3,pressure=1013
 ```
 
-Output 1:
+**Output 1:**
 
 ```javascript
 [22.5, 60.3, 1013] // All keys are present and correctly mapped
