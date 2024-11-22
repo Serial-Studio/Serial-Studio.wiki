@@ -19,6 +19,11 @@
 - [Frame Identification & Delimiters](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#circular-buffer-and-frame-identification)
 - [Introduction to Datasets](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#frame-parsing)
 - [Frame Parser Function](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#frame-parser-function)
+- [Data Conversion](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#data-conversion)
+- [JSON Example](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#custom-frame-parsing-with-json)
+- [Hex Example](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#example-handling-hex-encoded-data)
+- [Base64 Example](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#example-handling-base64-encoded-data)
+- [Key/map Example](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#example-parsing-key-value-pairs-with-a-user-defined-keymap)
 
 ### [Project Editor](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor)
 - [Overview](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#overview-of-the-project-editor-interface)
