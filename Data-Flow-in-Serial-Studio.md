@@ -121,8 +121,12 @@ Serial Studio supports more complex formats, such as JSON, binary data, and key-
 
 ```javascript
 function parse(frame) {
-    let data = JSON.parse(frame);
-    return [data.time, data.speed, data.angle, data.distance];
+    if (frame.length > 0) {
+        let data = JSON.parse(frame);
+        return [data.time, data.speed, data.angle, data.distance];
+    }
+    
+    return [];
 }
 ```
 
