@@ -204,7 +204,7 @@ If your device sends the same binary frame and you choose Base64 encoding, the c
 "EjRWeA=="
 ```
 
-You can decode this in your Frame Parser Function by implementing a custom [`atob()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/atob) function:
+You can decode this in your Frame Parser Function by implementing a naive [`atob()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/atob) function:
 
 ```javascript
 /**
