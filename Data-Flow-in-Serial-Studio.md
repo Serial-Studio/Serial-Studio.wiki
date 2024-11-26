@@ -204,14 +204,55 @@ If your device sends the same binary frame and you choose Base64 encoding, the c
 "EjRWeA=="
 ```
 
-You can decode this in your Frame Parser Function:
+You can decode this in your Frame Parser Function by implementing a custom [`atob()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/atob) function:
 
 ```javascript
+/**
+ * Decodes a base64-encoded string into a binary string.
+ * @param {string} input - The base64-encoded string.
+ * @returns {string} - The decoded binary string.
+ * @throws {Error} - If the input contains invalid base64 characters.
+ */
+function atob(input) {
+    input = input.replace(/[\s=]+$/, '');
+    const base64Chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+    let output = '';
+    let buffer = 0, bits = 0;
+
+    for (let i = 0; i < input.length; i++) {
+        let value = base64Chars.indexOf(input[i]);
+        if (value === -1) {
+            throw new Error('Invalid character in base64 string');
+        }
+
+        buffer = (buffer << 6) | value;
+        bits += 6;
+
+        if (bits >= 8) {
+            bits -= 8;
+            output += String.fromCharCode((buffer >> bits) & 0xFF);
+        }
+    }
+
+    return output;
+}
+
+/**
+ * Parses a base64-encoded frame into an array of byte values.
+ * @param {string} frame - The base64-encoded string to parse.
+ * @returns {number[]} - An array of byte values (0-255), or an empty array if an error occurs.
+ */
 function parse(frame) {
-    // Decode Base64 and convert to a byte array
-    let binaryString = atob(frame);
-    let bytes = Array.from(binaryString).map(char => char.charCodeAt(0));
-    return bytes;
+    try {
+        let binaryString = atob(frame);
+        let bytes = Array.from(binaryString).map(char => char.charCodeAt(0));
+        return bytes;
+    }
+    
+    catch (e) {
+        console.log(e.message);
+        return [];
+    }
 }
 ```
 
