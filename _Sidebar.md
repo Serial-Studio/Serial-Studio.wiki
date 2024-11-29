@@ -44,6 +44,7 @@
 ### [Examples](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples)
 - [Hexadecimal ADC](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/HexadecimalADC)
 - [LTE Modem](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/LTE%20modem)
+- [Lorenz Attractor](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/LorenzAttractor)
 - [MPU6050 Accelerometer & Gyroscope](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/MPU6050)
 - [Heart Pulse Sensor](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/PulseSensor)
 - [TinyGPS Map](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/TinyGPS)
