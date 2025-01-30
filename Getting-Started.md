@@ -12,6 +12,16 @@ Windows may show a warning about an "unknown developer" since the installer is n
 - Click **More Info** on the warning dialog.
 - Then click **Run Anyway** to proceed with the installation.
 
+### Microsoft Visual C++ Redistributable 
+
+On a fresh Windows installation, Serial Studio may fail to run and display an error message similar to the one below:
+
+<img width="457" alt="Screenshot 2025-01-30 at 4 20 29 p m" src="https://github.com/user-attachments/assets/18abbd70-9337-4e82-b8ab-0bb5903a66c7" />
+
+To resolve this issue, you will need to install the Microsoft Visual C++ Redistributable (64-bit) from the following link: [https://aka.ms/vs/17/release/vc_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe). 
+
+For more information about this dependency, you can refer to the official documentation [here](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170).
+
 ## macOS
 
 1. Download the DMG file.
