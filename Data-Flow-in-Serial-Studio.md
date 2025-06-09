@@ -155,10 +155,43 @@ Before the frame reaches the parsing stage, Serial Studio offers an optional dat
 
 #####  Why Data Conversion Matters
 
-Binary data can become corrupted if directly passed to the JavaScript parser, as JavaScript operates on strings. The data conversion step ensures that the binary payload is safely encoded into a string, allowing you to decode it within your Frame Parser Function. Supported conversions include:
+Before version 3.1.1, all frame data was passed to the JavaScript parser as a string. This meant that binary data had to be converted ( typically to hexadecimal or Base64) to avoid corruption or parsing errors caused by invalid characters in the string.
 
-- **Hexadecimal Strings:** Converts binary data to a hex-encoded string.
-- **Base64 Strings:** Encodes binary data in Base64 format.
+The data conversion step ensures that binary payloads are safely transformed into a text-compatible format, which the parser can then decode.
+
+Supported conversions include:
+- **Hexadecimal Strings:** Converts binary data to a hex-encoded string (e.g., 0x12 → "12").
+- **Base64 Strings:** Encodes binary data in Base64 format for compact and safe string representation.
+
+As of Serial Studio v3.1.1, if you select **Binary (Direct)** mode, this conversion step is skipped entirely. The raw `QByteArray` is passed directly to the JavaScript parser as an array of bytes, allowing efficient and lossless binary parsing without string encoding.
+
+#### Binary (Direct) Mode
+
+As of version v3.1.1, Serial Studio introduces a new decoder mode: Binary (Direct). This mode allows the raw `QByteArray` data to be passed directly to the JavaScript parser as a JavaScript array of byte values (`0–255`), bypassing all intermediate string conversions.
+
+This is ideal for high-performance binary protocol handling, where frame data should be interpreted at the byte level without UTF-8, hex, or Base64 encoding.
+
+Example:
+
+```js
+function parse(frame) {
+    let values = [];
+    for (let i = 0; i < frame.length; ++i)
+        values.push(frame[i] * 5.0 / 255); // Scale byte to 0–5V
+    return values;
+}
+```
+
+The [HexadecimalADC](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/HexadecimalADC) example has been updated to work with binary data conversion.
+
+**Note:**
+To maintain compatibility with older project files and existing scripts, the following decoder modes still perform byte-to-string conversion before calling the JavaScript parser:
+
+- Plain Text (UTF-8)
+- Hexadecimal
+- Base64
+
+Only Binary (Direct) provides raw byte-level access in the JS parser.
 
 #### Example: Handling Hex-Encoded Data
 
