@@ -15,9 +15,9 @@ A tool to turn raw data into clean, real-time dashboards. It’s now used by tho
 
 ### How You Can Help
 
-**Buy a Pro license** if you’re using Serial Studio at work  
-**Share it** with your team, your community, or on socials  
-**Give back** with feedback, bug reports, or a thank you
+- **Buy a Pro license** if you’re using Serial Studio at work. Your purchasing or IT department can handle it.  
+- **Share it** with your team, your community, or on socials.  
+- **Give back** with feedback, bug reports, tutorials, blog posts, or a thank you.
 
 **Every bit helps**  
 Thanks for being part of the journey. Your support keeps Serial Studio growing, improving, and accessible to everyone.
