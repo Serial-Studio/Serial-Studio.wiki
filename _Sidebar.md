@@ -51,8 +51,8 @@
 - [UDP Function Generator](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/UDP%20Function%20Generator)
 
 ### [Support This Project](https://github.com/Serial-Studio/Serial-Studio/wiki/Support-Serial-Studio)
-- [Why support Serial Studio?](https://github.com/Serial-Studio/Serial-Studio/wiki/Support-Serial-Studio#why-support-this-project)
-- [What will donations be used for?](https://github.com/Serial-Studio/Serial-Studio/wiki/Support-Serial-Studio#what-will-your-donations-be-used-for)
+- [Why support Serial Studio?](https://github.com/Serial-Studio/Serial-Studio/wiki/Support-Serial-Studio#why-support-the-project)
+- [How can you help?](https://github.com/Serial-Studio/Serial-Studio/wiki/Support-Serial-Studio#how-you-can-help)
 - [PayPal Link](https://www.paypal.com/donate?hosted_button_id=XN68J47QJKYDE)
-- [GitHub Sponsors](https://github.com/sponsors/alex-spataru)
+- [Buy Serial Studio Pro](https://store.serial-studio.com/buy/ba46c099-0d51-4d98-9154-6be5c35bc1ec)
 
