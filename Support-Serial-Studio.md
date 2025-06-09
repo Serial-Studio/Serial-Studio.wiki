@@ -1,40 +1,24 @@
-Open source software thrives on collaboration, creativity, and the generosity of its users. By supporting Serial Studio, you are directly contributing to its growth, sustainability, and ability to impact countless developers, makers, educators and innovators around the world.
+**Serial Studio started as a passion project.**  A tool to turn raw data into clean, real-time dashboards. It’s now used by thousands of developers, engineers, educators, and makers worldwide. Despite that growth, it’s still maintained by just one person.
 
-### Why Support This Project?
+### Why Support the Project?
 
-#### Empowering Innovation
-Serial Studio enables anyone to build customized dashboards for their projects, transforming raw data into meaningful, interactive visualizations. Whether you're a hobbyist tinkering with IoT devices or a professional working on embedded systems, this tool simplifies data analysis and improves productivity.
+- **It’s Still Free (If You Want It to Be):** The open-source GPL version is there for anyone who wants to build it themselves. The official build is also free to use and includes all core features. Pro adds advanced tools and helps fund ongoing development. You can use Pro commercially with a valid license. The free version isn’t for commercial use. That’s where the GPL build comes in, for those willing to compile and comply.
 
-#### Free for Everyone
-Open source means free access to the tools you need—but maintaining and improving a project like this requires resources. Your support helps ensure the software remains free, accessible, and continuously improved for everyone.
+- **Pro Keeps It Alive:** Buying a Pro license helps cover testing on real hardware, better docs, faster updates, and features built for both professionals and hobbyists.
 
-#### Continuous Development
-Every donation fuels future development:
+- **No VC Money or Funding:** This isn’t a startup with a board and a budget. It’s real software built during unpaid hours **because it needs to exist**. No marketing, no tracking, no gimmicks. Just a tool made by someone who also uses it.
 
-- Adding new features.
-- Enhancing performance.
-- Fixing bugs and improving compatibility.
-- Supporting more complex and diverse use cases.
-- Community-Driven Growth
+- **Support Open Source That Works:** Whether you’re a student or a company, supporting this project keeps practical, privacy-respecting tools alive and evolving.
 
-Donations allow me to spend more time addressing your feedback, requests, and ideas. Together, we can make this project even better.
+### How You Can Help
 
-#### Sustaining Open Source Culture
-Supporting open source projects ensures the community remains vibrant and innovative. Your contribution helps foster a culture of sharing and collaboration that benefits everyone.
+- **Buy a Pro license** if you’re using Serial Studio at work.  
+- **Share it** with your team, your community, or on socials.  
+- **Give back** with feedback, bug reports, or a simple thank you.
 
-#### What Will Your Donations Be Used For?
-Your generous contributions will go toward:
-- **Hardware and Equipment:** Purchasing microcontrollers, sensors, and other hardware to test and expand the project's compatibility with more devices.
-- **Feature Development:** Implementing new features and expanding capabilities.
-- **Documentation:** Improving tutorials, guides, and resources for users.
-- **Community Support:** Providing timely assistance and responding to user queries.
+**Every Bit Helps!**  
 
-#### How You Can Help
-If this project has helped you or inspired you, consider supporting it with a donation. Even small contributions make a big difference. Your generosity will keep this tool evolving and empower more people to unlock their potential with open source software.
+Thanks for being part of the journey. Your support keeps Serial Studio growing, improving, and available to everyone.
 
-👉 [Support Me Here](https://www.paypal.com/donate?hosted_button_id=XN68J47QJKYDE)
-
-#### Thank You for Your Support!
-Your belief in this project means the world to me. Every donation, no matter the size, demonstrates your commitment to innovation and open source development. Together, we can continue building something truly remarkable.
-
-Let’s keep making great things happen! ❤️
+👉 [Buy a Pro License](https://store.serial-studio.com/)  
+👉 [Support via PayPal](https://www.paypal.com/donate?hosted_button_id=XN68J47QJKYDE)
