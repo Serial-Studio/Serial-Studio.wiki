@@ -1,5 +1,7 @@
 ### [Home](https://github.com/Serial-Studio/Serial-Studio/wiki)
 
+### [DeepWiki](https://github.com/Serial-Studio/Serial-Studio/wiki/DeepWiki-Reference)
+
 ### [Getting Started](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started)
 - [Installation](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started#installation)
 - [Quick Plots Tutorial](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started#connecting-a-device-quick-plot-mode)
