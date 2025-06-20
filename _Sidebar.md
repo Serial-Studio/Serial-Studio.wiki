@@ -4,6 +4,8 @@
 
 ### [Buy Serial Studio Pro](https://store.serial-studio.com/)
 
+### [License Agreement](https://github.com/Serial-Studio/Serial-Studio/wiki/License-Agreement)
+
 ### [Get a Pro License by Contributing](https://github.com/Serial-Studio/Serial-Studio/wiki/Earn-a-Pro-License-by-Contributing)
 
 ### [Getting Started](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started)
