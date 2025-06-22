@@ -1,32 +1,56 @@
-Serial Studio uses a **dual-license model** to separate open-source access from commercial distribution and usage. This enables contributors to work in the open while protecting proprietary features and sustainability.
+Serial Studio uses a **dual-license model** to clearly separate open-source usage from commercial distribution. This protects long-term sustainability, enables community collaboration, and enforces strict boundaries around proprietary features.
 
 ## License Types
 
-- **GPLv3 License (`LICENSE_GPL3.md`)**  
-  Covers the open-source portions of the Serial Studio codebase.  
-  Use, modify, and redistribute freely as long as all GPLv3 conditions are met.
+**GPLv3 License (`LICENSES/GPL-3.0-only.txt`)**  
+  Applies to the open-source portions of the codebase.  
+  You may use, modify, and redistribute under GPLv3 **only if** all compliance conditions are met:
+  - No Pro modules
+  - Built from source
+  - GPL-compatible Qt and dependencies
 
-- **Commercial License (`LICENSE_COMMERCIAL.md`)**  
-  Governs official binaries and any build that includes **Pro modules**.  
-  Required for commercial use, redistribution of proprietary features, or enabling Pro capabilities.
+**Commercial License (`LICENSES/LicenseRef-SerialStudio-Commercial.txt`)**  
+  Governs all **official binaries**, builds with **Pro modules**, and **commercial usage**.  
+  Required for:
+  - Commercial, institutional, or enterprise use
+  - Redistributing official builds
+  - Activating gated features like MQTT, 3D, XY plotting, or licensing systems
 
-- **Full License Agreement (`LICENSE.md`)**  
-  Combines GPLv3 rights, commercial boundaries, Qt dependency rules, contributor terms, branding restrictions, and DMCA enforcement policies.
+**Full License Agreement (`LICENSE.md`)**  
+  Central legal document detailing:
+  - Dual-license structure
+  - Trial limitations
+  - Qt licensing requirements
+  - Contributor License Agreement (CLA)
+  - Trademark use and forking restrictions
+  - Enforcement and DMCA policy
 
-## Summary (TLDR)
+## TLDR Summary
 
 Serial Studio is:
 
-- ✅ Free to use and contribute to under **GPLv3**, if you exclude Pro features  
-- ❌ Not free to use in **commercial**, **enterprise**, or **Pro-enabled** builds without a license  
-- 🔒 Protected against bypass, unlocking, or redistribution of proprietary modules
+- ✅ Free to use and contribute to under **GPLv3**, as long as:
+  - You exclude Pro modules
+  - You compile from source
+  - You comply with all GPLv3 and Qt OSS requirements
+- ❌ Not free to use in any **commercial**, **enterprise**, or **Pro-enabled** build
+- ❌ Not redistributable under GPL if it includes or links to proprietary modules
+- 🔒 Legally protected from trial bypassing, activation circumvention, or unauthorized distribution of Pro features
 
-To contribute, you must sign a **Contributor License Agreement (CLA)**, which allows dual-licensing of your contributions under both GPLv3 and the Commercial License.
+## Contributor License Agreement (CLA)
+
+To contribute, you must sign a **CLA** which:
+
+- Grants the maintainer rights to license your work under both **GPLv3** and the **Commercial License**
+- Confirms you have legal rights to your contributions
+- Enables use of your code in both open-source and proprietary contexts
+
+No pull requests will be merged without an accepted CLA.
 
 ## License Files
 
 - [LICENSE.md](../blob/master/LICENSE.md) — Full Dual-License Agreement  
-- [LICENSE_GPL3.md](../blob/master/LICENSE_GPL3.md) — GPLv3 Text  
-- [LICENSE_COMMERCIAL.md](../blob/master/LICENSE_COMMERCIAL.md) — Commercial License Terms
+- [LICENSES/GPL-3.0-only.txt](../blob/master/LICENSES/GPL-3.0-only.txt) — GPLv3 License Text  
+- [LICENSES/LicenseRef-SerialStudio-Commercial.txt](../blob/master/LICENSES/LicenseRef-SerialStudio-Commercial.txt) — Commercial License Terms  
 
-For commercial inquiries, contact [alex@serial-studio.com](mailto:alex@serial-studio.com).
+For commercial licensing or legal questions, contact [alex@serial-studio.com](mailto:alex@serial-studio.com).
