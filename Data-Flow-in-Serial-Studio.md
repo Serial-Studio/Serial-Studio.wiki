@@ -1,4 +1,4 @@
-This page explains how Serial Studio builds a dashboard from incoming data. Once you're familiar with the user interface, the next—and arguably most important—step in mastering Serial Studio is gaining a high-level understanding of how it works. This knowledge will help you to adapt Serial Studio to suit your needs, no matter how complex your project is.
+This page explains how Serial Studio builds a dashboard from incoming data. Once you're familiar with the user interface, the next step in mastering Serial Studio is gaining a high-level understanding of how it works. This knowledge will help you to adapt Serial Studio to suit your needs, no matter how complex your project is.
 
 We'll begin with a simple diagram and gradually introduce more details. 
 
