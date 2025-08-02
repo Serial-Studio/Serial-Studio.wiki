@@ -57,6 +57,9 @@
 - [Heart Pulse Sensor](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/PulseSensor)
 - [TinyGPS Map](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/TinyGPS)
 - [UDP Function Generator](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/UDP%20Function%20Generator)
+- [ISS Tracker](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/ISS%20Tracker)
+- [Hydrogen Atom: 1s Orbital](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/Hydrogen)
+- [BLE Battery Level Monitor](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/BLE%20Battery)
 
 ### [Support This Project](https://github.com/Serial-Studio/Serial-Studio/wiki/Support-Serial-Studio)
 - [Why support Serial Studio?](https://github.com/Serial-Studio/Serial-Studio/wiki/Support-Serial-Studio#why-support-the-project)
