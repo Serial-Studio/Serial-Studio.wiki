@@ -61,6 +61,7 @@
 - [Hydrogen Atom: 1s Orbital](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/Hydrogen)
 - [BLE Battery Level Monitor](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/BLE%20Battery)
 - [Modbus PLC Simulator](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/Modbus%20PLC%20Simulator)
+- [CANBus ECU Simulator Example](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/CAN%20Bus%20Example)
 
 ### [Support This Project](https://github.com/Serial-Studio/Serial-Studio/wiki/Support-Serial-Studio)
 - [Why support Serial Studio?](https://github.com/Serial-Studio/Serial-Studio/wiki/Support-Serial-Studio#why-support-the-project)
