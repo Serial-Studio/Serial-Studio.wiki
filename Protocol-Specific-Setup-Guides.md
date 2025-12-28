@@ -404,7 +404,7 @@ Controller Area Network (CAN) is a robust vehicle bus standard designed for micr
 
 **Educational Video - DBC Files Explained:**
 
-[![CAN DBC Files Tutorial](https://img.youtube.com/vi/AV83zt-w-Qk/0.jpg)](https://www.youtube.com/watch?v=AV83zt-w-Qk)
+[![CAN DBC Files Tutorial](https://img.youtube.com/vi/jvYkFr96Nss/0.jpg)](https://www.youtube.com/watch?v=jvYkFr96Nss)
 
 *Video: Understanding DBC database files for CAN message decoding.*
 
