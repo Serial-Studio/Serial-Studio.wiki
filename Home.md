@@ -1,6 +1,6 @@
 **Serial Studio** is an open-core, multi-platform data visualization tool designed for embedded engineers, students, hackers, and educators. It allows you to visualize, analyze, and represent data from your projects and devices without the need for custom-built, project-specific software. Whether you are working on a CanSat competition, a data acquisition project, or simply experimenting with sensors, Serial Studio adapts to a wide range of use cases.
 
-<img width="1266" height="896" alt="1" src="https://github.com/user-attachments/assets/30d43383-95d7-4416-b816-0dd3367f2fcb" />
+<img src="https://github.com/user-attachments/assets/30d43383-95d7-4416-b816-0dd3367f2fcb" />
 
 ## Why Serial Studio?
 
