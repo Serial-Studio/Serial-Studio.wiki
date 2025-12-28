@@ -20,6 +20,10 @@
   - [Serial/UART](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#serial-port-configuration)
   - [TCP/UDP Network](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#network-socket-configuration)
   - [Bluetooth LE](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#bluetooth-low-energy-ble-configuration)
+  - [MQTT (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#mqtt-configuration-pro)
+  - [Modbus (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#modbus-configuration-pro)
+  - [CAN Bus (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#can-bus-configuration-pro)
+  - [Audio Input (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#audio-input-configuration-pro)
 - [Communication Protocols](https://github.com/Serial-Studio/Serial-Studio/wiki/Communication-Protocols)
 - [Data Flow Explained](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio)
   - [Frame Parsing](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#frame-parser-function)
@@ -35,6 +39,7 @@
 ### Data Management
 - [CSV Import & Export](https://github.com/Serial-Studio/Serial-Studio/wiki/CSV-Import-&-Export)
   - [CSV Player](https://github.com/Serial-Studio/Serial-Studio/wiki/CSV-Import-&-Export#csv-player)
+  - [MDF4 Export & Playback (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/CSV-Import-&-Export#mdf4-export-and-playback-pro)
 
 ### Advanced Topics
 - [MQTT Integration (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/MQTT-Integration)
