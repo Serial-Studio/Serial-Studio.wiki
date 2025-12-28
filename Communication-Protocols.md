@@ -82,7 +82,7 @@ These protocols are available in both the free (GPLv3) and Pro versions:
 
 **Educational Video - Bluetooth Low Energy Explained:**
 
-[![Bluetooth Low Energy (BLE) Introduction](https://img.youtube.com/vi/x3DJxfAHCwA/0.jpg)](https://www.youtube.com/watch?v=x3DJxfAHCwA)
+[![Bluetooth Low Energy (BLE) Introduction](https://img.youtube.com/vi/JSQhRyTKnW4/0.jpg)](https://www.youtube.com/watch?v=JSQhRyTKnW4)
 
 *Video: Introduction to Bluetooth Low Energy - Learn about BLE fundamentals, services, and characteristics.*
 
