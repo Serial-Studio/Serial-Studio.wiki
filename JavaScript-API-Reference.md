@@ -27,13 +27,13 @@ If you're new to JavaScript or need a refresher, these educational videos will h
 
 **JavaScript Basics:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/W6NZfCO5SIk" title="JavaScript Programming - Full Course" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![JavaScript Programming - Full Course](https://img.youtube.com/vi/W6NZfCO5SIk/0.jpg)](https://www.youtube.com/watch?v=W6NZfCO5SIk)
 
 *Video: JavaScript fundamentals covering variables, functions, arrays, and control structures.*
 
 **JavaScript Arrays and String Methods:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/R8rmfD9Y5-c" title="JavaScript Array Methods" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![JavaScript Array Methods](https://img.youtube.com/vi/R8rmfD9Y5-c/0.jpg)](https://www.youtube.com/watch?v=R8rmfD9Y5-c)
 
 *Video: Essential array methods like map, filter, split, and join - critical for parsing data.*
 
@@ -292,7 +292,7 @@ let json = JSON.stringify({temp: 22.5});  // → '{"temp":22.5}'
 
 **Educational Video - Working with JSON:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/iiADhChRriM" title="Working with JSON Data" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Working with JSON Data](https://img.youtube.com/vi/iiADhChRriM/0.jpg)](https://www.youtube.com/watch?v=iiADhChRriM)
 
 *Video: Learn how to parse and work with JSON data in JavaScript.*
 
@@ -323,7 +323,7 @@ let matches = "a=1,b=2,c=3".match(/(\w)=(\d)/g);
 
 **Educational Video - Regular Expressions Tutorial:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/rhzKDrUiJVk" title="Regular Expressions (RegEx) Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Regular Expressions (RegEx) Tutorial](https://img.youtube.com/vi/rhzKDrUiJVk/0.jpg)](https://www.youtube.com/watch?v=rhzKDrUiJVk)
 
 *Video: Master regular expressions for pattern matching and text parsing in JavaScript.*
 

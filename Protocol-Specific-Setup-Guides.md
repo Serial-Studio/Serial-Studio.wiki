@@ -31,7 +31,7 @@ This page provides in-depth setup guides for Serial Studio's communication proto
 
 **Educational Video - Serial Communication Basics:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/IyGwvGzrqp8" title="Understanding UART" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Understanding UART](https://img.youtube.com/vi/IyGwvGzrqp8/0.jpg)](https://www.youtube.com/watch?v=IyGwvGzrqp8)
 
 *Video: Learn the fundamentals of UART and serial communication protocols.*
 
@@ -108,7 +108,7 @@ This page provides in-depth setup guides for Serial Studio's communication proto
 
 **Educational Video - Bluetooth Low Energy Tutorial:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/x3DJxfAHCwA" title="Bluetooth Low Energy (BLE) Introduction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Bluetooth Low Energy (BLE) Introduction](https://img.youtube.com/vi/x3DJxfAHCwA/0.jpg)](https://www.youtube.com/watch?v=x3DJxfAHCwA)
 
 *Video: Introduction to BLE concepts including services, characteristics, and GATT.*
 
@@ -149,7 +149,7 @@ MQTT is a lightweight publish/subscribe messaging protocol designed for IoT. Dev
 
 **Educational Video - MQTT Protocol Basics:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/EIxdz-2rhLs" title="What is MQTT and How It Works" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![What is MQTT and How It Works](https://img.youtube.com/vi/EIxdz-2rhLs/0.jpg)](https://www.youtube.com/watch?v=EIxdz-2rhLs)
 
 *Video: Understanding MQTT publish/subscribe model and how to use it in IoT projects.*
 
@@ -257,7 +257,7 @@ Modbus is an industrial communication protocol widely used in PLCs, SCADA system
 
 **Educational Video - Modbus Communication Tutorial:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/txi2p5_OjKU" title="Modbus Protocol Explained" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Modbus Protocol Explained](https://img.youtube.com/vi/txi2p5_OjKU/0.jpg)](https://www.youtube.com/watch?v=txi2p5_OjKU)
 
 *Video: Comprehensive guide to understanding Modbus RTU and TCP protocols.*
 
@@ -398,13 +398,13 @@ Controller Area Network (CAN) is a robust vehicle bus standard designed for micr
 
 **Educational Video - CAN Bus Introduction:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/JZSCzRT9TTo" title="Understanding CAN Bus" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Understanding CAN Bus](https://img.youtube.com/vi/JZSCzRT9TTo/0.jpg)](https://www.youtube.com/watch?v=JZSCzRT9TTo)
 
 *Video: Learn how CAN Bus works and how it's used in automotive and industrial applications.*
 
 **Educational Video - DBC Files Explained:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/AV83zt-w-Qk" title="CAN DBC Files Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![CAN DBC Files Tutorial](https://img.youtube.com/vi/AV83zt-w-Qk/0.jpg)](https://www.youtube.com/watch?v=AV83zt-w-Qk)
 
 *Video: Understanding DBC database files for CAN message decoding.*
 

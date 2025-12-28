@@ -36,7 +36,7 @@ These protocols are available in both the free (GPLv3) and Pro versions:
 
 **Educational Video - Understanding Serial Communication:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/IyGwvGzrqp8" title="Understanding UART" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Understanding UART](https://img.youtube.com/vi/IyGwvGzrqp8/0.jpg)](https://www.youtube.com/watch?v=IyGwvGzrqp8)
 
 *Video: Understanding UART Communication - A comprehensive introduction to serial communication fundamentals.*
 
@@ -82,7 +82,7 @@ These protocols are available in both the free (GPLv3) and Pro versions:
 
 **Educational Video - Bluetooth Low Energy Explained:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/x3DJxfAHCwA" title="Bluetooth Low Energy (BLE) Introduction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Bluetooth Low Energy (BLE) Introduction](https://img.youtube.com/vi/x3DJxfAHCwA/0.jpg)](https://www.youtube.com/watch?v=x3DJxfAHCwA)
 
 *Video: Introduction to Bluetooth Low Energy - Learn about BLE fundamentals, services, and characteristics.*
 
@@ -113,7 +113,7 @@ These advanced protocols require a Serial Studio Pro license:
 
 **Educational Video - MQTT Protocol Explained:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/EIxdz-2rhLs" title="What is MQTT and How It Works" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![What is MQTT and How It Works](https://img.youtube.com/vi/EIxdz-2rhLs/0.jpg)](https://www.youtube.com/watch?v=EIxdz-2rhLs)
 
 *Video: MQTT Protocol Tutorial - Understanding the publish/subscribe model and IoT messaging.*
 
@@ -143,7 +143,7 @@ These advanced protocols require a Serial Studio Pro license:
 
 **Educational Video - Modbus Protocol Introduction:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/txi2p5_OjKU" title="Modbus Protocol Explained" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Modbus Protocol Explained](https://img.youtube.com/vi/txi2p5_OjKU/0.jpg)](https://www.youtube.com/watch?v=txi2p5_OjKU)
 
 *Video: Modbus Protocol Tutorial - Learn about Modbus RTU, TCP, registers, and function codes.*
 
@@ -175,7 +175,7 @@ These advanced protocols require a Serial Studio Pro license:
 
 **Educational Video - CAN Bus Fundamentals:**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/JZSCzRT9TTo" title="Understanding CAN Bus" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Understanding CAN Bus](https://img.youtube.com/vi/JZSCzRT9TTo/0.jpg)](https://www.youtube.com/watch?v=JZSCzRT9TTo)
 
 *Video: CAN Bus Protocol Explained - Learn the fundamentals of Controller Area Network communication.*
 
