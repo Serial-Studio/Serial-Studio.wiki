@@ -161,9 +161,57 @@ void loop() {
 <img width="1163" alt="Widgets Setup" src="https://github.com/user-attachments/assets/f581b45c-3832-4007-bb9d-8b3b89aac9f1">
 
 
-## Summary
+## Common First-Time Issues
 
-In this simple tutorial, we connected an Arduino to Serial Studio using **Quick Plot Mode**, which automatically generated a real-time dashboard of the ADC port readings of the microcontroller. With this mode, you can quickly visualize sensor data from any device that outputs comma-separated values over serial communication.
+**Port not showing in dropdown?**
+- **Windows**: Check Device Manager for your device. You may need to install drivers ([CH340](http://www.wch-ic.com/downloads/CH341SER_EXE.html), [FTDI](https://ftdichip.com/drivers/vcp-drivers/), or [CP210x](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers))
+- **Linux**: Add your user to the `dialout` group: `sudo usermod -a -G dialout $USER` then log out and back in
+- **macOS**: Try a different USB port or check System Preferences → Security & Privacy
 
-- Want to learn more about the different **Operation Modes**? [Click here](https://github.com/Serial-Studio/Serial-Studio/wiki/Operation-Modes) to explore how to use JSON-based dashboards or project files for more flexibility.
-- Ready to create more complex dashboards or use widgets like bars, levels, and gauges? [Click here](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor) to get started with the **Project Editor**.
+**No data appearing in console?**
+- Verify the baud rate matches your device (115200 in this example)
+- Check that your Arduino code is actually sending data (re-upload if needed)
+- Try disconnecting and reconnecting
+- Close Arduino IDE Serial Monitor if it's open
+
+**Dashboard not switching automatically?**
+- Ensure data format is comma-separated values with newline delimiter
+- Check the Console panel to see if data is being received
+- Try manually selecting a dataset to trigger dashboard view
+
+**Need more help?** Check the [Troubleshooting Guide](Troubleshooting-Guide) for detailed solutions.
+
+---
+
+## What's Next?
+
+Congratulations on connecting your first device! Now that you've visualized data with Quick Plot mode, here are the recommended next steps:
+
+### Learn the Basics
+1. **[Operation Modes](Operation-Modes)** - Understand Quick Plot, Project Files, and Device-Defined modes to choose the best approach for your project
+2. **[Data Sources](Data-Sources)** - Learn about other connection types: Network (TCP/UDP), Bluetooth LE, and advanced protocols
+3. **[Communication Protocols](Communication-Protocols)** - Compare all supported protocols and choose the right one
+
+### Build Custom Dashboards
+1. **[Project Editor](Project-Editor)** - Create custom dashboards with specific widgets (gauges, bars, GPS maps, etc.)
+2. **[Widget Reference](Widget-Reference)** - Explore all 15+ widget types and choose the best visualization for your data
+3. **[Data Flow Explained](Data-Flow-in-Serial-Studio)** - Understand how Serial Studio processes data
+
+### Work with Custom Data Formats
+1. **[Data Flow](Data-Flow-in-Serial-Studio)** - Learn about frame parsing and data conversion
+2. **[JavaScript API Reference](JavaScript-API-Reference)** - Write custom parsers for binary or complex data formats
+
+### Advanced Features
+1. **[CSV Import & Export](CSV-Import-&-Export)** - Save your sessions and replay them later for analysis
+2. **[Protocol Setup Guides (Pro)](Protocol-Specific-Setup-Guides)** - Set up MQTT, Modbus, CAN Bus, or Audio input
+3. **[Pro vs Free Features](Pro-vs-Free-Features)** - Learn about advanced features available in Serial Studio Pro
+
+### Get Inspired
+- **[Examples Repository](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples)** - Browse real-world projects including GPS trackers, IMU visualizers, and more
+
+### Need Help?
+- **[Troubleshooting Guide](Troubleshooting-Guide)** - Common issues and solutions
+- **[GitHub Discussions](https://github.com/Serial-Studio/Serial-Studio/discussions)** - Ask the community
+- **[DeepWiki](https://deepwiki.com/Serial-Studio/Serial-Studio)** - AI-powered documentation search
+
+**Happy visualizing!** 📊

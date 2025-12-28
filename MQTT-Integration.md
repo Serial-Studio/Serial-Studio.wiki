@@ -85,6 +85,56 @@ When Serial Studio subscribes to an MQTT topic, it expects the incoming data to 
 
 ### Common Issues and Troubleshooting
 
-- **Connection Issues**: Ensure that the broker address and port are correct. If the broker requires authentication, verify your username and password.
-- **No Data Received**: Make sure you're subscribed to the correct topic and that the broker is actively receiving/publishing data.
-- **Incorrect Data Format**: Ensure that the published/subscribed data is formatted as frame data (the data expected between the start and end delimiters) for Serial Studio to process it correctly.
+**Connection Issues:**
+- ✓ Verify broker address and port are correct
+- ✓ Check broker is running and accessible (try `ping broker-address`)
+- ✓ Verify username/password if authentication is required
+- ✓ Check firewall settings (allow outgoing connections on broker port)
+- ✓ Ensure internet connection is active
+
+**No Data Received:**
+- ✓ Confirm you're subscribed to the correct topic
+- ✓ Check topic name exactly matches (topics are case-sensitive)
+- ✓ Verify broker has active publishers on that topic (use MQTT client like MQTT Explorer to test)
+- ✓ Check data format matches expected frame format
+- ✓ Review console output for parsing errors
+
+**Connection Drops:**
+- ✓ Check network stability
+- ✓ Increase keep-alive interval in broker settings
+- ✓ Verify broker isn't limiting connections
+
+**Incorrect Data Format:**
+- ✓ Ensure published data is formatted as frame data (without delimiters)
+- ✓ Data should match what your parser function expects
+- ✓ Use console output to verify incoming data format
+
+**Pro Feature Notice:**
+⚠️ MQTT integration requires a Serial Studio Pro license. [Learn more about Pro features](Pro-vs-Free-Features)
+
+---
+
+## See Also
+
+**Setup and Configuration:**
+- **[Protocol-Specific Setup Guides](Protocol-Specific-Setup-Guides#mqtt-integration-pro)** - Detailed MQTT setup
+- **[Communication Protocols](Communication-Protocols)** - Protocol comparison
+- **[Data Sources](Data-Sources)** - General connection configuration
+
+**Understanding MQTT:**
+- **[MQTT.org](https://mqtt.org)** - Official MQTT specification
+- **[HiveMQ MQTT Essentials](https://www.hivemq.com/mqtt-essentials/)** - MQTT tutorial
+- **[Mosquitto](https://mosquitto.org/)** - Popular open-source broker
+
+**Building Dashboards:**
+- **[Operation Modes](Operation-Modes)** - Quick Plot vs Project File modes
+- **[Project Editor](Project-Editor)** - Create custom dashboards
+- **[Data Flow](Data-Flow-in-Serial-Studio)** - How data is processed
+
+**Examples:**
+- **[LTE Modem Example](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/LTE%20modem)** - MQTT usage example
+
+**Need Help?**
+- **[Troubleshooting Guide](Troubleshooting-Guide)** - General troubleshooting
+- **[Pro Features](Pro-vs-Free-Features)** - Learn about Pro license
+- **Email Support**: alex@serial-studio.com (Pro license holders)

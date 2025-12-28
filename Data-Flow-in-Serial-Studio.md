@@ -1,5 +1,30 @@
 This page explains how Serial Studio builds a dashboard from incoming data. Once you're familiar with the user interface, the next step in mastering Serial Studio is gaining a high-level understanding of how it works. This knowledge will help you to adapt Serial Studio to suit your needs, no matter how complex your project is.
 
+## Quick Reference
+
+**Who should read this:** Anyone who wants to understand how Serial Studio processes data, especially if you're working with custom data formats or debugging parsing issues.
+
+**Prerequisites:** Complete the [Getting Started](Getting-Started) tutorial first.
+
+**What you'll learn:**
+- How data flows from device to dashboard
+- What frame delimiters are and how to use them
+- How the frame parser function works
+- Data conversion methods (Plain Text, Hex, Base64, Binary Direct)
+
+**Quick Data Flow Pipeline:**
+```
+Device → Circular Buffer → Frame Identification (delimiters) →
+Data Conversion (if configured) → JavaScript Parser → Datasets → Dashboard Widgets
+```
+
+**Related pages:**
+- [JavaScript API Reference](JavaScript-API-Reference) - Complete parser function documentation
+- [Project Editor](Project-Editor) - Where you configure parsing
+- [Troubleshooting](Troubleshooting-Guide#frame-parsing-issues) - Common parsing problems
+
+---
+
 We'll begin with a simple diagram and gradually introduce more details. 
 
 Whether you're a new user or someone trying to convince others to use this tool, you might start with the following explanation:
@@ -424,3 +449,31 @@ Serial Studio transforms raw data into real-time visualizations by:
 - **Mapping Datasets:** Assigning properties to each item to build a dashboard.
 
 With this understanding, you can track and visualize almost any kind of data—from industrial sensors to potato launch experiments. The flexibility of Serial Studio can help you create dashboards that meet the needs of your project.
+
+---
+
+## See Also
+
+**Building Dashboards:**
+- **[Project Editor](Project-Editor)** - Configure frame parsing and create custom dashboards
+- **[Widget Reference](Widget-Reference)** - Choose the right widget for your data
+- **[JavaScript API Reference](JavaScript-API-Reference)** - Complete parser function documentation
+
+**Understanding Serial Studio:**
+- **[Operation Modes](Operation-Modes)** - Quick Plot, Project Files, Device-Defined modes
+- **[Communication Protocols](Communication-Protocols)** - Protocol overview and comparison
+- **[Data Sources](Data-Sources)** - Configure your connection
+
+**Troubleshooting:**
+- **[Troubleshooting Guide](Troubleshooting-Guide#frame-parsing-issues)** - Solutions to parsing problems
+- **[Common Mistakes](Project-Editor#common-mistakes-and-how-to-fix-them)** - Fix parsing errors
+
+**Examples:**
+- **[Examples Repository](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples)** - Real-world parsing examples
+  - HexadecimalADC - Binary data parsing
+  - LorenzAttractor - JSON parsing
+  - MPU6050 - CSV with validation
+
+---
+
+**Questions?** Check the [Troubleshooting Guide](Troubleshooting-Guide) or ask on [GitHub Discussions](https://github.com/Serial-Studio/Serial-Studio/discussions)!

@@ -226,3 +226,85 @@ This Arduino code sends the complete JSON-encoded dashboard to Serial Studio, wi
 2. Select your data source in the **Setup Panel**.
 3. Click **Connect** to start visualizing the JSON-based dashboard.
 4. The dashboard will be dynamically updated based on the incoming JSON data.
+
+---
+
+## Which Mode Should You Use?
+
+### Decision Guide
+
+**Choose Quick Plot Mode if:**
+✅ You just want to see your data immediately
+✅ Your device outputs comma-separated values
+✅ You don't need custom widgets or layouts
+✅ You're testing/debugging quickly
+
+**Choose JSON Project File Mode if:**
+✅ You want custom dashboard layouts
+✅ You need specific widget types (gauges, bars, GPS maps, etc.)
+✅ You want to save and reuse your dashboard configuration
+✅ Your device outputs CSV data
+✅ **Most common for serious projects**
+
+**Choose Device-Defined Dashboard Mode if:**
+✅ Your device has enough processing power to send JSON
+✅ You want the device to control its own visualization
+✅ The dashboard needs to change based on device state
+✅ You're building a self-contained system
+
+### Mode Comparison
+
+| Feature | Quick Plot | JSON Project File | Device-Defined |
+|---------|-----------|-------------------|----------------|
+| **Setup complexity** | None | Medium | Advanced |
+| **Device requirements** | CSV only | CSV only | Must send JSON |
+| **Dashboard customization** | None | Full control | Device-controlled |
+| **Widget selection** | Auto (plots only) | Manual | Device-defined |
+| **Save configuration** | No | Yes (.json file) | N/A (device sends it) |
+| **Best for** | Quick testing | Production dashboards | Dynamic devices |
+
+### Real-World Use Cases
+
+**Quick Plot Mode:**
+- Testing Arduino sensors during development
+- Quick hardware validation
+- Educational demonstrations
+- When you just need to "see the numbers"
+
+**JSON Project File Mode:**
+- CanSat competition telemetry dashboards
+- Industrial monitoring systems
+- Data logging projects with specific visualization needs
+- Any project where dashboard layout matters
+
+**Device-Defined Dashboard Mode:**
+- Multi-mode devices (device changes dashboard per mode)
+- Configurable sensor arrays (dashboard adapts to active sensors)
+- Embedded systems with GUI capabilities
+- When device firmware controls the user interface
+
+---
+
+## See Also
+
+**Getting Started:**
+- **[Getting Started](Getting-Started)** - First-time setup tutorial (uses Quick Plot)
+- **[Data Sources](Data-Sources)** - Configure your connection
+- **[Communication Protocols](Communication-Protocols)** - Choose the right protocol
+
+**Building Custom Dashboards:**
+- **[Project Editor](Project-Editor)** - Create JSON Project Files
+- **[Widget Reference](Widget-Reference)** - All available widgets
+- **[Data Flow](Data-Flow-in-Serial-Studio)** - How data becomes visualizations
+
+**Advanced Topics:**
+- **[JavaScript API Reference](JavaScript-API-Reference)** - Custom frame parsing
+- **[CSV Import & Export](CSV-Import-&-Export)** - Save and replay data
+
+**Need Help?**
+- **[Troubleshooting Guide](Troubleshooting-Guide)** - Common issues
+- **[Examples](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples)** - Real projects
+
+---
+
+**Still not sure which mode to use?** Start with **Quick Plot** to see if it works for you. If you need more control, move to **JSON Project File** mode. Most users end up using Project File mode for their final dashboards.

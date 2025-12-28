@@ -64,3 +64,76 @@ Once a valid CSV file is selected, a player window will appear with the followin
 - **CSV Export**: Automatically saves incoming data in CSV format when enabled.
 - **File Organization**: CSV files are stored in a structured folder system based on project name, year, month, and day.
 - **CSV Player**: Replays CSV files like a media player, allowing you to review historical data frame by frame with a customizable dashboard.
+
+---
+
+## MDF4 Export and Playback (Pro)
+
+Serial Studio Pro can also export and playback MDF4 (Measurement Data Format) files, which are industry-standard binary files commonly used in automotive and industrial applications.
+
+### What is MDF4?
+
+MDF4 is a binary file format developed by ASAM for storing measurement data. It's widely used in:
+- Automotive testing (CAN bus data logging)
+- Industrial data acquisition
+- High-frequency data recording
+
+### MDF4 vs CSV
+
+| Feature | CSV | MDF4 (Pro) |
+|---------|-----|------------|
+| File size | Larger (text format) | Smaller (binary, compressed) |
+| Speed | Slower | Faster |
+| Compatibility | Universal (Excel, Python, MATLAB) | Specialized tools (CANape, DIAdem, MATLAB) |
+| Metadata | Limited (headers only) | Rich (channels, units, conversions) |
+| Best for | General data analysis | Automotive/industrial, high-frequency data |
+
+### When to Use MDF4
+
+**Use MDF4 export if:**
+- Working with CAN bus data
+- Recording high-frequency data (>1 kHz)
+- Need compatibility with Vector CANape, NI DIAdem, or MATLAB Vehicle Network Toolbox
+- File size is critical for long recordings
+- **Pro license required**
+
+**Use CSV if:**
+- Working with lower frequency data
+- Need to analyze in Excel or basic tools
+- Sharing data with non-specialized users
+- Free version is sufficient
+
+### Analyzing Exported Data
+
+**CSV files can be analyzed with:**
+- **Excel/LibreOffice**: Open directly for charts and analysis
+- **Python**: `pandas.read_csv('file.csv')`
+- **MATLAB**: `data = readtable('file.csv');`
+- **R**: `data <- read.csv('file.csv')`
+
+**MDF4 files can be analyzed with:**
+- **Vector CANape**: Professional automotive analysis
+- **NI DIAdem**: Industrial data analysis
+- **MATLAB**: Vehicle Network Toolbox
+- **Python**: `asammdf` library
+
+---
+
+## See Also
+
+**Data Management:**
+- **[MDF4 Playback (Pro)](Protocol-Specific-Setup-Guides#can-bus-setup-pro)** - More about MDF4 format
+- **[CAN Bus Setup (Pro)](Protocol-Specific-Setup-Guides#can-bus-setup-pro)** - CAN data logging
+
+**Getting Started:**
+- **[Getting Started](Getting-Started)** - Initial setup
+- **[Operation Modes](Operation-Modes)** - Quick Plot vs Project File mode
+- **[Project Editor](Project-Editor)** - Create dashboards
+
+**Advanced:**
+- **[Pro vs Free Features](Pro-vs-Free-Features)** - MDF4 is a Pro feature
+- **[Data Flow](Data-Flow-in-Serial-Studio)** - How data is processed
+
+---
+
+**Pro tip:** Use CSV Player to test your project files without hardware connected!

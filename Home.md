@@ -9,18 +9,86 @@
 Serial Studio was born out of a need to create a flexible and reusable Ground Station Software for multiple embedded projects. Instead of building new software for each project, the goal was to provide an adaptable tool that lets users define how incoming data is processed and displayed. Today, Serial Studio supports data retrieval from hardware serial ports, MQTT, Bluetooth Low Energy (BLE), and network sockets (TCP/UDP), making it suitable for a variety of embedded systems projects.
 
 ## Key Features
-- **Cross-platform:** Runs on Windows, macOS, and Linux.
-- **Real-time Data Visualization:** Build customizable dashboards to visualize your sensor data.
-- **Multiple Data Sources:** Collect data from serial ports, MQTT, BLE, and network sockets (TCP/UDP).
-- **CSV Export & Replay:** Save data in CSV format and replay it later for analysis.
-- **Flexible Visualization:** Create dashboards with widgets like plots, gauges, bars, maps, and more.
-- **Customizable Frame Parsing:** Use JavaScript to preprocess incoming data frames for added flexibility.
-- **MQTT Support:** Publish and subscribe to data over the internet for real-time, distributed setups.
+
+**Core Features (Free & Pro):**
+- **Cross-platform:** Runs on Windows, macOS, and Linux
+- **Real-time Visualization:** 60 FPS dashboards with sub-50ms latency
+- **Multiple Data Sources:** Serial/UART, TCP/UDP, Bluetooth LE
+- **15+ Widget Types:** Plots, gauges, GPS maps, accelerometer, gyroscope, FFT, and more
+- **Visual Project Editor:** Build dashboards without coding
+- **Custom JavaScript Parsing:** Handle any data format
+- **CSV Export & Playback:** Save and replay sessions
+- **No Programming Required:** Quick Plot mode for instant visualization
+
+**Pro Features:**
+- **Advanced Protocols:** MQTT, Modbus RTU/TCP, CAN Bus (with DBC import), Audio Input
+- **Pro Widgets:** 3D Plot, XY Plot for advanced visualization
+- **Binary Direct Mode:** High-performance binary protocol parsing
+- **MDF4 Support:** Export and playback MDF4 files for automotive applications
+- **Commercial Use:** Full rights for business and enterprise
+
+[Compare Free vs Pro Features](Pro-vs-Free-Features)
 
 ## Getting Started
 
-Ready to start visualizing your data? [Click here](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started) for step-by-step instructions on installing Serial Studio and connecting your device.
+Ready to start visualizing your data? [Click here](Getting-Started) for step-by-step instructions on installing Serial Studio and connecting your device.
 
-### Want to understand how Serial Studio works behind the scenes?
+## Quick Start Paths
 
-Check out the [Data Flow Documentation](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio) to learn how Serial Studio processes and visualizes data. Understanding this process will help you build better dashboards and integrate Serial Studio with a variety of devices and services!
+Choose your learning path based on your experience and needs:
+
+**New to Serial Studio?**
+1. [Installation Guide](Getting-Started#installation) - Download and install
+2. [Quick Plot Tutorial](Getting-Started#connecting-a-device-quick-plot-mode) - Connect your first device
+3. [Operation Modes](Operation-Modes) - Learn the three ways to use Serial Studio
+
+**Building Custom Dashboards?**
+1. [Project Editor](Project-Editor) - Visual dashboard builder
+2. [Widget Reference](Widget-Reference) - All available visualization widgets
+3. [Data Flow Explained](Data-Flow-in-Serial-Studio) - Understand how data moves through Serial Studio
+
+**Working with Custom Data Formats?**
+1. [Data Flow](Data-Flow-in-Serial-Studio) - How parsing works
+2. [JavaScript API Reference](JavaScript-API-Reference) - Complete parser function documentation
+3. [Communication Protocols](Communication-Protocols) - Choosing the right protocol
+
+**Using Advanced Protocols?** (Pro)
+1. [Protocol-Specific Setup Guides](Protocol-Specific-Setup-Guides) - MQTT, Modbus, CAN Bus, Audio
+2. [Pro vs Free Features](Pro-vs-Free-Features) - What's included in Pro
+
+**Having Issues?**
+- [Troubleshooting Guide](Troubleshooting-Guide) - Common problems and solutions
+- [DeepWiki](DeepWiki-Reference) - AI-powered answers to your questions
+
+## Documentation
+
+### Core Documentation
+- **[Getting Started](Getting-Started)** - Installation and first connection
+- **[Operation Modes](Operation-Modes)** - Quick Plot, Project Files, Device-Defined
+- **[Data Sources](Data-Sources)** - Configure Serial, Network, BLE connections
+- **[Communication Protocols](Communication-Protocols)** - Protocol overview and comparison
+- **[Data Flow](Data-Flow-in-Serial-Studio)** - How Serial Studio processes data
+
+### Building Dashboards
+- **[Project Editor](Project-Editor)** - Create custom dashboards
+- **[Widget Reference](Widget-Reference)** - All 15+ widgets explained
+- **[JavaScript API Reference](JavaScript-API-Reference)** - Custom parser documentation
+
+### Advanced Features
+- **[CSV Import & Export](CSV-Import-&-Export)** - Save and replay data
+- **[MQTT Integration (Pro)](MQTT-Integration)** - IoT cloud connectivity
+- **[Protocol Setup Guides (Pro)](Protocol-Specific-Setup-Guides)** - Modbus, CAN Bus, Audio
+
+### Support & Resources
+- **[Troubleshooting Guide](Troubleshooting-Guide)** - Solutions to common problems
+- **[Pro vs Free Features](Pro-vs-Free-Features)** - Feature comparison
+- **[License Agreement](License-Agreement)** - Terms and licensing
+- **[Examples](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples)** - Real-world projects
+
+## Community & Support
+
+- **[GitHub Repository](https://github.com/Serial-Studio/Serial-Studio)** - Source code and releases
+- **[GitHub Discussions](https://github.com/Serial-Studio/Serial-Studio/discussions)** - Ask questions, share projects
+- **[GitHub Issues](https://github.com/Serial-Studio/Serial-Studio/issues)** - Report bugs and request features
+- **[DeepWiki](https://deepwiki.com/Serial-Studio/Serial-Studio)** - AI-powered documentation search
+- **Email Support** - alex@serial-studio.com (Pro license holders)

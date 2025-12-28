@@ -326,3 +326,178 @@ Once connected, the data will start streaming in real time, and the dashboard wi
 6. Connect to your Arduino and start visualizing the sensor data.
 
 This tutorial gives you a simple way to visualize real-time data from your Arduino using Serial Studio. You can expand on this by adding more sensors or customizing the dashboard further.
+
+---
+
+## Widget Selection Guide
+
+Choosing the right widget for your data is important for effective visualization. Here's a quick reference:
+
+**For continuous values changing over time:**
+- **Plot** - Line graph showing trends over time
+- **Multiple Plots** (group widget) - Compare multiple values on same timeline
+
+**For bounded values (0-100%, 0-255, etc.):**
+- **Bar** - Horizontal progress bar
+- **Gauge** - Circular speedometer-style display
+- **Level** - Vertical thermometer-style display
+
+**For position/orientation data:**
+- **GPS Map** (group) - Latitude/longitude on interactive map (requires 2-3 datasets: lat, lon, optional alt)
+- **Accelerometer** (group) - 3D visualization of X, Y, Z acceleration (requires exactly 3 datasets)
+- **Gyroscope** (group) - 3D visualization of rotation rates (requires exactly 3 datasets)
+- **Compass** - Heading/bearing display (0-360°)
+
+**For frequency analysis:**
+- **FFT Plot** - Frequency spectrum (automatically performs FFT on incoming data)
+
+**For status indicators:**
+- **LED Panel** (group) - Color-coded status lights for multiple binary/status values
+- **Data Grid** (group) - Table showing all values with titles and units
+
+**For advanced visualization (Pro):**
+- **3D Plot** - X, Y, Z coordinates in 3D space (requires exactly 3 datasets)
+- **XY Plot** - Y vs X correlation/phase diagrams (requires exactly 2 datasets)
+
+**Need more details?** See the complete [Widget Reference](Widget-Reference) for requirements, examples, and use cases for all widgets.
+
+---
+
+## Common Mistakes and How to Fix Them
+
+### Dataset Index Mismatch
+
+**Problem:** Widget shows "0" or wrong data
+
+**Cause:** Dataset indices don't match the parser function's return array positions
+
+**Solution:**
+- Dataset with index 1 = array position 0
+- Dataset with index 2 = array position 1
+- etc.
+
+**Example:**
+```javascript
+function parse(frame) {
+    return ["temp", "humidity", "pressure"];
+    //      index 1   index 2     index 3
+}
+```
+
+### Frame Parser Errors
+
+**Problem:** Console shows "undefined" or parsing errors
+
+**Cause:** JavaScript syntax errors or incorrect return value
+
+**Solution:**
+1. Check console for error messages (red text)
+2. Add `console.log()` to debug:
+```javascript
+function parse(frame) {
+    console.log("Input:", frame);
+    let result = frame.split(',');
+    console.log("Output:", result);
+    return result;
+}
+```
+3. Ensure you always return an array (not string, object, or undefined)
+
+### Delimiter Issues
+
+**Problem:** Frames not being detected or split incorrectly
+
+**Cause:** Delimiters don't match what device actually sends
+
+**Solution:**
+1. Check raw console output to see actual delimiters
+2. Common delimiters:
+   - `\n` (newline) - Most common
+   - `\r\n` (Windows line ending)
+   - Custom characters (e.g., `$` for start, `#` for end)
+3. Use hex view in console to see hidden characters
+
+### Wrong Widget for Data Type
+
+**Problem:** Widget doesn't display data properly
+
+**Cause:** Widget type doesn't match data characteristics
+
+**Solution:**
+- Don't use Gauge for text data
+- Don't use Bar for unbounded values
+- Don't use Accelerometer unless you have exactly 3 datasets (X, Y, Z)
+- See [Widget Selection Guide](#widget-selection-guide) above
+
+### Missing Datasets for Group Widgets
+
+**Problem:** Group widget shows error or doesn't appear
+
+**Cause:** Widget requires specific number of datasets
+
+**Solution:**
+- **GPS Map**: Needs 2-3 datasets (lat, lon, optional alt)
+- **Accelerometer/Gyroscope**: Need exactly 3 datasets (X, Y, Z)
+- **3D Plot** (Pro): Needs exactly 3 datasets (X, Y, Z)
+- **XY Plot** (Pro): Needs exactly 2 datasets (X, Y)
+
+### OpenGL Issues (3D Widgets)
+
+**Problem:** 3D widgets don't work or show errors
+
+**Cause:** Graphics card doesn't support OpenGL or drivers are outdated
+
+**Solution:**
+1. Update graphics drivers
+2. Check if running in virtual machine (VMs often don't support OpenGL)
+3. Use 2D widget alternatives if OpenGL not available
+
+---
+
+## Advanced Tips
+
+### Use Meaningful Names
+```
+✅ Good: "Temperature (°C)", "Battery Voltage (V)", "Motor RPM"
+❌ Bad: "Dataset 1", "Value", "Data"
+```
+
+### Set Appropriate Min/Max for Gauges and Bars
+```javascript
+// If temperature range is 0-50°C
+Min: 0
+Max: 50
+// Don't leave auto-scale - it wastes the gauge's range
+```
+
+### Test with CSV Player
+1. Record a session with real data
+2. Export to CSV
+3. Use CSV Player to test your project without hardware connected
+4. Iterate on your dashboard design
+
+### Comment Your Parser Code
+```javascript
+// Parse custom binary protocol
+// Format: [temp_high, temp_low, hum_high, hum_low]
+function parse(frame) {
+    let temp = (frame[0] << 8) | frame[1];  // Combine bytes
+    let humidity = (frame[2] << 8) | frame[3];
+    return [temp / 10.0, humidity / 10.0];  // Convert to actual values
+}
+```
+
+---
+
+## See Also
+
+- **[Widget Reference](Widget-Reference)** - Complete guide to all widget types
+- **[JavaScript API Reference](JavaScript-API-Reference)** - Full parser function documentation
+- **[Data Flow](Data-Flow-in-Serial-Studio)** - Understanding how data flows through Serial Studio
+- **[Operation Modes](Operation-Modes)** - Different ways to use Serial Studio
+- **[Troubleshooting Guide](Troubleshooting-Guide)** - Solutions to common problems
+- **[Examples](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples)** - Real-world project examples
+
+---
+
+**Need help?** Check the [Troubleshooting Guide](Troubleshooting-Guide) or ask on [GitHub Discussions](https://github.com/Serial-Studio/Serial-Studio/discussions)!

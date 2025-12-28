@@ -47,10 +47,34 @@ To contribute, you must sign a **CLA** which:
 
 No pull requests will be merged without an accepted CLA.
 
+## Feature Comparison
+
+For a detailed breakdown of what features are available in each license tier, see:
+
+**[Pro vs Free Features Comparison](Pro-vs-Free-Features)**
+
+This page includes:
+- Complete feature comparison table
+- Explanation of Pro-only features (MQTT, Modbus, CAN Bus, Binary Direct mode, MDF4, etc.)
+- Pricing information
+- Educational discounts
+- How to earn a free Pro license through contributions
+
+---
+
 ## License Files
 
-- [LICENSE.md](../blob/master/LICENSE.md) — Full Dual-License Agreement  
-- [LICENSES/GPL-3.0-only.txt](../blob/master/LICENSES/GPL-3.0-only.txt) — GPLv3 License Text  
-- [LICENSES/LicenseRef-SerialStudio-Commercial.txt](../blob/master/LICENSES/LicenseRef-SerialStudio-Commercial.txt) — Commercial License Terms  
+- [LICENSE.md](../blob/master/LICENSE.md) — Full Dual-License Agreement
+- [LICENSES/GPL-3.0-only.txt](../blob/master/LICENSES/GPL-3.0-only.txt) — GPLv3 License Text
+- [LICENSES/LicenseRef-SerialStudio-Commercial.txt](../blob/master/LICENSES/LicenseRef-SerialStudio-Commercial.txt) — Commercial License Terms
 
 For commercial licensing or legal questions, contact [alex@serial-studio.com](mailto:alex@serial-studio.com).
+
+---
+
+## See Also
+
+- **[Pro vs Free Features](Pro-vs-Free-Features)** - Detailed feature comparison
+- **[Earn a Pro License](Earn-a-Pro-License-by-Contributing)** - Contribute for free access
+- **[Support Serial Studio](Support-Serial-Studio)** - Other ways to help
+- **[Buy Serial Studio Pro](https://store.serial-studio.com/)** - Purchase Pro license
