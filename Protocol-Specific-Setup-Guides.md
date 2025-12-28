@@ -1,7 +1,3 @@
-Detailed setup instructions for each communication protocol supported by Serial Studio.
-
-## Overview
-
 This page provides in-depth setup guides for Serial Studio's communication protocols. For a general overview of all protocols, see [Communication Protocols](Communication-Protocols).
 
 ---
