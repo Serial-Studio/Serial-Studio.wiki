@@ -1,23 +1,21 @@
-# Widget Reference
-
 Complete guide to all visualization widgets in Serial Studio. Choose the right widget to bring your data to life!
 
 ## Quick Widget Selector
 
-**I want to display...** → **Use this widget**
-
-- Single value changing over time → [Plot](#plot)
-- Multiple related values over time → [Multiple Plots](#multiple-plots-group)
-- X, Y, Z acceleration data → [Accelerometer](#accelerometer-group)
-- X, Y, Z rotation data → [Gyroscope](#gyroscope-group)
-- GPS coordinates on a map → [GPS Map](#gps-map-group)
-- Heading/bearing (0-360°) → [Compass](#compass-group)
-- Percentage or bounded value → [Bar](#bar) or [Gauge](#gauge)
-- Frequency spectrum → [FFT Plot](#fft-plot)
-- Boolean/status indicators → [LED Panel](#led-panel-group)
-- 3D coordinates (Pro) → [3D Plot](#3d-plot-group-pro)
-- X vs Y correlation (Pro) → [XY Plot](#xy-plot-group-pro)
-- Mixed numeric/text data → [Data Grid](#data-grid-group)
+| I want to display... | Use this widget |
+|---------------------|-----------------|
+| Single value changing over time | [Plot](#plot) |
+| Multiple related values over time | [Multiple Plots](#multiple-plots-group) |
+| X, Y, Z acceleration data | [Accelerometer](#accelerometer-group) |
+| X, Y, Z rotation data | [Gyroscope](#gyroscope-group) |
+| GPS coordinates on a map | [GPS Map](#gps-map-group) |
+| Heading/bearing (0-360°) | [Compass](#compass-group) |
+| Percentage or bounded value | [Bar](#bar) or [Gauge](#gauge) |
+| Frequency spectrum | [FFT Plot](#fft-plot) |
+| Boolean/status indicators | [LED Panel](#led-panel-group) |
+| 3D coordinates (Pro) | [3D Plot](#3d-plot-group-pro) |
+| X vs Y correlation (Pro) | [XY Plot](#xy-plot-group-pro) |
+| Mixed numeric/text data | [Data Grid](#data-grid-group) |
 
 ---
 
@@ -68,12 +66,10 @@ Group widgets visualize all datasets in a group together.
 - Pro required: No
 
 **Example use cases:**
-```
-✓ Multi-channel ADC readings (8 channels)
-✓ Temperature, humidity, and pressure together
-✓ Motor speed and current on same graph
-✓ Multi-sensor environmental station
-```
+- Multi-channel ADC readings (8 channels)
+- Temperature, humidity, and pressure together
+- Motor speed and current on same graph
+- Multi-sensor environmental station
 
 **Tips:**
 - Use meaningful dataset titles (they become legend labels)
@@ -108,12 +104,10 @@ Group widgets visualize all datasets in a group together.
 - OpenGL: Required for 3D visualization
 
 **Example use cases:**
-```
-✓ MPU6050/MPU9250 accelerometer data
-✓ Drone/quadcopter orientation
-✓ Vehicle tilt monitoring
-✓ Seismic activity detection
-```
+- MPU6050/MPU9250 accelerometer data
+- Drone/quadcopter orientation
+- Vehicle tilt monitoring
+- Seismic activity detection
 
 **Tips:**
 - Calibrate your sensor (zero offset) for best results
@@ -154,12 +148,10 @@ Group widgets visualize all datasets in a group together.
 - OpenGL: Required for 3D visualization
 
 **Example use cases:**
-```
-✓ MPU6050/MPU9250 gyroscope data
-✓ Camera gimbal monitoring
-✓ Spacecraft attitude control
-✓ Robot arm motion
-```
+- MPU6050/MPU9250 gyroscope data
+- Camera gimbal monitoring
+- Spacecraft attitude control
+- Robot arm motion
 
 **Tips:**
 - Gyroscope drift is normal - recalibrate periodically
@@ -217,13 +209,11 @@ Serial Studio supports multiple map tile providers:
 - Internet: Required for map tiles
 
 **Example use cases:**
-```
-✓ Drone flight path tracking
-✓ Vehicle telemetry
-✓ CanSat competition telemetry
-✓ Hiking GPS tracker
-✓ Robot outdoor navigation
-```
+- Drone flight path tracking
+- Vehicle telemetry
+- CanSat competition telemetry
+- Hiking GPS tracker
+- Robot outdoor navigation
 
 **Coordinate format:**
 ```csv
@@ -265,12 +255,10 @@ Serial Studio supports multiple map tile providers:
 - Pro required: No
 
 **Example use cases:**
-```
-✓ Magnetometer heading display
-✓ Vehicle compass
-✓ Drone heading indicator
-✓ Robot navigation direction
-```
+- Magnetometer heading display
+- Vehicle compass
+- Drone heading indicator
+- Robot navigation direction
 
 **Data format:**
 ```csv
@@ -311,12 +299,10 @@ Serial Studio supports multiple map tile providers:
 - Pro required: No
 
 **Example use cases:**
-```
-✓ System status dashboard (CPU temp, voltage, uptime)
-✓ Configuration readout
-✓ Multi-parameter monitoring (when graphs aren't needed)
-✓ Text-based sensor data
-```
+- System status dashboard (CPU temp, voltage, uptime)
+- Configuration readout
+- Multi-parameter monitoring (when graphs aren't needed)
+- Text-based sensor data
 
 **Display format:**
 ```
@@ -357,12 +343,10 @@ Status         |  OK    |
 - Pro required: No
 
 **Example use cases:**
-```
-✓ System health indicators (green=ok, yellow=warning, red=critical)
-✓ Alarm panel
-✓ On/off states for multiple outputs
-✓ Multi-sensor status board
-```
+- System health indicators (green=ok, yellow=warning, red=critical)
+- Alarm panel
+- On/off states for multiple outputs
+- Multi-sensor status board
 
 **Typical configuration:**
 ```
@@ -404,12 +388,10 @@ Dataset 3 "Alarm": 0=OK (green), 1=ALERT (red)
 - OpenGL: Required
 
 **Example use cases:**
-```
-✓ Lorenz attractor visualization
-✓ 3D orbital mechanics
-✓ Particle trajectory tracking
-✓ Magnetic field visualization
-```
+- Lorenz attractor visualization
+- 3D orbital mechanics
+- Particle trajectory tracking
+- Magnetic field visualization
 
 **Data format:**
 ```csv
@@ -449,13 +431,11 @@ Dataset 3 "Alarm": 0=OK (green), 1=ALERT (red)
 - **Pro required: Yes**
 
 **Example use cases:**
-```
-✓ I-V curves (current vs voltage)
-✓ Control system phase portraits
-✓ Lissajous patterns from two oscillators
-✓ Pressure-volume diagrams
-✓ Signal correlation analysis
-```
+- I-V curves (current vs voltage)
+- Control system phase portraits
+- Lissajous patterns from two oscillators
+- Pressure-volume diagrams
+- Signal correlation analysis
 
 **Data format:**
 ```csv
@@ -507,12 +487,10 @@ Dataset widgets determine how individual values within a group are displayed.
 - Configurable FFT size (larger = better frequency resolution, slower updates)
 
 **Example use cases:**
-```
-✓ Audio frequency analysis
-✓ Detecting vibration frequencies in machinery
-✓ Finding resonance peaks
-✓ Signal processing
-```
+- Audio frequency analysis
+- Detecting vibration frequencies in machinery
+- Finding resonance peaks
+- Signal processing
 
 **Tips:**
 - Input should be continuous waveform data

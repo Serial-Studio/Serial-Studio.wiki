@@ -1,5 +1,3 @@
-# Introduction
-
 Serial Studio offers three flexible operation modes to visualize and organize data from your devices: **Quick Plot Mode**, **JSON Project File Mode**, and **Device-defined Dashboard**. Each mode provides different levels of customization, allowing you to choose the method that best fits your project. These modes are supported regardless of the data source (Serial, BLE, or Network Sockets).
 
 You can switch between these modes by clicking on the radio buttons in the setup panel:
@@ -12,7 +10,7 @@ You can switch between these modes by clicking on the radio buttons in the setup
 - **JSON Project File Mode**: Opt for this when you need full control over the dashboard layout and customization, with the device sending only sensor data.
 - **No Parsing (Device Sends JSON Data)**: Use this mode when you want your device to define both the data and the dashboard layout dynamically.
 
-# Quick Plot Mode
+## Quick Plot Mode
 
 **Quick Plot Mode** is the simplest and fastest way to get started with Serial Studio. It automatically generates a dashboard with real-time plots based on comma-separated values (CSV) received from your device. This mode is perfect for users who want an Arduino-style plotting tool without needing to define any specific project files or configurations.
 
@@ -42,7 +40,7 @@ Quick Plot Mode will generate a dashboard with 5 separate plots, each displaying
 
 For a step-by-step guide, refer to the [Quick Plot Mode tutorial](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started#connecting-a-device-quick-plot-mode) in the **Getting Started** section.
 
-# JSON Project File Mode
+## JSON Project File Mode
 
 **JSON Project File Mode** provides the highest level of customization. In this mode, you manually create a **JSON Project File** using Serial Studio's **Project Editor**. The project file defines the layout of the dashboard, the widgets, and how data from your device should be processed and displayed.
 
@@ -86,7 +84,7 @@ This mode is ideal when you need full control over the dashboard’s design and 
 3. Select your data source (Serial, Network, or BLE) in the **Setup Panel**.
 4. Click **Connect** to start visualizing your custom dashboard.
 
-# Device-defined Dashboard Mode
+## Device-defined Dashboard Mode
 
 In **No Parsing (Device Sends JSON Data)** mode, your device sends not only the sensor values but also a complete JSON structure that defines how the dashboard should look. This mode provides more control over the visualization by allowing your device to dynamically configure the dashboard with each data frame.
 
@@ -233,24 +231,11 @@ This Arduino code sends the complete JSON-encoded dashboard to Serial Studio, wi
 
 ### Decision Guide
 
-**Choose Quick Plot Mode if:**
-✅ You just want to see your data immediately
-✅ Your device outputs comma-separated values
-✅ You don't need custom widgets or layouts
-✅ You're testing/debugging quickly
-
-**Choose JSON Project File Mode if:**
-✅ You want custom dashboard layouts
-✅ You need specific widget types (gauges, bars, GPS maps, etc.)
-✅ You want to save and reuse your dashboard configuration
-✅ Your device outputs CSV data
-✅ **Most common for serious projects**
-
-**Choose Device-Defined Dashboard Mode if:**
-✅ Your device has enough processing power to send JSON
-✅ You want the device to control its own visualization
-✅ The dashboard needs to change based on device state
-✅ You're building a self-contained system
+| Mode | Choose this mode if you... |
+|------|---------------------------|
+| **Quick Plot Mode** | Just want to see your data immediately<br>• Device outputs comma-separated values<br>• Don't need custom widgets or layouts<br>• Are testing/debugging quickly |
+| **JSON Project File Mode**<br>*(Most common for serious projects)* | Want custom dashboard layouts<br>• Need specific widget types (gauges, bars, GPS maps, etc.)<br>• Want to save and reuse your dashboard configuration<br>• Device outputs CSV data |
+| **Device-Defined Dashboard Mode** | Device has enough processing power to send JSON<br>• Want the device to control its own visualization<br>• Dashboard needs to change based on device state<br>• Are building a self-contained system |
 
 ### Mode Comparison
 

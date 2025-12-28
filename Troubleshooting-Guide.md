@@ -1,5 +1,3 @@
-# Troubleshooting Guide
-
 Quick solutions to common Serial Studio issues. If you can't find your problem here, check the [Getting More Help](#getting-more-help) section at the bottom.
 
 ## Table of Contents

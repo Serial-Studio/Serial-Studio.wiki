@@ -1,5 +1,3 @@
-# Protocol-Specific Setup Guides
-
 Detailed setup instructions for each communication protocol supported by Serial Studio.
 
 ## Overview

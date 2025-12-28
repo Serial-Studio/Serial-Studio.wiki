@@ -1,5 +1,3 @@
-# Introduction
-
 **MQTT (Message Queuing Telemetry Transport)** is a lightweight messaging protocol commonly used in IoT (Internet of Things) applications. It enables devices to communicate with each other by sending messages through a central broker. In Serial Studio, MQTT integration allows you to publish or subscribe to **frame data** over the internet, enabling real-time data visualization from anywhere.
 
 ## What is MQTT?

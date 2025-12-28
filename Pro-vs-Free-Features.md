@@ -1,5 +1,3 @@
-# Serial Studio: Pro vs Free Features
-
 Complete comparison of features available in the free (GPLv3) version versus Serial Studio Pro.
 
 ## Quick Summary

@@ -1,5 +1,3 @@
-# JavaScript API Reference
-
 Complete reference for Serial Studio's JavaScript frame parsing API. Use this to write custom parsers for any data format.
 
 ## Prerequisites

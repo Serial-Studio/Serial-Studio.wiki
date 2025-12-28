@@ -1,8 +1,4 @@
-# Introduction
-
-The **Project Editor** in Serial Studio allows you to create and customize **JSON Project Files** that define your dashboard’s layout and data mapping. It provides a graphical interface to easily manage groups, datasets, actions, and frame parsing logic.
-
-In this section, we will explain the main components of the **Project Editor** and how to use them to build your dashboard.
+The **Project Editor** in Serial Studio allows you to create and customize **JSON Project Files** that define your dashboard's layout and data mapping. It provides a graphical interface to easily manage groups, datasets, actions, and frame parsing logic.
 
 ## Overview of the Project Editor Interface
 
@@ -39,7 +35,7 @@ The **Tree View** on the left side of the **Project Editor** shows the hierarchi
 
 Clicking on any of these items will load the corresponding view in the main panel, where you can configure its parameters.
 
-# Views in the Project Editor
+## Views in the Project Editor
 
 Clicking on an item in the **Tree View** opens a specific view in the detail panel. These views allow you to configure different aspects of your project.
 
@@ -182,13 +178,13 @@ When this action button is clicked on the dashboard, it sends the command `RESET
 
 <img width="1082" alt="Action View" src="https://github.com/user-attachments/assets/1f81d091-380e-4f9b-a6b7-a261216b755d">
 
-# Saving and Exporting Your Project
+## Saving and Exporting Your Project
 
 Once you have finished setting up your project:
 - Click **Save** on the toolbar to save the project to a JSON file.
-- This file can then be loaded by Serial Studio to visualize data according to your project’s configuration.
+- This file can then be loaded by Serial Studio to visualize data according to your project's configuration.
 
-# Step-by-Step Tutorial: Visualizing Arduino Sensor Data
+## Step-by-Step Tutorial: Visualizing Arduino Sensor Data
 
 In this tutorial, we will walk you through how to use **Serial Studio** to visualize analog sensor data from an Arduino using the **Project Editor** and a **custom frame parser**.
 

@@ -1,5 +1,3 @@
-# Introduction
-
 Serial Studio allows you to export and import data in **CSV (Comma-Separated Values)** format, making it easy to store and replay sensor data. This feature is useful for reviewing historical data, analyzing trends, or simply testing dashboards with recorded data.
 
 ## Enabling CSV Export

@@ -1,4 +1,4 @@
-# Installation
+## Installation
 
 You can download and install the latest version of Serial Studio for your platform from the [releases page](https://github.com/Serial-Studio/Serial-Studio/releases/latest). Below are specific instructions for each platform:
 
@@ -71,9 +71,9 @@ sudo rpm -i SerialStudio-3.0.5-Linux-x86_64.rpm
 sudo usermod -a -G <your-username> dialout
 ```
 
-# Connecting a Device (Quick Plot Mode)
+## Connecting a Device (Quick Plot Mode)
 
-In this section, I’ll guide you through connecting your device to Serial Studio using **Quick Plot Mode**. We’ll use an Arduino as an example to send analog readings from its ADC ports to Serial Studio for real-time plotting.
+In this section, I'll guide you through connecting your device to Serial Studio using **Quick Plot Mode**. We'll use an Arduino as an example to send analog readings from its ADC ports to Serial Studio for real-time plotting.
 
 ## Step 1: Uploading Arduino Code
 
@@ -183,7 +183,7 @@ void loop() {
 
 ---
 
-## What's Next?
+### What's Next?
 
 Congratulations on connecting your first device! Now that you've visualized data with Quick Plot mode, here are the recommended next steps:
 

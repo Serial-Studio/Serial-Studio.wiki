@@ -9,7 +9,7 @@
 ### Getting Started
 - [Installation](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started#installation)
 - [Quick Start Tutorial](https://github.com/Serial-Studio/Serial-Studio/wiki/Getting-Started#connecting-a-device-quick-plot-mode)
-- [Troubleshooting](https://github.com/Serial-Studio/Serial-Studio/wiki/Troubleshooting-Guide) ⭐
+- [Troubleshooting](https://github.com/Serial-Studio/Serial-Studio/wiki/Troubleshooting-Guide)
 
 ### Core Concepts
 - [Operation Modes](https://github.com/Serial-Studio/Serial-Studio/wiki/Operation-Modes)
@@ -20,7 +20,7 @@
   - [Serial/UART](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#serial-port-configuration)
   - [TCP/UDP Network](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#network-socket-configuration)
   - [Bluetooth LE](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#bluetooth-low-energy-ble-configuration)
-- [Communication Protocols](https://github.com/Serial-Studio/Serial-Studio/wiki/Communication-Protocols) ⭐
+- [Communication Protocols](https://github.com/Serial-Studio/Serial-Studio/wiki/Communication-Protocols)
 - [Data Flow Explained](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio)
   - [Frame Parsing](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#frame-parser-function)
   - [JSON Example](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#custom-frame-parsing-with-json)
@@ -29,8 +29,8 @@
 ### Building Dashboards
 - [Project Editor](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor)
   - [Tutorial](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor#step-by-step-tutorial-visualizing-arduino-sensor-data)
-- [Widget Reference](https://github.com/Serial-Studio/Serial-Studio/wiki/Widget-Reference) ⭐
-- [JavaScript API Reference](https://github.com/Serial-Studio/Serial-Studio/wiki/JavaScript-API-Reference) ⭐
+- [Widget Reference](https://github.com/Serial-Studio/Serial-Studio/wiki/Widget-Reference)
+- [JavaScript API Reference](https://github.com/Serial-Studio/Serial-Studio/wiki/JavaScript-API-Reference)
 
 ### Data Management
 - [CSV Import & Export](https://github.com/Serial-Studio/Serial-Studio/wiki/CSV-Import-&-Export)
@@ -38,7 +38,7 @@
 
 ### Advanced Topics
 - [MQTT Integration (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/MQTT-Integration)
-- [Protocol Setup Guides](https://github.com/Serial-Studio/Serial-Studio/wiki/Protocol-Specific-Setup-Guides) ⭐
+- [Protocol Setup Guides](https://github.com/Serial-Studio/Serial-Studio/wiki/Protocol-Specific-Setup-Guides)
   - [Modbus (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/Protocol-Specific-Setup-Guides#modbus-setup-pro)
   - [CAN Bus (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/Protocol-Specific-Setup-Guides#can-bus-setup-pro)
   - [Audio Input (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/Protocol-Specific-Setup-Guides#audio-input-setup-pro)
@@ -59,7 +59,7 @@
 
 ### Support & Licensing
 - [License Agreement](https://github.com/Serial-Studio/Serial-Studio/wiki/License-Agreement)
-- [Pro vs Free Features](https://github.com/Serial-Studio/Serial-Studio/wiki/Pro-vs-Free-Features) ⭐
+- [Pro vs Free Features](https://github.com/Serial-Studio/Serial-Studio/wiki/Pro-vs-Free-Features)
 - [Earn a Pro License](https://github.com/Serial-Studio/Serial-Studio/wiki/Earn-a-Pro-License-by-Contributing)
 - [Support This Project](https://github.com/Serial-Studio/Serial-Studio/wiki/Support-Serial-Studio)
 

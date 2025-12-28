@@ -1,5 +1,3 @@
-# Communication Protocols
-
 Serial Studio supports multiple communication protocols, allowing you to connect to virtually any device. This page helps you understand which protocol to use for your project.
 
 ## Supported Protocols Overview
@@ -182,35 +180,37 @@ These advanced protocols require a Serial Studio Pro license:
 
 **Answer these questions to find your protocol:**
 
-1. **Is your device already connected via USB?** → Use **Serial/UART**
-2. **Does your device have WiFi/Ethernet?** → Use **TCP/UDP Network**
-3. **Is it a battery-powered wireless sensor?** → Use **Bluetooth LE**
-4. **Do you need cloud connectivity or multi-user access?** → Use **MQTT (Pro)**
-5. **Are you connecting to industrial PLCs or SCADA?** → Use **Modbus (Pro)**
-6. **Are you working with automotive CAN bus networks?** → Use **CAN Bus (Pro)**
-7. **Do you want to analyze audio or vibration signals?** → Use **Audio Input (Pro)**
+| If your situation is... | Use this protocol |
+|------------------------|-------------------|
+| Device already connected via USB | **Serial/UART** |
+| Device has WiFi/Ethernet | **TCP/UDP Network** |
+| Battery-powered wireless sensor | **Bluetooth LE** |
+| Need cloud connectivity or multi-user access | **MQTT (Pro)** |
+| Connecting to industrial PLCs or SCADA | **Modbus (Pro)** |
+| Working with automotive CAN bus networks | **CAN Bus (Pro)** |
+| Want to analyze audio or vibration signals | **Audio Input (Pro)** |
 
-### Decision Tree
+### By Device Type
 
-```
-Start
-│
-├─ Device Type?
-│  ├─ Microcontroller (Arduino, ESP32) → Serial/UART or TCP/UDP
-│  ├─ Industrial PLC → Modbus (Pro)
-│  ├─ Vehicle/CAN device → CAN Bus (Pro)
-│  ├─ BLE sensor → Bluetooth LE
-│  ├─ IoT cloud device → MQTT (Pro)
-│  └─ Audio/Vibration source → Audio Input (Pro)
-│
-└─ Connection Method?
-   ├─ USB cable → Serial/UART
-   ├─ Network cable/WiFi → TCP/UDP or MQTT (Pro)
-   ├─ Wireless (BLE) → Bluetooth LE
-   ├─ RS-485/Modbus → Modbus (Pro)
-   ├─ CAN bus → CAN Bus (Pro)
-   └─ Audio jack → Audio Input (Pro)
-```
+| Device Type | Recommended Protocol |
+|------------|---------------------|
+| Microcontroller (Arduino, ESP32) | Serial/UART or TCP/UDP |
+| Industrial PLC | Modbus (Pro) |
+| Vehicle/CAN device | CAN Bus (Pro) |
+| BLE sensor | Bluetooth LE |
+| IoT cloud device | MQTT (Pro) |
+| Audio/Vibration source | Audio Input (Pro) |
+
+### By Connection Method
+
+| Connection Method | Recommended Protocol |
+|------------------|---------------------|
+| USB cable | Serial/UART |
+| Network cable/WiFi | TCP/UDP or MQTT (Pro) |
+| Wireless (BLE) | Bluetooth LE |
+| RS-485/Modbus | Modbus (Pro) |
+| CAN bus | CAN Bus (Pro) |
+| Audio jack | Audio Input (Pro) |
 
 ## Protocol Comparison Details
 

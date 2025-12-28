@@ -1,5 +1,3 @@
-# Introduction
-
 Serial Studio supports multiple data providers, allowing you to receive and visualize data from different sources. This page explains how to configure each data source: **Serial Port**, **Network Socket (TCP/UDP)**, and **Bluetooth Low Energy (BLE)**.
 
 ## **Serial Port Configuration**
