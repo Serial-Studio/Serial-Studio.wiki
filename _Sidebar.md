@@ -39,7 +39,7 @@
 ### Data Management
 - [CSV Import & Export](https://github.com/Serial-Studio/Serial-Studio/wiki/CSV-Import-&-Export)
   - [CSV Player](https://github.com/Serial-Studio/Serial-Studio/wiki/CSV-Import-&-Export#csv-player)
-  - [MDF4 Export & Playback (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/CSV-Import-&-Export#mdf4-export-and-playback-pro)
+- [MDF4 Export & Playback (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/CSV-Import-&-Export#mdf4-export-and-playback-pro)
 
 ### Advanced Topics
 - [MQTT Integration (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/MQTT-Integration)
