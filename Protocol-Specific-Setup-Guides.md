@@ -29,6 +29,12 @@ This page provides in-depth setup guides for Serial Studio's communication proto
 
 **Full documentation:** [Data Sources - Serial Port](Data-Sources#serial-port)
 
+**Educational Video - Serial Communication Basics:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/IyGwvGzrqp8" title="Understanding UART" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: Learn the fundamentals of UART and serial communication protocols.*
+
 ### Quick Setup
 
 1. **Connect device** via USB
@@ -100,6 +106,12 @@ This page provides in-depth setup guides for Serial Studio's communication proto
 
 **Full documentation:** [Data Sources - Bluetooth LE](Data-Sources#bluetooth-low-energy-ble)
 
+**Educational Video - Bluetooth Low Energy Tutorial:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/x3DJxfAHCwA" title="Bluetooth Low Energy (BLE) Introduction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: Introduction to BLE concepts including services, characteristics, and GATT.*
+
 ### Quick Setup
 
 1. **Ensure Bluetooth is enabled** on computer
@@ -134,6 +146,12 @@ This page provides in-depth setup guides for Serial Studio's communication proto
 ### What is MQTT?
 
 MQTT is a lightweight publish/subscribe messaging protocol designed for IoT. Devices publish data to **topics**, and Serial Studio subscribes to those topics.
+
+**Educational Video - MQTT Protocol Basics:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/EIxdz-2rhLs" title="What is MQTT and How It Works" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: Understanding MQTT publish/subscribe model and how to use it in IoT projects.*
 
 ### Quick Setup
 
@@ -236,6 +254,12 @@ See [MQTT Integration - Troubleshooting](MQTT-Integration#troubleshooting-mqtt)
 ### What is Modbus?
 
 Modbus is an industrial communication protocol widely used in PLCs, SCADA systems, and industrial equipment. It allows reading/writing registers and coils.
+
+**Educational Video - Modbus Communication Tutorial:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/txi2p5_OjKU" title="Modbus Protocol Explained" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: Comprehensive guide to understanding Modbus RTU and TCP protocols.*
 
 ### Modbus Variants
 
@@ -371,6 +395,18 @@ function parse(frame) {
 ### What is CAN Bus?
 
 Controller Area Network (CAN) is a robust vehicle bus standard designed for microcontrollers and devices to communicate without a host computer. Widely used in automotive and industrial applications.
+
+**Educational Video - CAN Bus Introduction:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/JZSCzRT9TTo" title="Understanding CAN Bus" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: Learn how CAN Bus works and how it's used in automotive and industrial applications.*
+
+**Educational Video - DBC Files Explained:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/AV83zt-w-Qk" title="CAN DBC Files Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: Understanding DBC database files for CAN message decoding.*
 
 ### Hardware Requirements
 

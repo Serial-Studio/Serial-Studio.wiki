@@ -21,6 +21,24 @@ Before diving into custom parsers, make sure you understand:
 
 ---
 
+## JavaScript Learning Resources
+
+If you're new to JavaScript or need a refresher, these educational videos will help you understand the fundamentals needed for writing custom parsers:
+
+**JavaScript Basics:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/W6NZfCO5SIk" title="JavaScript Programming - Full Course" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: JavaScript fundamentals covering variables, functions, arrays, and control structures.*
+
+**JavaScript Arrays and String Methods:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/R8rmfD9Y5-c" title="JavaScript Array Methods" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: Essential array methods like map, filter, split, and join - critical for parsing data.*
+
+---
+
 ## Table of Contents
 
 - [The Parse Function](#the-parse-function)
@@ -272,6 +290,12 @@ console.log(obj.temp);        // → 22.5
 let json = JSON.stringify({temp: 22.5});  // → '{"temp":22.5}'
 ```
 
+**Educational Video - Working with JSON:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/iiADhChRriM" title="Working with JSON Data" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: Learn how to parse and work with JSON data in JavaScript.*
+
 ### Regular Expressions
 
 ```javascript
@@ -296,6 +320,12 @@ let matches = "a=1,b=2,c=3".match(/(\w)=(\d)/g);
 "temp=25,hum=60".replace(/(\w+)=(\d+)/g, "$1:$2");
 // → "temp:25,hum:60"
 ```
+
+**Educational Video - Regular Expressions Tutorial:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/rhzKDrUiJVk" title="Regular Expressions (RegEx) Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: Master regular expressions for pattern matching and text parsing in JavaScript.*
 
 ### Base64 Encoding/Decoding
 

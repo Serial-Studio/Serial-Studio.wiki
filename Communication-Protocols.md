@@ -34,6 +34,12 @@ These protocols are available in both the free (GPLv3) and Pro versions:
 - Hardware debugging
 - Educational projects
 
+**Educational Video - Understanding Serial Communication:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/IyGwvGzrqp8" title="Understanding UART" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: Understanding UART Communication - A comprehensive introduction to serial communication fundamentals.*
+
 **Learn more:** [Data Sources - Serial Port Configuration](Data-Sources#serial-port)
 
 ---
@@ -74,6 +80,12 @@ These protocols are available in both the free (GPLv3) and Pro versions:
 - Fitness trackers
 - Wireless IMU/accelerometer modules
 
+**Educational Video - Bluetooth Low Energy Explained:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/x3DJxfAHCwA" title="Bluetooth Low Energy (BLE) Introduction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: Introduction to Bluetooth Low Energy - Learn about BLE fundamentals, services, and characteristics.*
+
 **Learn more:** [Data Sources - Bluetooth LE Configuration](Data-Sources#bluetooth-low-energy-ble)
 
 ---
@@ -99,6 +111,12 @@ These advanced protocols require a Serial Studio Pro license:
 - Cloud data logging
 - Smart home integration
 
+**Educational Video - MQTT Protocol Explained:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/EIxdz-2rhLs" title="What is MQTT and How It Works" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: MQTT Protocol Tutorial - Understanding the publish/subscribe model and IoT messaging.*
+
 **Learn more:** [MQTT Integration](MQTT-Integration)
 
 ---
@@ -122,6 +140,12 @@ These advanced protocols require a Serial Studio Pro license:
 - PLC data visualization
 - HVAC system monitoring
 - Industrial equipment diagnostics
+
+**Educational Video - Modbus Protocol Introduction:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/txi2p5_OjKU" title="Modbus Protocol Explained" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: Modbus Protocol Tutorial - Learn about Modbus RTU, TCP, registers, and function codes.*
 
 **Learn more:** [Protocol-Specific Setup Guides - Modbus](Protocol-Specific-Setup-Guides#modbus-setup-guide)
 
@@ -148,6 +172,12 @@ These advanced protocols require a Serial Studio Pro license:
 - Racing car telemetry
 - Electric vehicle battery monitoring
 - CAN bus network analysis
+
+**Educational Video - CAN Bus Fundamentals:**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/JZSCzRT9TTo" title="Understanding CAN Bus" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*Video: CAN Bus Protocol Explained - Learn the fundamentals of Controller Area Network communication.*
 
 **Learn more:** [Protocol-Specific Setup Guides - CAN Bus](Protocol-Specific-Setup-Guides#can-bus-setup-guide)
 
