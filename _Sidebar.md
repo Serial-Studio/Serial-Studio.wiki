@@ -62,6 +62,8 @@
 - [BLE Battery Level Monitor](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/BLE%20Battery)
 - [Modbus PLC Simulator](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/Modbus%20PLC%20Simulator)
 - [CANBus ECU Simulator Example](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/CAN%20Bus%20Example)
+- [API Monitor & Test](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/API%20Test)
+- [ANSI Colors Test](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/ANSI%20Color%20Test)
 
 ### Support & Licensing
 - [License Agreement](https://github.com/Serial-Studio/Serial-Studio/wiki/License-Agreement)
