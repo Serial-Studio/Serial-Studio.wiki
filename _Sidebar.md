@@ -29,6 +29,7 @@
   - [Frame Parsing](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#frame-parser-function)
   - [JSON Example](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#custom-frame-parsing-with-json)
   - [Hex Example](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#example-handling-hex-encoded-data)
+- [API Server](https://github.com/Serial-Studio/Serial-Studio/wiki/API-Reference)
 
 ### Building Dashboards
 - [Project Editor](https://github.com/Serial-Studio/Serial-Studio/wiki/Project-Editor)
