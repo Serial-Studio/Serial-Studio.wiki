@@ -76,6 +76,7 @@ Choose your learning path based on your experience and needs:
 - **[CSV Import & Export](CSV-Import-&-Export)** - Save and replay data
 - **[MQTT Integration (Pro)](MQTT-Integration)** - IoT cloud connectivity
 - **[Protocol Setup Guides (Pro)](Protocol-Specific-Setup-Guides)** - Modbus, CAN Bus, Audio
+- **[API Server](API-Reference)** - Automation & Integration of Serial Studio with custom tools & software
 
 ### Support & Resources
 - **[Troubleshooting Guide](Troubleshooting-Guide)** - Solutions to common problems
