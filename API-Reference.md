@@ -71,7 +71,7 @@ The API Server is available in both **Serial Studio GPL** and **Serial Studio Pr
 1. **Launch Serial Studio**
 
 2. **Enable the API Server**:
-   - Go to **Settings → Preferences** (or **Settings → Extensions**)
+   - Go to **Preferences → Miscellaneous** 
    - Check **"Enable API Server (Port 7777)"** or **"API Server Enabled"**
    - (Optional) Change the **API Server Port** if needed (default: 7777)
    - Click **OK**
@@ -91,20 +91,11 @@ The API Server is available in both **Serial Studio GPL** and **Serial Studio Pr
 
 ### Through the GUI
 
-#### Method 1: Settings → Preferences
 1. Open Serial Studio
-2. Click **Settings** (gear icon) or press **Ctrl/Cmd+,**
-3. Navigate to the **Preferences** tab
+2. Click **Preferences** (wrench icon) or press **Ctrl/Cmd+,**
+3. Navigate to the **Miscellaneous** group
 4. Find **"Enable API Server (Port 7777)"**
 5. Toggle the switch to **ON**
-6. Click **OK** to apply
-
-#### Method 2: Settings → Extensions
-1. Open Serial Studio
-2. Click the hamburger menu (☰) → **Settings**
-3. Navigate to the **Extensions** tab
-4. Check the **API Server Enabled** checkbox
-5. (Optional) Change the **API Server Port** if needed (default: 7777)
 6. Click **OK** to apply
 
 The API Server starts immediately and will remember your preference across restarts.
@@ -136,7 +127,6 @@ Expected output:
 
 Currently, the API Server uses **port 7777** by default. This port is:
 - **Localhost-only**: Only accepts connections from 127.0.0.1 (same machine)
-- **Configurable**: Can be changed in settings (some versions)
 - **No authentication**: Anyone with local access can connect
 
 > **Note**: Future versions may support custom ports and authentication.
@@ -179,7 +169,7 @@ For production or multi-user systems:
 
 1. **Disable the API when not needed** - Only enable when actively using it
 2. **Use automation with caution** - Validate all parameters before sending commands
-3. **Monitor connections** - Check Settings → Extensions to see active client count
+3. **Monitor connections** - Check the Device Setup or Dashboard Panel indicators
 4. **Run as limited user** - Don't run Serial Studio with elevated privileges when API is enabled
 5. **Audit access** - Keep logs of which scripts/tools access the API
 
@@ -419,15 +409,15 @@ echo "Data saved to CSV file"
 ```
 Client                          Serial Studio API Server
   |                                       |
-  |-- Connect to 127.0.0.1:7777 -------->|
+  |-- Connect to 127.0.0.1:7777 --------->|
   |                                       |
-  |-- Send JSON command + \n ----------->|
+  |-- Send JSON command + \n ------------>|
   |                                       |
   |                                    Process
   |                                       |
-  |<----- JSON response + \n ------------|
+  |<----- JSON response + \n -------------|
   |                                       |
-  |-- (keep connection open for more)--->|
+  |-- (keep connection open for more)---->|
   |                                       |
   |-- Close connection ------------------>|
 ```
