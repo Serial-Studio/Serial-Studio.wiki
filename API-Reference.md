@@ -49,8 +49,8 @@ The Serial Studio API Server is a **TCP server** that listens on **port 7777** (
 
 The API Server is available in both **Serial Studio GPL** and **Serial Studio Pro** builds:
 
-- **GPL Build**: Access to 86 core commands (UART, Network, BLE, CSV export/player, Console, Project, I/O Manager)
-- **Pro Build**: Full access to all 158 commands (includes Modbus, CAN Bus, MQTT, MDF4 export/player, Audio)
+- **GPL Build**: Access to 93 core commands (UART, Network, BLE, CSV export/player, Console, Dashboard, Project, I/O Manager)
+- **Pro Build**: Full access to all 165 commands (includes Modbus, CAN Bus, MQTT, MDF4 export/player, Audio)
 
 **Legend:**
 - 🟢 = GPL/Pro (available in all builds)
@@ -590,9 +590,9 @@ The API supports two message types:
 
 ## Complete Command Reference
 
-The API provides **158 total commands** across multiple modules:
+The API provides **165 total commands** across multiple modules:
 
-**GPL Build (86 commands):**
+**GPL Build (93 commands):**
 - API introspection: 1 command
 - I/O Manager: 12 commands
 - UART Driver: 12 commands
@@ -601,6 +601,7 @@ The API provides **158 total commands** across multiple modules:
 - CSV Export: 3 commands
 - CSV Player: 9 commands
 - Console Control: 11 commands
+- Dashboard Configuration: 7 commands
 - Project Management: 19 commands
 
 **Pro Build Additional (72 commands):**
@@ -1462,6 +1463,154 @@ Get console configuration.
 
 ---
 
+### Dashboard Configuration Commands (7)
+
+Dashboard settings and visualization control:
+
+#### 🟢 `dashboard.getStatus`
+Get all dashboard configuration settings.
+
+**Parameters:** None
+
+**Returns:**
+```json
+{
+  "operationMode": 0,
+  "operationModeName": "ProjectFile",
+  "fps": 24,
+  "points": 500
+}
+```
+
+**Example:**
+```bash
+python test_api.py send dashboard.getStatus
+```
+
+#### 🟢 `dashboard.setOperationMode`
+Set the dashboard operation mode.
+
+**Parameters:**
+- `mode` (int): 0=ProjectFile, 1=DeviceSendsJSON, 2=QuickPlot
+
+**Returns:**
+```json
+{
+  "mode": 0,
+  "modeName": "ProjectFile"
+}
+```
+
+**Example:**
+```bash
+python test_api.py send dashboard.setOperationMode -p mode=1
+```
+
+**Operation Modes:**
+- `0` - **ProjectFile**: Use a JSON project file to define dashboard layout
+- `1` - **DeviceSendsJSON**: Device sends JSON-formatted data directly
+- `2` - **QuickPlot**: Automatic plotting of incoming numeric data
+
+#### 🟢 `dashboard.getOperationMode`
+Get the current dashboard operation mode.
+
+**Parameters:** None
+
+**Returns:**
+```json
+{
+  "mode": 0,
+  "modeName": "ProjectFile"
+}
+```
+
+**Example:**
+```bash
+python test_api.py send dashboard.getOperationMode
+```
+
+#### 🟢 `dashboard.setFPS`
+Set the visualization refresh rate.
+
+**Parameters:**
+- `fps` (int): Refresh rate in frames per second (1-240 Hz)
+
+**Returns:**
+```json
+{
+  "fps": 60
+}
+```
+
+**Example:**
+```bash
+python test_api.py send dashboard.setFPS -p fps=60
+```
+
+**Notes:**
+- Higher FPS provides smoother visualization but increases CPU usage
+- Default is typically 24 FPS
+- Maximum is 240 FPS
+
+#### 🟢 `dashboard.getFPS`
+Get the current visualization refresh rate.
+
+**Parameters:** None
+
+**Returns:**
+```json
+{
+  "fps": 24
+}
+```
+
+**Example:**
+```bash
+python test_api.py send dashboard.getFPS
+```
+
+#### 🟢 `dashboard.setPoints`
+Set the number of data points displayed per plot.
+
+**Parameters:**
+- `points` (int): Number of data points (minimum 1)
+
+**Returns:**
+```json
+{
+  "points": 500
+}
+```
+
+**Example:**
+```bash
+python test_api.py send dashboard.setPoints -p points=1000
+```
+
+**Notes:**
+- More points provide longer history but increase memory usage
+- Typical values: 100-1000 points
+- Affects all plot widgets in the dashboard
+
+#### 🟢 `dashboard.getPoints`
+Get the current number of data points per plot.
+
+**Parameters:** None
+
+**Returns:**
+```json
+{
+  "points": 500
+}
+```
+
+**Example:**
+```bash
+python test_api.py send dashboard.getPoints
+```
+
+---
+
 ### Project Management Commands (19)
 
 Project file and configuration management:
@@ -2313,7 +2462,31 @@ echo -n "Hello World" | base64
 }
 ```
 
-### Example 6: Query Available Commands
+### Example 6: Configure Dashboard Settings
+
+**Request (Batch):**
+```json
+{
+  "type": "batch",
+  "id": "dashboard-setup",
+  "commands": [
+    {"command": "dashboard.setOperationMode", "id": "1", "params": {"mode": 1}},
+    {"command": "dashboard.setFPS", "id": "2", "params": {"fps": 60}},
+    {"command": "dashboard.setPoints", "id": "3", "params": {"points": 1000}},
+    {"command": "dashboard.getStatus", "id": "4"}
+  ]
+}
+```
+
+**Shell Example:**
+```bash
+python test_api.py send dashboard.setOperationMode -p mode=1
+python test_api.py send dashboard.setFPS -p fps=60
+python test_api.py send dashboard.setPoints -p points=1000
+python test_api.py send dashboard.getStatus
+```
+
+### Example 7: Query Available Commands
 
 ```json
 {
@@ -2362,6 +2535,14 @@ python test_api.py send io.manager.connect
 **Enable Data Export:**
 ```bash
 python test_api.py send csv.export.setEnabled -p enabled=true
+```
+
+**Configure Dashboard Settings:**
+```bash
+python test_api.py send dashboard.setOperationMode -p mode=1
+python test_api.py send dashboard.setFPS -p fps=60
+python test_api.py send dashboard.setPoints -p points=1000
+python test_api.py send dashboard.getStatus
 ```
 
 ---
@@ -2940,6 +3121,15 @@ ports = ss.uart().get_ports()
 
 ## Changelog
 
+### Version 2.2.1 (January 2025)
+- **Added**: 7 new Dashboard Configuration commands:
+  - `dashboard.getStatus` - Get all dashboard settings
+  - `dashboard.setOperationMode` / `dashboard.getOperationMode` - Control operation mode
+  - `dashboard.setFPS` / `dashboard.getFPS` - Control visualization refresh rate
+  - `dashboard.setPoints` / `dashboard.getPoints` - Control plot data points
+- **Total**: 165 commands (93 GPL, 72 Pro)
+- **Improved**: Documentation with comprehensive dashboard control examples
+
 ### Version 2.2.0 (January 2025)
 - **Added**: 42 new API commands:
   - CSV Player: 9 commands for CSV file playback
@@ -2968,9 +3158,9 @@ ports = ss.uart().get_ports()
 
 The Serial Studio API Server is dual-licensed:
 
-- **GPL-3.0**: For use with Serial Studio GPL builds (47 commands)
+- **GPL-3.0**: For use with Serial Studio GPL builds (93 commands)
 - **GPL-3.0-only**: For open-source use
-- **Commercial**: For use with Serial Studio Pro builds (all 116 commands)
+- **Commercial**: For use with Serial Studio Pro builds (all 165 commands)
 - **LicenseRef-SerialStudio-Commercial**: For commercial Pro features
 
 See the main LICENSE file for details.
@@ -2993,10 +3183,11 @@ For security issues, please contact privately rather than creating a public issu
 
 ---
 
-**Total Commands: 158**
-- GPL/Pro: 86 commands
+**Total Commands: 165**
+- GPL/Pro: 93 commands
 - Pro Only: 72 commands
 
 **Made with ❤️ by the Serial Studio team**
 
 For questions and support, visit the [Serial Studio GitHub repository](https://github.com/Serial-Studio/Serial-Studio).
+
