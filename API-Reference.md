@@ -49,8 +49,8 @@ The Serial Studio API Server is a **TCP server** that listens on **port 7777** (
 
 The API Server is available in both **Serial Studio GPL** and **Serial Studio Pro** builds:
 
-- **GPL Build**: Access to 47 core commands (UART, Network, BLE, CSV export, I/O Manager)
-- **Pro Build**: Full access to all 116 commands (includes Modbus, CAN Bus, MQTT, MDF4 export, Audio)
+- **GPL Build**: Access to 86 core commands (UART, Network, BLE, CSV export/player, Console, Project, I/O Manager)
+- **Pro Build**: Full access to all 158 commands (includes Modbus, CAN Bus, MQTT, MDF4 export/player, Audio)
 
 **Legend:**
 - 🟢 = GPL/Pro (available in all builds)
@@ -247,109 +247,159 @@ The API is designed for:
 
 ### 1. Automated Testing
 ```python
-# Automated hardware-in-the-loop testing
-import serial_studio_api as ss
+# Automated hardware-in-the-loop testing using test_api.py
+import subprocess
+import time
 
 # Configure device
-ss.configure_uart(port="/dev/ttyUSB0", baud=115200)
-ss.connect()
+subprocess.run(["python", "test_api.py", "send", "io.manager.setBusType", "-p", "busType=0"])
+subprocess.run(["python", "test_api.py", "send", "io.driver.uart.setBaudRate", "-p", "baudRate=115200"])
+subprocess.run(["python", "test_api.py", "send", "io.driver.uart.setPortIndex", "-p", "portIndex=0"])
+subprocess.run(["python", "test_api.py", "send", "io.manager.connect"])
 
-# Run test sequence
-results = run_test_suite()
+# Your test code here - e.g., send test commands, read responses, etc.
 
-# Export data
-ss.csv_export_enable()
-time.sleep(10)
-ss.csv_export_close()
+# Export data for later analysis
+subprocess.run(["python", "test_api.py", "send", "csv.export.setEnabled", "-p", "enabled=true"])
+time.sleep(10)  # Let it record data
+subprocess.run(["python", "test_api.py", "send", "csv.export.close"])
 
-# Analyze results
-analyze_csv("output.csv")
+# Your analysis code here - e.g., parse CSV, validate data ranges, etc.
 ```
 
 ### 2. Manufacturing QA
 ```python
-# Production line testing
-for unit_id in range(100):
-    ss.connect()
-    test_result = measure_sensor_accuracy()
-    ss.disconnect()
+# Production line testing using the API client
+import json
+import socket
 
-    log_qa_result(unit_id, test_result)
-    if not test_result.passed:
-        mark_unit_failed(unit_id)
+def send_command(command, params=None):
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.connect(("127.0.0.1", 7777))
+    msg = {"type": "command", "id": "qa", "command": command}
+    if params:
+        msg["params"] = params
+    sock.sendall((json.dumps(msg) + "\n").encode())
+    response = json.loads(sock.recv(65536).decode())
+    sock.close()
+    return response
+
+# Example: Test 100 units in production
+for unit_id in range(100):
+    send_command("io.manager.connect")
+
+    # Your testing logic here - e.g., send test commands,
+    # read sensor values, validate against specifications
+
+    send_command("io.manager.disconnect")
+
+    # Your logging/reporting logic here
 ```
 
 ### 3. Laboratory Automation
-```python
-# Multi-device coordination
-ss.configure_uart(port="/dev/ttyUSB0", baud=115200)
-ss.connect()
-ss.csv_export_enable()
+```bash
+#!/bin/bash
+# Example: Multi-device coordination using shell scripts
 
-# Run 24-hour experiment
-start_time = time.time()
-while time.time() - start_time < 86400:
-    status = ss.get_status()
-    if not status["isConnected"]:
-        send_alert("Connection lost!")
-        ss.connect()
-    time.sleep(60)
+# Setup device connection
+python test_api.py send io.manager.setBusType -p busType=0
+python test_api.py send io.driver.uart.setBaudRate -p baudRate=115200
+python test_api.py send io.manager.connect
+python test_api.py send csv.export.setEnabled -p enabled=true
 
-ss.csv_export_close()
+# Monitor connection for extended experiment (e.g., 24 hours)
+for i in {1..1440}; do  # 1440 = 24 hours * 60 minutes
+    STATUS=$(python test_api.py send io.manager.getStatus --json)
+    IS_CONNECTED=$(echo $STATUS | jq -r '.result.isConnected')
+
+    if [ "$IS_CONNECTED" != "true" ]; then
+        echo "$(date): Connection lost, reconnecting..." >> experiment.log
+        python test_api.py send io.manager.connect
+    fi
+
+    sleep 60  # Check every minute
+done
+
+python test_api.py send csv.export.close
+echo "$(date): Experiment complete" >> experiment.log
 ```
 
 ### 4. Remote Monitoring
 ```python
-# Raspberry Pi sensor gateway
+# Example: Raspberry Pi sensor gateway
+import subprocess
+import json
+import time
+
 while True:
-    status = ss.get_status()
+    result = subprocess.run(
+        ["python", "test_api.py", "send", "io.manager.getStatus", "--json"],
+        capture_output=True, text=True
+    )
+    status = json.loads(result.stdout)
 
-    # Upload status to cloud
-    upload_to_cloud({
-        "connected": status["isConnected"],
-        "bus_type": status["busType"],
-        "timestamp": time.time()
-    })
+    # Your cloud upload logic here - e.g., HTTP POST, MQTT publish, etc.
+    # Example data to send:
+    # {
+    #     "connected": status["result"]["isConnected"],
+    #     "bus_type": status["result"]["busType"],
+    #     "timestamp": time.time()
+    # }
 
-    time.sleep(300)
+    time.sleep(300)  # Check every 5 minutes
 ```
 
 ### 5. CI/CD Integration
-```bash
-# GitLab CI / GitHub Actions
-- name: Test Hardware
-  run: |
-    # Start Serial Studio in background
-    serial-studio &
-    sleep 5
+```yaml
+# Example: GitLab CI / GitHub Actions workflow
+jobs:
+  hardware_test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
 
-    # Configure via API
-    python ci/configure_device.py
+      - name: Start Serial Studio
+        run: |
+          # Start Serial Studio in background (assuming it's installed)
+          serial-studio &
+          sleep 5
 
-    # Run hardware tests
-    python ci/run_hardware_tests.py
+      - name: Configure Device via API
+        run: |
+          cd examples/API\ Test
+          python test_api.py send io.manager.setBusType -p busType=0
+          python test_api.py send io.driver.uart.setBaudRate -p baudRate=115200
+          python test_api.py send io.manager.connect
 
-    # Verify results
-    python ci/verify_results.py
+      - name: Run Your Hardware Tests
+        run: |
+          # Your test commands here
+          # e.g., send test data, verify responses, etc.
+          python test_api.py send io.manager.getStatus
 ```
 
 ### 6. Educational Demonstrations
-```python
-# Classroom demonstration automation
-def demo_sequence():
-    # Step 1: Connect to Arduino
-    ss.configure_uart(baud=9600)
-    ss.connect()
-    time.sleep(2)
+```bash
+#!/bin/bash
+# Example: Classroom demonstration automation
 
-    # Step 2: Enable CSV logging
-    ss.csv_export_enable()
-    print("Recording data for 30 seconds...")
-    time.sleep(30)
+# Step 1: Connect to Arduino
+python test_api.py send io.manager.setBusType -p busType=0
+python test_api.py send io.driver.uart.setBaudRate -p baudRate=9600
+python test_api.py send io.driver.uart.setPortIndex -p portIndex=0
+python test_api.py send io.manager.connect
+sleep 2
 
-    # Step 3: Stop and analyze
-    ss.csv_export_close()
-    analyze_and_plot("output.csv")
+# Step 2: Enable CSV logging
+python test_api.py send csv.export.setEnabled -p enabled=true
+echo "Recording data for 30 seconds..."
+sleep 30
+
+# Step 3: Stop recording
+python test_api.py send csv.export.close
+echo "Data saved to CSV file"
+
+# Analyze the data with your own tools (e.g., Python, Excel, MATLAB, etc.)
 ```
 
 ---
@@ -550,7 +600,26 @@ The API supports two message types:
 
 ## Complete Command Reference
 
-The API provides **116 total commands** across multiple modules:
+The API provides **158 total commands** across multiple modules:
+
+**GPL Build (86 commands):**
+- API introspection: 1 command
+- I/O Manager: 12 commands
+- UART Driver: 12 commands
+- Network Driver: 10 commands
+- Bluetooth LE Driver: 9 commands
+- CSV Export: 3 commands
+- CSV Player: 9 commands
+- Console Control: 11 commands
+- Project Management: 19 commands
+
+**Pro Build Additional (72 commands):**
+- Modbus Driver: 21 commands
+- CAN Bus Driver: 9 commands
+- MQTT Client: 27 commands
+- MDF4 Export: 3 commands
+- MDF4 Player: 9 commands
+- Audio Driver: 13 commands
 
 ### API Commands (1)
 
@@ -1243,6 +1312,330 @@ python test_api.py send csv.export.close
 
 ---
 
+### CSV Player Commands (9)
+
+CSV file playback control:
+
+#### 🟢 `csv.player.open`
+Open a CSV file for playback.
+
+**Parameters:**
+- `filePath` (string): Path to CSV file
+
+**Example:**
+```bash
+python test_api.py send csv.player.open -p filePath=/path/to/data.csv
+```
+
+#### 🟢 `csv.player.close`
+Close current CSV file.
+
+**Parameters:** None
+
+#### 🟢 `csv.player.play`
+Start playback.
+
+**Parameters:** None
+
+#### 🟢 `csv.player.pause`
+Pause playback.
+
+**Parameters:** None
+
+#### 🟢 `csv.player.toggle`
+Toggle play/pause state.
+
+**Parameters:** None
+
+#### 🟢 `csv.player.nextFrame`
+Advance to next frame.
+
+**Parameters:** None
+
+#### 🟢 `csv.player.previousFrame`
+Go to previous frame.
+
+**Parameters:** None
+
+#### 🟢 `csv.player.setProgress`
+Seek to position in file.
+
+**Parameters:**
+- `progress` (double): Position from 0.0 to 1.0
+
+**Example:**
+```bash
+python test_api.py send csv.player.setProgress -p progress=0.5
+```
+
+#### 🟢 `csv.player.getStatus`
+Get player status.
+
+**Parameters:** None
+
+**Returns:**
+```json
+{
+  "isOpen": true,
+  "isPlaying": false,
+  "frameCount": 1000,
+  "framePosition": 500,
+  "progress": 0.5,
+  "timestamp": "00:05:23.456",
+  "filename": "data.csv"
+}
+```
+
+---
+
+### Console Commands (11)
+
+Console/terminal control:
+
+#### 🟢 `console.setEcho`
+Enable or disable echo mode.
+
+**Parameters:**
+- `enabled` (bool): true to enable, false to disable
+
+#### 🟢 `console.setShowTimestamp`
+Show or hide timestamps.
+
+**Parameters:**
+- `enabled` (bool): true to show, false to hide
+
+#### 🟢 `console.setDisplayMode`
+Set display mode.
+
+**Parameters:**
+- `modeIndex` (int): 0=PlainText, 1=Hexadecimal
+
+#### 🟢 `console.setDataMode`
+Set data mode.
+
+**Parameters:**
+- `modeIndex` (int): 0=UTF8, 1=Hexadecimal
+
+#### 🟢 `console.setLineEnding`
+Set line ending mode.
+
+**Parameters:**
+- `endingIndex` (int): 0=None, 1=LF, 2=CR, 3=CRLF
+
+#### 🟢 `console.setFontFamily`
+Set console font.
+
+**Parameters:**
+- `fontFamily` (string): Font name
+
+#### 🟢 `console.setFontSize`
+Set console font size.
+
+**Parameters:**
+- `fontSize` (int): Font size in points
+
+#### 🟢 `console.setChecksumMethod`
+Set checksum method.
+
+**Parameters:**
+- `methodIndex` (int): Checksum method index
+
+#### 🟢 `console.clear`
+Clear console output.
+
+**Parameters:** None
+
+#### 🟢 `console.send`
+Send data to device.
+
+**Parameters:**
+- `data` (string): Data to send
+
+#### 🟢 `console.getConfiguration`
+Get console configuration.
+
+**Parameters:** None
+
+**Returns:**
+```json
+{
+  "echo": false,
+  "showTimestamp": true,
+  "displayMode": 0,
+  "dataMode": 0,
+  "lineEnding": 1,
+  "fontFamily": "Courier New",
+  "fontSize": 10,
+  "checksumMethod": 0
+}
+```
+
+---
+
+### Project Management Commands (19)
+
+Project file and configuration management:
+
+#### 🟢 `project.file.new`
+Create new project.
+
+**Parameters:** None
+
+#### 🟢 `project.file.open`
+Open project file.
+
+**Parameters:**
+- `filePath` (string): Path to project JSON file
+
+**Example:**
+```bash
+python test_api.py send project.file.open -p filePath=/path/to/project.json
+```
+
+#### 🟢 `project.file.save`
+Save current project.
+
+**Parameters:**
+- `askPath` (bool, optional): true to prompt for save location
+
+#### 🟢 `project.getStatus`
+Get project info.
+
+**Returns:**
+```json
+{
+  "title": "My Project",
+  "filePath": "/path/to/project.json",
+  "modified": false,
+  "groupCount": 3,
+  "datasetCount": 12
+}
+```
+
+#### 🟢 `project.group.add`
+Add new group.
+
+**Parameters:**
+- `title` (string): Group title
+- `widgetType` (int): Widget type (0-6)
+
+#### 🟢 `project.group.delete`
+Delete current group.
+
+**Parameters:** None
+
+#### 🟢 `project.group.duplicate`
+Duplicate current group.
+
+**Parameters:** None
+
+#### 🟢 `project.dataset.add`
+Add new dataset.
+
+**Parameters:**
+- `options` (int): Dataset options (bit flags 0-63)
+
+#### 🟢 `project.dataset.delete`
+Delete current dataset.
+
+**Parameters:** None
+
+#### 🟢 `project.dataset.duplicate`
+Duplicate current dataset.
+
+**Parameters:** None
+
+#### 🟢 `project.dataset.setOption`
+Toggle dataset option.
+
+**Parameters:**
+- `option` (int): Option flag
+- `enabled` (bool): Enable or disable
+
+#### 🟢 `project.action.add`
+Add new action.
+
+**Parameters:** None
+
+#### 🟢 `project.action.delete`
+Delete current action.
+
+**Parameters:** None
+
+#### 🟢 `project.action.duplicate`
+Duplicate current action.
+
+**Parameters:** None
+
+#### 🟢 `project.parser.setCode`
+Set frame parser code.
+
+**Parameters:**
+- `code` (string): JavaScript parser code
+
+#### 🟢 `project.parser.getCode`
+Get frame parser code.
+
+**Returns:**
+```json
+{
+  "code": "function parse(frame) { ... }",
+  "codeLength": 256
+}
+```
+
+#### 🟢 `project.groups.list`
+List all groups.
+
+**Returns:**
+```json
+{
+  "groups": [
+    {
+      "groupId": 0,
+      "title": "Sensors",
+      "widget": "MultiPlot",
+      "datasetCount": 5
+    }
+  ],
+  "groupCount": 1
+}
+```
+
+#### 🟢 `project.datasets.list`
+List all datasets.
+
+**Returns:**
+```json
+{
+  "datasets": [
+    {
+      "groupId": 0,
+      "groupTitle": "Sensors",
+      "index": 0,
+      "title": "Temperature",
+      "units": "°C",
+      "widget": "bar",
+      "value": "25.3"
+    }
+  ],
+  "datasetCount": 5
+}
+```
+
+#### 🟢 `project.actions.list`
+List all actions.
+
+**Returns:**
+```json
+{
+  "actions": [],
+  "actionCount": 0
+}
+```
+
+---
+
 ### Modbus Driver Commands - Pro (21)
 
 **Note:** These commands require a Serial Studio Pro license.
@@ -1641,59 +2034,196 @@ Close current MDF4 file.
 
 ---
 
-### Audio Driver Commands - Pro (9)
+### MDF4 Player Commands - Pro (9)
+
+MDF4 file playback control (same interface as CSV Player):
+
+#### 🔵 `mdf4.player.open`
+Open MDF4/MF4 file for playback.
+
+**Parameters:**
+- `filePath` (string): Path to MDF4 file
+
+**Example:**
+```bash
+python test_api.py send mdf4.player.open -p filePath=/path/to/data.mf4
+```
+
+#### 🔵 `mdf4.player.close`
+Close current MDF4 file.
+
+**Parameters:** None
+
+#### 🔵 `mdf4.player.play`
+Start playback.
+
+**Parameters:** None
+
+#### 🔵 `mdf4.player.pause`
+Pause playback.
+
+**Parameters:** None
+
+#### 🔵 `mdf4.player.toggle`
+Toggle play/pause state.
+
+**Parameters:** None
+
+#### 🔵 `mdf4.player.nextFrame`
+Advance to next frame.
+
+**Parameters:** None
+
+#### 🔵 `mdf4.player.previousFrame`
+Go to previous frame.
+
+**Parameters:** None
+
+#### 🔵 `mdf4.player.setProgress`
+Seek to position in file.
+
+**Parameters:**
+- `progress` (double): Position from 0.0 to 1.0
+
+**Example:**
+```bash
+python test_api.py send mdf4.player.setProgress -p progress=0.25
+```
+
+#### 🔵 `mdf4.player.getStatus`
+Get player status.
+
+**Returns:**
+```json
+{
+  "isOpen": true,
+  "isPlaying": true,
+  "frameCount": 5000,
+  "framePosition": 1250,
+  "progress": 0.25,
+  "timestamp": "00:01:15.678",
+  "filename": "data.mf4"
+}
+```
+
+---
+
+### Audio Driver Commands - Pro (13)
 
 **Note:** These commands require a Serial Studio Pro license.
 
-#### 🔵 `io.driver.audio.getConfiguration`
-Get current audio driver configuration.
-
-**Parameters:** None
-
-#### 🔵 `io.driver.audio.getDeviceList`
-Get list of available audio input devices.
-
-**Parameters:** None
-
-#### 🔵 `io.driver.audio.getSampleRateList`
-Get list of supported sample rates.
-
-**Parameters:** None
-
-#### 🔵 `io.driver.audio.getChannelCountList`
-Get list of supported channel counts.
-
-**Parameters:** None
-
-#### 🔵 `io.driver.audio.setDeviceIndex`
+#### 🔵 `io.driver.audio.setInputDevice`
 Select audio input device.
 
 **Parameters:**
-- `deviceIndex` (int): Device index from getDeviceList
+- `deviceIndex` (int): Device index
 
-#### 🔵 `io.driver.audio.setSampleRateIndex`
+#### 🔵 `io.driver.audio.setOutputDevice`
+Select audio output device.
+
+**Parameters:**
+- `deviceIndex` (int): Device index
+
+#### 🔵 `io.driver.audio.setSampleRate`
 Set sample rate.
 
 **Parameters:**
-- `sampleRateIndex` (int): Sample rate index
+- `rateIndex` (int): Sample rate index
 
-#### 🔵 `io.driver.audio.setChannelCountIndex`
-Set channel count.
-
-**Parameters:**
-- `channelCountIndex` (int): Channel count index
-
-#### 🔵 `io.driver.audio.setLatency`
-Set audio latency.
+#### 🔵 `io.driver.audio.setInputSampleFormat`
+Set input sample format.
 
 **Parameters:**
-- `latency` (int): Latency in milliseconds
+- `formatIndex` (int): Format index
 
-#### 🔵 `io.driver.audio.setInputRange`
-Set input voltage range.
+#### 🔵 `io.driver.audio.setInputChannelConfig`
+Set input channel configuration.
 
 **Parameters:**
-- `range` (int): Input range
+- `channelIndex` (int): Channel config index
+
+#### 🔵 `io.driver.audio.setOutputSampleFormat`
+Set output sample format.
+
+**Parameters:**
+- `formatIndex` (int): Format index
+
+#### 🔵 `io.driver.audio.setOutputChannelConfig`
+Set output channel configuration.
+
+**Parameters:**
+- `channelIndex` (int): Channel config index
+
+#### 🔵 `io.driver.audio.getInputDevices`
+Get list of input devices.
+
+**Returns:**
+```json
+{
+  "devices": ["Microphone", "Line In"],
+  "selectedIndex": 0
+}
+```
+
+#### 🔵 `io.driver.audio.getOutputDevices`
+Get list of output devices.
+
+**Returns:**
+```json
+{
+  "devices": ["Speakers", "Headphones"],
+  "selectedIndex": 0
+}
+```
+
+#### 🔵 `io.driver.audio.getSampleRates`
+Get list of sample rates.
+
+**Returns:**
+```json
+{
+  "sampleRates": ["8000 Hz", "44100 Hz", "48000 Hz"],
+  "selectedIndex": 2
+}
+```
+
+#### 🔵 `io.driver.audio.getInputFormats`
+Get list of input sample formats.
+
+**Returns:**
+```json
+{
+  "formats": ["16-bit", "24-bit", "32-bit float"],
+  "selectedIndex": 0
+}
+```
+
+#### 🔵 `io.driver.audio.getOutputFormats`
+Get list of output sample formats.
+
+**Returns:**
+```json
+{
+  "formats": ["16-bit", "24-bit", "32-bit float"],
+  "selectedIndex": 0
+}
+```
+
+#### 🔵 `io.driver.audio.getConfiguration`
+Get complete audio configuration.
+
+**Returns:**
+```json
+{
+  "selectedInputDevice": 0,
+  "selectedOutputDevice": 0,
+  "selectedSampleRate": 2,
+  "selectedInputSampleFormat": 0,
+  "selectedInputChannelConfig": 0,
+  "selectedOutputSampleFormat": 0,
+  "selectedOutputChannelConfig": 0
+}
+```
 
 ---
 
@@ -2420,6 +2950,16 @@ ports = ss.uart().get_ports()
 
 ## Changelog
 
+### Version 2.2.0 (January 2025)
+- **Added**: 42 new API commands:
+  - CSV Player: 9 commands for CSV file playback
+  - Console Control: 11 commands for console/terminal management
+  - Project Management: 19 commands for project file operations
+  - MDF4 Player: 9 commands for MDF4 file playback (Pro)
+  - Audio Driver: Enhanced to 13 commands (Pro)
+- **Total**: 158 commands (86 GPL, 72 Pro)
+- **Improved**: Documentation with real examples using test_api.py
+
 ### Version 2.1.0 (January 2025)
 - **Added**: 72 new API commands (Modbus, CAN, MQTT, BLE, CSV, MDF4)
 - **Renamed**: "Plugin Server" → "API Server" for clarity
@@ -2463,9 +3003,9 @@ For security issues, please contact privately rather than creating a public issu
 
 ---
 
-**Total Commands: 116**
-- GPL/Pro: 47 commands
-- Pro Only: 69 commands
+**Total Commands: 158**
+- GPL/Pro: 86 commands
+- Pro Only: 72 commands
 
 **Made with ❤️ by the Serial Studio team**
 
