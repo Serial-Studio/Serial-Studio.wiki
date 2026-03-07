@@ -24,6 +24,9 @@
   - [Modbus (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#modbus-configuration-pro)
   - [CAN Bus (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#can-bus-configuration-pro)
   - [Audio Input (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#audio-input-configuration-pro)
+  - [Raw USB (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#raw-usb-configuration-pro)
+  - [HID Devices (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#hid-devices-configuration-pro)
+  - [Process I/O (Pro)](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Sources#process-io-configuration-pro)
 - [Communication Protocols](https://github.com/Serial-Studio/Serial-Studio/wiki/Communication-Protocols)
 - [Data Flow Explained](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio)
   - [Frame Parsing](https://github.com/Serial-Studio/Serial-Studio/wiki/Data-Flow-in-Serial-Studio#frame-parser-function)
@@ -64,6 +67,12 @@
 - [CANBus ECU Simulator Example](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/CAN%20Bus%20Example)
 - [API Monitor & Test](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/API%20Test)
 - [ANSI Colors Test](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/ANSI%20Color%20Test)
+- [Camera Telemetry](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/Camera%20Telemetry)
+- [System Monitor](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/System%20Monitor)
+- [RC Plane Simulator](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/RC%20Plane%20Simulator)
+- [NI DAQmx](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/NI%20DAQmx)
+- [MCP Client](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/MCP%20Client)
+- [IMU Simulator](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/IMU%20Simulator)
 
 ### Support & Licensing
 - [License Agreement](https://github.com/Serial-Studio/Serial-Studio/wiki/License-Agreement)

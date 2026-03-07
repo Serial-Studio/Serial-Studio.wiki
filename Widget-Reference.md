@@ -15,6 +15,7 @@ Complete guide to all visualization widgets in Serial Studio. Choose the right w
 | Boolean/status indicators | [LED Panel](#led-panel-group) |
 | 3D coordinates (Pro) | [3D Plot](#3d-plot-group-pro) |
 | X vs Y correlation (Pro) | [XY Plot](#xy-plot-group-pro) |
+| Live camera / image feed (Pro) | [Image View](#image-view-group-pro) |
 | Mixed numeric/text data | [Data Grid](#data-grid-group) |
 
 ---
@@ -452,6 +453,55 @@ Dataset 3 "Alarm": 0=OK (green), 1=ALERT (red)
 
 ---
 
+### Image View (Group) [Pro]
+
+**Description:** Displays a live image or camera video stream embedded in the dashboard. The widget continuously decodes incoming JPEG, PNG, BMP, or WebP frames from the data stream and renders them in real time alongside other telemetry widgets.
+
+**Best for:**
+- Live camera feeds from embedded systems (ESP32-CAM, Raspberry Pi Camera)
+- UAV / drone video downlink alongside flight telemetry
+- Industrial machine vision or inspection cameras
+- Any data source that sends compressed image frames in the same stream as CSV telemetry
+
+**Frame Detection Modes:**
+
+| Mode | Description |
+|------|-------------|
+| **Autodetect** | Detects frames using format-specific magic bytes (e.g., `FF D8 FF` for JPEG start, `FF D9` for JPEG end). Requires no configuration. |
+| **Manual Delimiters** | User-defined byte sequences mark frame boundaries; useful for custom framing protocols. |
+
+Both modes operate independently of the CSV frame parser, so JPEG frames and CSV telemetry packets can coexist in the same byte stream.
+
+**Toolbar Controls:**
+
+- **Export**: Save the current displayed frame as an image file.
+- **Zoom**: Zoom in/out on the image.
+- **Filters**: Apply image processing filters (e.g., grayscale, contrast enhancement) for visual inspection.
+
+**Configuration:**
+
+- Add the Image View group widget to a group in the Project Editor.
+- Set the frame detection mode to **Autodetect** (recommended for standard JPEG/PNG streams).
+- No datasets are required inside the group — the widget reads raw image bytes directly from the transport stream.
+
+**Requirements:**
+- Pro required: Yes
+- Minimum datasets: 0 (image data is read from the raw stream, not from parsed datasets)
+
+**Example use cases:**
+- **ESP32-CAM**: Stream MJPEG over Serial or UDP; Image View displays each frame live.
+- **Camera Telemetry example**: Python script streams JPEG frames + CSV telemetry over UDP; Image View handles images while the parser handles FPS/frame count. See [Camera Telemetry example](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/Camera%20Telemetry).
+- **Industrial cameras**: Display inspection images from machine vision systems alongside sensor readings.
+
+**Tips:**
+- Use JPEG format for best performance. Higher JPEG quality increases frame size and may cause UDP fragmentation.
+- Lower camera resolution (e.g., 640×480) or JPEG quality (60–75) to reduce packet sizes.
+- Autodetect mode works transparently — JPEG sentinels (`FF D8 FF` / `FF D9`) are statistically unlikely to appear in ASCII telemetry frames.
+
+**Screenshot:** *Image View widget displaying live camera feed alongside telemetry plots*
+
+---
+
 ## Dataset Widgets
 
 Dataset widgets determine how individual values within a group are displayed.
@@ -614,6 +664,7 @@ Different widgets have different performance characteristics:
 | Accelerometer/Gyroscope | 30 Hz | 60 Hz |
 | 3D Plot (Pro) | 20-30 Hz | 60 Hz |
 | FFT Plot | 20-30 Hz | 60 Hz |
+| Image View (Pro) | 15-30 FPS | 60 FPS |
 
 **Tips:**
 - Serial Studio targets 60 FPS dashboard rendering
@@ -740,6 +791,7 @@ Some widgets require OpenGL support:
 **These widgets require Serial Studio Pro:**
 - 3D Plot (group)
 - XY Plot (group)
+- Image View (group)
 
 [Learn about Pro features](Pro-vs-Free-Features)
 

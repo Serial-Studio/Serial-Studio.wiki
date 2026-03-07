@@ -27,6 +27,14 @@ For more information about this dependency, you can refer to the official docume
 1. Download the DMG file.
 2. Open the DMG and drag Serial Studio into the "Applications" folder.
 
+Alternatively, install via Homebrew (community-maintained):
+
+```bash
+brew install --cask serial-studio
+```
+
+**Note:** The Homebrew cask is not officially developed or tested by the Serial Studio team — use the DMG for guaranteed compatibility.
+
 ## GNU/Linux
 
 For GNU/Linux users, there are multiple ways to install and run the application:
@@ -36,8 +44,8 @@ For GNU/Linux users, there are multiple ways to install and run the application:
 Download the AppImage file and ensure it has the correct executable permissions before running:
 
 ```bash
-chmod +x SerialStudio-3.0.5-Linux-x86_64.AppImage
-./SerialStudio-3.0.5-Linux-x86_64.AppImage
+chmod +x SerialStudio-Pro-3.2.4-Linux-x64.AppImage
+./SerialStudio-Pro-3.2.4-Linux-x64.AppImage
 ```
 
 *Note:* You may need to install libfuse2 for the AppImage to work. On Debian/Ubuntu-based systems, you can install it using:
@@ -47,22 +55,42 @@ sudo apt update
 sudo apt install libfuse2
 ```
 
-You can integrate the Serial Studio *AppImage* into your system more easily using [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher/)..
+You can integrate the Serial Studio *AppImage* into your system more easily using [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher/).
 
-### 2. DEB/RPM Packages (Experimental)
+### 2. Flatpak (via Flathub)
 
-You can also install Serial Studio using DEB or RPM packages, which are currently in an experimental stage. Please report any issues you encounter.
-
-For Debian-based distributions (e.g., Debian, Ubuntu, Linux Mint, etc):
+Serial Studio is also available on [Flathub](https://flathub.org/apps/com.serial_studio.Serial-Studio):
 
 ```bash
-sudo dpkg -i SerialStudio-3.0.5-Linux-x86_64.deb
+flatpak install flathub com.serial_studio.Serial-Studio
 ```
 
-For RPM-based distributions (e.g., Fedora, RHEL, OpenSUSE, etc):
+This version receives regular updates and may offer better compatibility on some desktop environments. Note that minor graphical glitches may occur under Wayland (e.g., missing window shadows).
+
+### 3. Raspberry Pi / ARM64
+
+An ARM64 AppImage is available for Raspberry Pi and similar single-board computers. Requirements:
+
+- A **64-bit Linux OS** equivalent to or newer than **Ubuntu 24.04** (`glibc 2.38` required)
+- `libfuse2` installed
+- GPU acceleration available (the UI depends on it; performance varies by hardware and GPU driver quality)
+
+Download the ARM64 AppImage from the [releases page](https://github.com/Serial-Studio/Serial-Studio/releases/latest) and run it the same way as the x64 AppImage.
+
+### 4. DEB/RPM Packages
+
+DEB and RPM packages are available on the releases page as an alternative install method. The AppImage or Flatpak is recommended for most users as it requires no system-level installation.
+
+For Debian-based distributions (e.g., Debian, Ubuntu, Linux Mint):
 
 ```bash
-sudo rpm -i SerialStudio-3.0.5-Linux-x86_64.rpm
+sudo dpkg -i SerialStudio-Pro-3.2.4-Linux-x64.deb
+```
+
+For RPM-based distributions (e.g., Fedora, RHEL, OpenSUSE):
+
+```bash
+sudo rpm -i SerialStudio-Pro-3.2.4-Linux-x64.rpm
 ```
 
 ⚠️ If you are not able to connect to serial port devices, you might need to run:
@@ -203,8 +231,9 @@ Congratulations on connecting your first device! Now that you've visualized data
 
 ### Advanced Features
 1. **[CSV Import & Export](CSV-Import-&-Export)** - Save your sessions and replay them later for analysis
-2. **[Protocol Setup Guides (Pro)](Protocol-Specific-Setup-Guides)** - Set up MQTT, Modbus, CAN Bus, or Audio input
+2. **[Protocol Setup Guides (Pro)](Protocol-Specific-Setup-Guides)** - Set up MQTT, Modbus, CAN Bus, Audio input, Raw USB, HID, or Process I/O
 3. **[Pro vs Free Features](Pro-vs-Free-Features)** - Learn about advanced features available in Serial Studio Pro
+4. **[API Reference](API-Reference)** - Automate Serial Studio from scripts, or connect AI models via MCP
 
 ### Get Inspired
 - **[Examples Repository](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples)** - Browse real-world projects including GPS trackers, IMU visualizers, and more

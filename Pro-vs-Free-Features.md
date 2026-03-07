@@ -11,8 +11,8 @@ Complete comparison of features available in the free (GPLv3) version versus Ser
 
 **Pro Version:**
 - Everything in Free, plus:
-- Advanced protocols: MQTT, Modbus, CAN Bus, Audio Input
-- Pro widgets: 3D Plot, XY Plot
+- Advanced protocols: MQTT, Modbus, CAN Bus, Audio Input, Raw USB, HID Devices, Process I/O
+- Pro widgets: 3D Plot, XY Plot, Image View (live camera feed)
 - Binary Direct mode (high-performance parsing)
 - MDF4 file export and playback
 - Commercial use rights
@@ -32,6 +32,9 @@ Complete comparison of features available in the free (GPLv3) version versus Ser
 | | Modbus RTU & TCP | ❌ | ✅ |
 | | CAN Bus (with DBC import) | ❌ | ✅ |
 | | Audio Input (FFT analysis) | ❌ | ✅ |
+| | Raw USB (bulk/isochronous via libusb) | ❌ | ✅ |
+| | HID Devices (gamepads, custom HIDs via hidapi) | ❌ | ✅ |
+| | Process I/O (child process stdout / named pipe) | ❌ | ✅ |
 | **Operation Modes** | | | |
 | | Quick Plot Mode | ✅ | ✅ |
 | | JSON Project File Mode | ✅ | ✅ |
@@ -57,6 +60,7 @@ Complete comparison of features available in the free (GPLv3) version versus Ser
 | | LED Panel | ✅ | ✅ |
 | | 3D Plot | ❌ | ✅ |
 | | XY Plot (phase diagrams) | ❌ | ✅ |
+| | Image View (live camera/image feed) | ❌ | ✅ |
 | **Data Export** | | | |
 | | CSV Export | ✅ | ✅ |
 | | CSV Playback/Import | ✅ | ✅ |
@@ -249,6 +253,85 @@ function parse(frame) {
 
 ---
 
+### Raw USB
+
+**What it is:** Direct bulk, control, and isochronous USB access via libusb, bypassing OS serial/HID abstraction layers.
+
+**Why you need it:**
+- Custom USB firmware with bulk endpoints (STM32, TinyUSB, etc.)
+- High-bandwidth sensors that exceed Serial/UART throughput
+- Devices requiring vendor-specific control transfers
+- Isochronous data streams (fixed-rate audio/video endpoints)
+
+**Use cases:**
+- Custom USB data acquisition hardware
+- High-speed logic analyzers or oscilloscopes with raw USB access
+- Industrial sensors with USB bulk transfer interfaces
+
+**Learn more:** [Data Sources - Raw USB](Data-Sources#raw-usb-configuration-pro)
+
+---
+
+### HID Devices
+
+**What it is:** Cross-platform Human Interface Device access via hidapi (gamepads, custom USB HIDs, sensors).
+
+**Why you need it:**
+- Connect gamepads, joysticks, or custom HID firmware without writing drivers
+- Access USB sensors that register as HID devices
+- Monitor force gauges, measurement devices, or custom controllers
+
+**Use cases:**
+- Gamepad/joystick data for robotics or simulation dashboards
+- Custom USB HID firmware (Arduino HID library, STM32 USB HID)
+- Sensors and measurement devices with HID USB class
+
+**Learn more:** [Data Sources - HID Devices](Data-Sources#hid-devices-configuration-pro)
+
+---
+
+### Process I/O
+
+**What it is:** Spawn a child process and read its stdout as a data source, or connect to a named pipe/FIFO from an external process.
+
+**Why you need it:**
+- Feed data from Python, Node.js, or any script directly into Serial Studio dashboards
+- Bridge proprietary protocols to CSV format via a translator program
+- Test dashboards with synthetic data generators without physical hardware
+
+**Use cases:**
+- Python sensor aggregation scripts
+- Physics simulations outputting telemetry to stdout
+- Named pipe bridges from long-running data acquisition software
+
+**Learn more:** [Data Sources - Process I/O](Data-Sources#process-io-configuration-pro)
+
+---
+
+### Image View Widget
+
+**What it is:** Live JPEG/PNG/BMP/WebP camera or image feed displayed directly on the dashboard alongside other telemetry widgets.
+
+**Why you need it:**
+- Display live camera video from ESP32-CAM, Raspberry Pi Camera, or UAV downlinks
+- Correlate visual data with sensor telemetry on the same dashboard
+- Industrial machine vision or inspection cameras
+
+**Features:**
+- **Autodetect mode**: Finds JPEG/PNG frames by magic bytes with no configuration
+- **Manual delimiter mode**: User-defined byte sequences for custom framing
+- **Export/zoom/filters**: Toolbar controls for frame capture and visual processing
+- Mixed stream support: JPEG frames and CSV telemetry coexist on the same connection
+
+**Use cases:**
+- ESP32-CAM MJPEG stream + sensor telemetry over Serial or UDP
+- UAV video downlink with flight data on the same dashboard
+- Camera Telemetry example (Python JPEG stream over UDP)
+
+**Learn more:** [Widget Reference - Image View](Widget-Reference#image-view-group-pro) | [Camera Telemetry Example](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/Camera%20Telemetry)
+
+---
+
 ### MDF4 File Support
 
 **What it is:** Industry-standard binary format for measurement data (MDF4/MF4), commonly used in automotive testing.
@@ -317,9 +400,10 @@ function parse(frame) {
 
 ✅ Commercial or business use
 ✅ You need MQTT, Modbus, CAN Bus, or Audio Input
+✅ You need Raw USB (bulk/isochronous via libusb), HID Devices, or Process I/O
 ✅ Industrial automation projects
 ✅ Automotive diagnostics or telemetry
-✅ You need 3D/XY plots
+✅ You need 3D/XY plots or live Image View (camera feeds)
 ✅ You want MDF4 export/playback
 ✅ You need Binary Direct mode for performance
 ✅ You want email support
@@ -525,8 +609,8 @@ Yes, for Pro customers. Contact alex@serial-studio.com for rates and availabilit
 | | Free (GPLv3) | Pro |
 |---|--------------|-----|
 | **Best for** | Hobbyists, students, open-source | Professionals, businesses, industry |
-| **Protocols** | Basic (Serial, Network, BLE) | Advanced (MQTT, Modbus, CAN, Audio) |
-| **Widgets** | Standard | Standard + 3D Plot, XY Plot |
+| **Protocols** | Basic (Serial, Network, BLE) | Advanced (MQTT, Modbus, CAN, Audio, Raw USB, HID, Process I/O) |
+| **Widgets** | Standard | Standard + 3D Plot, XY Plot, Image View |
 | **Performance** | Hex/Base64 decoding | Binary Direct mode |
 | **Export** | CSV | CSV + MDF4 |
 | **Commercial use** | ❌ | ✅ |

@@ -2,7 +2,7 @@ Serial Studio supports multiple communication protocols, allowing you to connect
 
 ## Supported Protocols Overview
 
-Serial Studio supports **7 different communication protocols**, each designed for specific use cases:
+Serial Studio supports **10 different communication protocols**, each designed for specific use cases:
 
 | Protocol | Type | Range | Speed | Best For | Pro Required |
 |----------|------|-------|-------|----------|--------------|
@@ -13,6 +13,9 @@ Serial Studio supports **7 different communication protocols**, each designed fo
 | **Modbus** | Wired/Network | Local/Network | Medium | Industrial PLCs, SCADA | Yes |
 | **CAN Bus** | Wired | Vehicle/Industrial | High | Automotive, industrial machinery | Yes |
 | **Audio Input** | Wired | Cable length | High | Sound analysis, vibration monitoring | Yes |
+| **Raw USB** | Wired | Cable length | High | Custom USB devices (bulk/isochronous) | Yes |
+| **HID Devices** | Wired | Cable length | Medium | Gamepads, custom USB HIDs, sensors | Yes |
+| **Process I/O** | Local | N/A | Varies | Child process stdout, named pipes | Yes |
 
 ## Free Protocols (GPLv3)
 
@@ -204,6 +207,77 @@ These advanced protocols require a Serial Studio Pro license:
 
 ---
 
+### Raw USB (Pro)
+
+**What it is:** Direct bulk, control, and isochronous USB access via libusb. Bypasses OS serial/HID drivers to communicate directly with USB endpoints.
+
+**When to use:**
+- Custom USB firmware with bulk endpoints (STM32, TinyUSB, PIC, etc.)
+- High-bandwidth sensors that exceed standard Serial/UART throughput
+- Devices requiring vendor-specific control transfers
+- Isochronous USB devices (fixed-rate audio or video endpoints)
+
+**Transfer modes:**
+- **Bulk Stream**: Synchronous bulk IN/OUT transfers (default, works for most devices)
+- **Advanced Control**: Bulk + vendor control transfers
+- **Isochronous**: Async isochronous transfers for time-sensitive streams
+
+**Typical applications:**
+- Custom data acquisition hardware
+- USB logic analyzers or oscilloscopes with raw access
+- High-speed industrial sensors
+
+**Learn more:** [Data Sources - Raw USB](Data-Sources#raw-usb-configuration-pro)
+
+---
+
+### HID Devices (Pro)
+
+**What it is:** Cross-platform Human Interface Device access via hidapi. Connects to gamepads, custom USB HIDs, and sensors using the HID USB class without custom drivers.
+
+**When to use:**
+- Gamepad or joystick data for robotics and simulation
+- Custom USB HID firmware (Arduino HID library, STM32 USB HID)
+- Sensors and measurement devices that expose an HID interface
+- Any USB device requiring no custom driver installation
+
+**Platform backends:**
+- Windows: WinAPI (hid.dll)
+- macOS: IOHIDManager / IOKit
+- Linux: hidraw kernel interface
+
+**Typical applications:**
+- Gamepad-controlled robot dashboards
+- Custom measurement devices
+- Force gauges and instrumentation with HID USB class
+
+**Learn more:** [Data Sources - HID Devices](Data-Sources#hid-devices-configuration-pro)
+
+---
+
+### Process I/O (Pro)
+
+**What it is:** Spawns a child process and reads its stdout as a data source, or connects to a named pipe/FIFO from an external process.
+
+**When to use:**
+- Python, Node.js, or shell scripts that aggregate sensor data and print CSV to stdout
+- Simulation programs that output telemetry (physics engines, flight simulators)
+- Bridging proprietary protocols to Serial Studio via a translator program
+- Testing dashboards with synthetic data generators
+
+**Modes:**
+- **Launch**: Serial Studio spawns the program; reads stdout, writes to stdin
+- **Named Pipe**: Serial Studio connects to an existing named pipe or FIFO
+
+**Typical applications:**
+- Python sensor aggregation scripts
+- Data generator scripts for dashboard testing
+- Protocol bridge programs
+
+**Learn more:** [Data Sources - Process I/O](Data-Sources#process-io-configuration-pro)
+
+---
+
 ## Choosing the Right Protocol
 
 ### Quick Decision Guide
@@ -212,13 +286,16 @@ These advanced protocols require a Serial Studio Pro license:
 
 | If your situation is... | Use this protocol |
 |------------------------|-------------------|
-| Device already connected via USB | **Serial/UART** |
+| Device already connected via USB (serial) | **Serial/UART** |
 | Device has WiFi/Ethernet | **TCP/UDP Network** |
 | Battery-powered wireless sensor | **Bluetooth LE** |
 | Need cloud connectivity or multi-user access | **MQTT (Pro)** |
 | Connecting to industrial PLCs or SCADA | **Modbus (Pro)** |
 | Working with automotive CAN bus networks | **CAN Bus (Pro)** |
 | Want to analyze audio or vibration signals | **Audio Input (Pro)** |
+| Custom USB device with bulk/isochronous endpoints | **Raw USB (Pro)** |
+| Gamepad, custom HID firmware, or HID-class sensor | **HID Devices (Pro)** |
+| Script or program writing data to stdout | **Process I/O (Pro)** |
 
 ### By Device Type
 
@@ -230,17 +307,23 @@ These advanced protocols require a Serial Studio Pro license:
 | BLE sensor | Bluetooth LE |
 | IoT cloud device | MQTT (Pro) |
 | Audio/Vibration source | Audio Input (Pro) |
+| Custom USB firmware (bulk endpoints) | Raw USB (Pro) |
+| Gamepad, HID-class device | HID Devices (Pro) |
+| Python/Node.js data script | Process I/O (Pro) |
 
 ### By Connection Method
 
 | Connection Method | Recommended Protocol |
 |------------------|---------------------|
-| USB cable | Serial/UART |
+| USB cable (serial) | Serial/UART |
 | Network cable/WiFi | TCP/UDP or MQTT (Pro) |
 | Wireless (BLE) | Bluetooth LE |
 | RS-485/Modbus | Modbus (Pro) |
 | CAN bus | CAN Bus (Pro) |
 | Audio jack | Audio Input (Pro) |
+| USB cable (bulk/isochronous endpoints) | Raw USB (Pro) |
+| USB cable (HID class) | HID Devices (Pro) |
+| Local process (stdout/pipe) | Process I/O (Pro) |
 
 ## Protocol Comparison Details
 
@@ -248,12 +331,15 @@ These advanced protocols require a Serial Studio Pro license:
 
 **Fastest to Slowest (typical):**
 1. CAN Bus (Pro) - Up to 1 Mbps
-2. Audio Input (Pro) - 44.1-48 kHz sample rate
-3. Serial/UART - Up to 921,600 baud (common: 115,200)
-4. TCP/UDP Network - Depends on network (typically 1-100 Mbps)
-5. Bluetooth LE - ~1 Mbps (practical throughput lower)
-6. MQTT (Pro) - Network-dependent, plus protocol overhead
-7. Modbus (Pro) - Typically 9,600 - 115,200 baud (RTU) or network speed (TCP)
+2. Raw USB (Pro) - USB 2.0 bulk: up to 480 Mbps theoretical; practical rates depend on firmware
+3. Audio Input (Pro) - 44.1-48 kHz sample rate
+4. Serial/UART - Up to 921,600 baud (common: 115,200)
+5. TCP/UDP Network - Depends on network (typically 1-100 Mbps)
+6. HID Devices (Pro) - Interrupt endpoint: up to 64 bytes per 1 ms interval
+7. Bluetooth LE - ~1 Mbps (practical throughput lower)
+8. MQTT (Pro) - Network-dependent, plus protocol overhead
+9. Modbus (Pro) - Typically 9,600 - 115,200 baud (RTU) or network speed (TCP)
+10. Process I/O (Pro) - Depends on the child process and local IPC speed
 
 ### Range Comparison
 
@@ -272,11 +358,14 @@ These advanced protocols require a Serial Studio Pro license:
 **Easiest to Most Complex:**
 1. Serial/UART - Plug and play for most USB devices
 2. Audio Input (Pro) - Select input device and go
-3. TCP/UDP Network - Requires IP address and port
-4. Bluetooth LE - Requires device scanning and pairing
-5. MQTT (Pro) - Requires broker configuration
-6. Modbus (Pro) - Requires register addressing and function codes
-7. CAN Bus (Pro) - Requires bitrate config and optionally DBC files
+3. Process I/O (Pro) - Enter a command path and run
+4. HID Devices (Pro) - Select from enumerated device list
+5. TCP/UDP Network - Requires IP address and port
+6. Bluetooth LE - Requires device scanning and pairing
+7. MQTT (Pro) - Requires broker configuration
+8. Modbus (Pro) - Requires register addressing and function codes
+9. Raw USB (Pro) - Requires endpoint selection and may need OS-level access setup
+10. CAN Bus (Pro) - Requires bitrate config and optionally DBC files
 
 ## Common Use Cases by Industry
 
@@ -345,6 +434,20 @@ Different protocols require different hardware:
 **Audio Input (Pro):**
 - Audio input device (microphone, line-in, audio interface)
 - Appropriate adapter for your sensor
+
+**Raw USB (Pro):**
+- USB device with bulk or isochronous endpoints
+- On Linux: `udev` rules or root access for libusb device access
+- On macOS: kernel driver detachment may be required for some devices
+
+**HID Devices (Pro):**
+- USB HID-class device (gamepad, custom HID firmware, sensor)
+- On Linux: `udev` rules for `hidraw` access (no root required with proper rules)
+- On Windows/macOS: most HID devices work without additional drivers
+
+**Process I/O (Pro):**
+- A program or script that writes data to stdout (or a named pipe/FIFO)
+- No special hardware required
 
 ## Troubleshooting Connection Issues
 

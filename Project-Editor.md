@@ -164,6 +164,26 @@ The **Action View** is where you configure **actions**, which are buttons displa
 - **Icon**: The icon that will be displayed on the button.
 - **Data to Send**: The specific data or command that will be sent to the device when the button is clicked.
 - **EOL Character**: The **End-of-Line (EOL)** character appended to the data. This can be useful for commands that require a specific ending (e.g., newline `\n`, carriage return `\r`, etc.).
+- **Binary Data**: When enabled, the data in **Data to Send** is treated as raw binary bytes rather than ASCII text. Use this for binary protocol commands.
+- **Auto-Execute on Connect**: When enabled, the action fires automatically once immediately after the device connects — useful for initialization sequences or device configuration commands.
+
+### Timer Mode
+
+Actions support an optional repeating timer to send commands periodically without requiring user clicks.
+
+| Timer Mode | Description |
+|-----------|-------------|
+| **Off** | No timer. The action only fires when the user manually clicks the button (default). |
+| **AutoStart** | The timer starts automatically when the device connects. The command is sent at the configured interval without user interaction. |
+| **StartOnTrigger** | The timer starts the first time the user clicks the button. Subsequent sends occur at the configured interval until stopped. |
+| **ToggleOnTrigger** | Each click toggles the timer on or off. First click starts periodic sending; next click stops it. |
+
+- **Timer Interval**: The interval in milliseconds at which the action fires when a timer mode is active. Default is 100 ms.
+
+**Example use cases for timer modes:**
+- **AutoStart**: Poll a device register every 500 ms from the moment the connection opens.
+- **StartOnTrigger**: Begin streaming a configuration command at 1 Hz when the user clicks "Start".
+- **ToggleOnTrigger**: Toggle continuous heartbeat sending with a single button.
 
 ### Example Action Configuration
 
@@ -173,10 +193,23 @@ Imagine you have an embedded system where sending the string `RESET\n` to the de
 - **Icon**: (choose any icon representing a reset action)
 - **Data to Send**: `RESET`
 - **EOL Character**: `\n` (newline)
+- **Timer Mode**: Off (manual click only)
+- **Auto-Execute on Connect**: Disabled
 
 When this action button is clicked on the dashboard, it sends the command `RESET\n` to the device.
 
+**Example: periodic polling with AutoStart timer:**
+- **Title**: Poll Sensor
+- **Data to Send**: `READ`
+- **EOL Character**: `\n`
+- **Timer Mode**: AutoStart
+- **Timer Interval**: `500` ms
+
+This action sends `READ\n` to the device every 500 ms automatically from the moment the connection is established.
+
 <img width="1082" alt="Action View" src="https://github.com/user-attachments/assets/1f81d091-380e-4f9b-a6b7-a261216b755d">
+
+> **Note:** The **Binary Direct** conversion mode (which passes raw bytes to the JavaScript parser as a byte array) is a Pro-only feature. See [Pro vs Free Features](Pro-vs-Free-Features#binary-direct-mode) for details.
 
 ## Saving and Exporting Your Project
 

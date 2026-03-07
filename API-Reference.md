@@ -3107,11 +3107,42 @@ ports = ss.uart().get_ports()
 
 ---
 
+## MCP (Model Context Protocol) Integration
+
+Serial Studio includes a built-in **MCP (Model Context Protocol) server** that exposes the API Server functionality to AI models such as Claude and ChatGPT. This allows AI assistants to directly control Serial Studio — connecting to devices, reading sensor data, sending commands, and managing exports — through natural language instructions.
+
+### How It Works
+
+The MCP handler wraps the Serial Studio TCP API (port 7777) in an MCP-compliant interface. Any MCP-capable AI client can discover and call Serial Studio's 182+ API commands as tools.
+
+### Use Cases
+
+- Ask Claude to "connect to the serial port and start logging" without writing any code
+- Have an AI assistant automate test sequences (connect → configure → export → disconnect)
+- Use ChatGPT to analyze live sensor data and suggest configuration changes
+- Script hardware-in-the-loop tests driven by an AI model
+
+### Getting Started with MCP
+
+1. Enable the API Server in Serial Studio (Settings → API Server → Enable).
+2. Configure your MCP client (Claude Desktop, a custom MCP host, etc.) to connect to the Serial Studio MCP endpoint.
+3. The AI model can now call any API command as an MCP tool.
+
+See the **[MCP Client example](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/MCP%20Client)** in the examples directory for a complete working client implementation.
+
+### Related
+
+- [API Test example](https://github.com/Serial-Studio/Serial-Studio/tree/master/examples/API%20Test) — Python test suite covering all API commands
+- [Automation Use Cases](#automation-use-cases) — Non-AI automation patterns
+
+---
+
 ## Additional Resources
 
 - **Example Code**: `examples/API Test/` directory
 - **API Reference**: `examples/API Test/API_REFERENCE.md`
 - **Test Suite**: `examples/API Test/test_api.py test`
+- **MCP Client**: `examples/MCP Client/` directory
 - **GitHub Issues**: https://github.com/Serial-Studio/Serial-Studio/issues
 - **Wiki**: https://github.com/Serial-Studio/Serial-Studio/wiki
 - **FAQ**: FAQ.md

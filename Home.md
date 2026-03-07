@@ -9,7 +9,7 @@ Serial Studio was born out of a need to create a flexible and reusable Ground St
 ## Key Features
 
 **Core Features (Free & Pro):**
-- **Cross-platform:** Runs on Windows, macOS, and Linux
+- **Cross-platform:** Runs on Windows, macOS, and Linux (including Raspberry Pi ARM64)
 - **Real-time Visualization:** 60 FPS dashboards with sub-50ms latency
 - **Multiple Data Sources:** Serial/UART, TCP/UDP, Bluetooth LE
 - **15+ Widget Types:** Plots, gauges, GPS maps, accelerometer, gyroscope, FFT, and more
@@ -19,10 +19,11 @@ Serial Studio was born out of a need to create a flexible and reusable Ground St
 - **No Programming Required:** Quick Plot mode for instant visualization
 
 **Pro Features:**
-- **Advanced Protocols:** MQTT, Modbus RTU/TCP, CAN Bus (with DBC import), Audio Input
-- **Pro Widgets:** 3D Plot, XY Plot for advanced visualization
+- **Advanced Protocols:** MQTT, Modbus RTU/TCP, CAN Bus (with DBC import), Audio Input, Raw USB (bulk/isochronous via libusb), HID Devices (gamepads and custom HIDs via hidapi), Process I/O (child process stdout)
+- **Pro Widgets:** 3D Plot, XY Plot, and **Image View** (live JPEG/PNG/BMP/WebP camera feed alongside telemetry)
 - **Binary Direct Mode:** High-performance binary protocol parsing
 - **MDF4 Support:** Export and playback MDF4 files for automotive applications
+- **AI Integration (MCP):** Connect AI models (Claude, ChatGPT) via the Model Context Protocol for automated analysis and control
 - **Commercial Use:** Full rights for business and enterprise
 
 [Compare Free vs Pro Features](Pro-vs-Free-Features)
@@ -51,8 +52,9 @@ Choose your learning path based on your experience and needs:
 3. [Communication Protocols](Communication-Protocols) - Choosing the right protocol
 
 **Using Advanced Protocols?** (Pro)
-1. [Protocol-Specific Setup Guides](Protocol-Specific-Setup-Guides) - MQTT, Modbus, CAN Bus, Audio
+1. [Protocol-Specific Setup Guides](Protocol-Specific-Setup-Guides) - MQTT, Modbus, CAN Bus, Audio, Raw USB, HID, Process I/O
 2. [Pro vs Free Features](Pro-vs-Free-Features) - What's included in Pro
+3. [API Reference](API-Reference) - Automate Serial Studio or connect AI via MCP
 
 **Having Issues?**
 - [Troubleshooting Guide](Troubleshooting-Guide) - Common problems and solutions

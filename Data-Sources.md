@@ -256,6 +256,124 @@ The **Audio Input** interface allows Serial Studio Pro to capture and visualize 
 
 ---
 
+## **Raw USB Configuration (Pro)**
+
+The **Raw USB** interface provides direct bulk, control, and isochronous access to USB devices via libusb. It bypasses the operating system's serial/HID abstraction layers, making it ideal for custom USB devices and high-bandwidth sensors.
+
+### Parameters:
+
+- **Device**: Select the target USB device from the enumerated list (VID:PID – Product name).
+- **Transfer Mode**: Choose the transfer type:
+  - **Bulk Stream** (default): Synchronous bulk IN/OUT transfers. Best for most custom USB devices.
+  - **Advanced Control**: Bulk + control transfers. Requires user confirmation; suitable for devices needing vendor-specific control commands.
+  - **Isochronous**: Asynchronous isochronous transfers for time-sensitive, fixed-rate data streams (e.g., audio or video endpoints).
+- **IN Endpoint**: The USB endpoint to read data from.
+- **OUT Endpoint**: The USB endpoint to write data to.
+- **ISO Packet Size**: Packet size in bytes for isochronous mode.
+
+### Step-by-Step Guide:
+
+1. **Connect the USB device**: Plug in your custom USB device.
+2. **Select Raw USB as Data Source**: Choose Raw USB from the data source options.
+3. **Select the Device**: The device list is populated automatically. Choose your device by VID:PID.
+4. **Choose Transfer Mode**: Select Bulk Stream for most cases.
+5. **Select Endpoints**: Choose the IN and OUT endpoints that correspond to your device's data interface.
+6. **Click "Connect"**: Serial Studio will open the device and start reading data.
+
+### Use Cases:
+
+- Custom USB firmware (STM32, PIC, TinyUSB) with bulk endpoints
+- High-bandwidth sensors that exceed Serial/UART throughput
+- USB oscilloscopes or logic analyzers with raw data access
+- Devices with isochronous endpoints (e.g., USB audio class bypassed)
+
+### Tips:
+
+- On Linux, you may need `udev` rules or run as root to access USB devices.
+- On macOS, the kernel HID or serial driver may need to be detached before libusb can claim the device.
+- Use Bulk Stream unless your device specifically requires isochronous transfers.
+
+**Learn more:** [Protocol-Specific Setup Guides - Raw USB](Protocol-Specific-Setup-Guides#raw-usb-setup-pro)
+
+---
+
+## **HID Devices Configuration (Pro)**
+
+The **HID** interface connects to Human Interface Devices (gamepads, custom USB HIDs, sensors exposing an HID interface) using hidapi. It works on Windows, macOS, and Linux without additional drivers for most devices.
+
+### Parameters:
+
+- **Device**: Select the HID device from the enumerated list (VID:PID – Product name).
+- **Usage Page**: Read-only display of the HID Usage Page reported by the selected device.
+- **Usage**: Read-only display of the HID Usage reported by the selected device.
+
+### Step-by-Step Guide:
+
+1. **Connect the HID device**: Plug in your USB HID device (gamepad, sensor, etc.).
+2. **Select HID Devices as Data Source**: Choose HID Devices from the data source options.
+3. **Select the Device**: The device list refreshes every 2 seconds. Choose your device from the list.
+4. **Click "Connect"**: Serial Studio opens the device and starts reading 65-byte HID reports on a dedicated read thread.
+
+### Use Cases:
+
+- Gamepad / joystick data for robotics or simulation dashboards
+- Custom USB HID firmware (Arduino with HID library, STM32 USB HID)
+- Sensors exposing HID endpoints (force gauges, measurement devices)
+- Any USB device that registers as a HID without needing a custom driver
+
+### Tips:
+
+- On Linux, add a `udev` rule (e.g., `SUBSYSTEM=="hidraw", GROUP="plugdev", MODE="0664"`) so you can access the device without root.
+- On macOS and Windows, most HID devices are accessible without extra drivers.
+- Usage Page and Usage values help confirm you've selected the right interface on multi-interface devices.
+
+**Learn more:** [Protocol-Specific Setup Guides - HID Devices](Protocol-Specific-Setup-Guides#hid-devices-setup-pro)
+
+---
+
+## **Process I/O Configuration (Pro)**
+
+The **Process I/O** interface spawns a child process and reads its stdout (and writes to its stdin), or connects to a named pipe/FIFO written by an external process. This lets any program that outputs data to stdout feed directly into the Serial Studio dashboard.
+
+### Modes:
+
+- **Launch Mode**: Serial Studio spawns the specified program as a child process. stdout is read as the data source; stdin receives data sent by Serial Studio actions.
+- **Named Pipe Mode**: Serial Studio opens an existing named pipe (Windows) or FIFO (Linux/macOS) for reading.
+
+### Parameters (Launch Mode):
+
+- **Command / Executable**: Path to the program to launch.
+- **Arguments**: Command-line arguments passed to the program.
+
+### Parameters (Named Pipe Mode):
+
+- **Pipe Path**: Path to the named pipe or FIFO (e.g., `/tmp/mydata` on Linux, `\\.\pipe\mydata` on Windows).
+
+### Step-by-Step Guide (Launch Mode):
+
+1. **Select Process I/O as Data Source**: Choose Process I/O from the data source options.
+2. **Select Launch Mode**.
+3. **Enter the Command**: Type the path to your script or executable (e.g., `python3 /path/to/sensor.py`).
+4. **Add Arguments** (if needed).
+5. **Click "Connect"**: Serial Studio launches the process and starts reading its stdout.
+
+### Use Cases:
+
+- Python/Node.js scripts that aggregate sensor data and print CSV to stdout
+- Simulation programs that output telemetry (e.g., flight simulators, physics engines)
+- Data generators for testing dashboards without physical hardware
+- Bridge programs that translate proprietary protocols to CSV
+
+### Tips:
+
+- The child process must write data to stdout in a format Serial Studio can parse (e.g., comma-separated values with newline delimiter).
+- Use the Named Pipe mode when you want to connect to a long-running external process without Serial Studio managing its lifecycle.
+- Console output from stderr is not captured — only stdout is read.
+
+**Learn more:** [Protocol-Specific Setup Guides - Process I/O](Protocol-Specific-Setup-Guides#process-io-setup-pro)
+
+---
+
 ### Common Data Source Troubleshooting
 
 If you're having trouble receiving data from your device, here are some troubleshooting tips:
@@ -267,3 +385,6 @@ If you're having trouble receiving data from your device, here are some troubles
 - **Modbus**: Verify slave ID, function code, and register addresses match your device. For RTU, check wiring and termination resistors.
 - **CAN Bus**: Ensure bitrate matches the network exactly. Verify CAN-H/CAN-L connections and 120Ω termination at both ends.
 - **Audio Input**: Check that the correct input device is selected and not muted. Grant microphone permissions if needed.
+- **Raw USB**: On Linux, check `udev` rules. On macOS, ensure no kernel driver has claimed the device. Verify you have selected the correct IN/OUT endpoints.
+- **HID Devices**: On Linux, add `udev` rules for `hidraw` access. Check that the device is not already claimed by another application.
+- **Process I/O**: Verify the command path is correct and the program is executable. Check that stdout is not buffered (add `flush()` calls or run Python with `-u`).
